@@ -7,8 +7,8 @@ import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { usePlan, useProfile } from '@/entities/user';
 import { unlockedSpeciesIds } from '@/features/dex-collection';
 import {
-  FREE_MONTHLY_CATCH_LIMIT,
   PlanBadge,
+  freeCatchLimit,
   ProCta,
   QuotaMeter,
   canViewSocial,
@@ -16,9 +16,11 @@ import {
   isRealBillingEnabled,
   openManageSubscriptions,
 } from '@/features/subscribe-pro';
+import { AdBanner, RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
 import { deleteAccount, signOut } from '@/features/session';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
+import { useAsync } from '@/shared/lib';
 import {
   AppText,
   Avatar,
@@ -63,6 +65,8 @@ export function ProfileScreen() {
   const record = biggestCatch(catches);
   const name = profile?.name ?? '';
   const [busy, setBusy] = useState<'signOut' | 'delete' | 'plan' | null>(null);
+  const rewards = useAsync(fetchMonthAdRewards, `rewards:${profile?.id}`, showsAds(plan));
+  const extra = rewards.data ?? 0;
 
   const run = async (kind: 'signOut' | 'delete' | 'plan', action: () => Promise<unknown>) => {
     setBusy(kind);
@@ -107,8 +111,10 @@ export function ProfileScreen() {
 
       {!isPro ? (
         <View style={styles.section}>
-          <QuotaMeter used={catchesThisMonth(catches)} limit={FREE_MONTHLY_CATCH_LIMIT} />
+          <QuotaMeter used={catchesThisMonth(catches)} limit={freeCatchLimit(extra)} />
+          <RewardButton earned={extra} onGranted={() => rewards.refresh()} />
           <ProCta country={profile?.country} />
+          <AdBanner />
         </View>
       ) : null}
 

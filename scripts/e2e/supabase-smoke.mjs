@@ -58,7 +58,13 @@ check(errMsg(fourth.error).includes('free_limit_reached'), 'cota Free: 4ª captu
 const planHack = await a.sb.from('users').update({ plan: 'pro' }).eq('id', a.uid);
 check(!!planHack.error, 'app não consegue se dar Pro direto');
 const feedFree = await a.sb.rpc('get_feed');
-check(errMsg(feedFree.error).includes('pro_required'), 'feed bloqueado para Free');
+check(!feedFree.error, 'Free vê o feed (modelo híbrido, com anúncios no app)');
+const reward = await a.sb.rpc('claim_ad_reward');
+check(reward.data === 1, `vídeo recompensado dá +1 captura (${errMsg(reward.error) || 'ok'})`);
+const fifth = await a.sb.from('catches').insert({ species_id: 'pacu', size_cm: 40 });
+check(!fifth.error, 'a captura extra do vídeo é aceita');
+const tooSoon = await a.sb.rpc('claim_ad_reward');
+check(errMsg(tooSoon.error).includes('ad_reward_too_soon'), 'vídeos com intervalo mínimo no servidor');
 
 // B vira Pro (demo) e publica
 check(!(await b.sb.rpc('set_demo_plan', { p_plan: 'pro' })).error, 'assinatura de demonstração ativa o Pro');
