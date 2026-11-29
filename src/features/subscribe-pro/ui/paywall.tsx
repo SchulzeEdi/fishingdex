@@ -175,7 +175,7 @@ export function PaywallCard({ icon, title, message, country }: PaywallCardProps)
         {message}
       </AppText>
       <View style={styles.perks}>
-        {(['paywall.perkRanking', 'paywall.perkFeed', 'paywall.perkUnlimited'] as const).map((k) => (
+        {(['paywall.perkNoAds', 'paywall.perkUnlimited', 'paywall.perkVisible'] as const).map((k) => (
           <View key={k} style={styles.perk}>
             <Icon name="check" size={18} color={colors.accentInk} />
             <AppText variant="label" style={styles.perkText}>

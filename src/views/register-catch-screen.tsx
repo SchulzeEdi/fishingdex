@@ -15,9 +15,11 @@ import {
   type FieldError,
   type PhotoSource,
 } from '@/features/register-catch';
-import { FREE_MONTHLY_CATCH_LIMIT, PaywallCard, QuotaMeter, canRegisterCatch } from '@/features/subscribe-pro';
+import { RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
+import { PaywallCard, QuotaMeter, canRegisterCatch, freeCatchLimit } from '@/features/subscribe-pro';
 import { toAppError } from '@/shared/api';
 import { useI18n } from '@/shared/i18n';
+import { useAsync } from '@/shared/lib';
 import {
   AppText,
   Button,
@@ -144,6 +146,8 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const msg = (e?: FieldError) => (e ? t(e.key, e.params) : undefined);
   const usedThisMonth = catchesThisMonth(mine);
+  const rewards = useAsync(fetchMonthAdRewards, `rewards:${profile?.id}`, showsAds(plan));
+  const extra = rewards.data ?? 0;
 
   if (saved) {
     return (
@@ -155,12 +159,19 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
     );
   }
 
-  if (limitReached || !canRegisterCatch(plan, usedThisMonth)) {
+  if (limitReached || !canRegisterCatch(plan, usedThisMonth, extra)) {
     return (
       <Screen scroll edges={['top', 'bottom']}>
         <ScreenHeader title={t('catch.register')} right={<Button label={t('register.cancel')} variant="ghost" onPress={close} />} />
         <View style={styles.gap}>
-          <QuotaMeter used={usedThisMonth} limit={FREE_MONTHLY_CATCH_LIMIT} />
+          <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} />
+          <RewardButton
+            earned={extra}
+            onGranted={() => {
+              setLimitReached(false);
+              rewards.refresh();
+            }}
+          />
           <PaywallCard
             icon="camera"
             title={t('paywall.limitTitle')}
@@ -323,7 +334,7 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
             onValueChange={setIsPrivate}
           />
 
-          {plan === 'free' ? <QuotaMeter used={usedThisMonth} limit={FREE_MONTHLY_CATCH_LIMIT} /> : null}
+          {plan === 'free' ? <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} /> : null}
 
           <Button label={t('register.save')} block icon="check" loading={saving} onPress={save} />
         </View>

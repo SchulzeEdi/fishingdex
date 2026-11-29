@@ -20,6 +20,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { seenStore } from '@/features/dex-collection';
 import { startSession } from '@/features/session';
 import { connectBilling, disconnectBilling, reconcileSubscription } from '@/features/subscribe-pro';
+import { initAds } from '@/features/ads';
 import { sessionStore } from '@/entities/user';
 import { configureSupabase, getSupabase } from '@/shared/api';
 import {
@@ -48,6 +49,8 @@ sessionStore.subscribe(() => {
   if (uid === billingUser) return;
   billingUser = uid;
   if (uid && profile) {
+    // Anúncios só para quem é Free (consentimento + SDK sob demanda).
+    if (profile.plan === 'free') initAds().catch(() => undefined);
     connectBilling(uid)
       .then(() => reconcileSubscription(profile.plan))
       .catch(() => undefined);

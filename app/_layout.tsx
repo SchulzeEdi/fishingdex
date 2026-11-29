@@ -13,6 +13,7 @@ function RootStack() {
       <Stack.Screen name="species/[id]" />
       <Stack.Screen name="auth" />
       <Stack.Screen name="profile-edit" />
+      <Stack.Screen name="pro" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
     </Stack>
   );
 }

@@ -72,13 +72,8 @@ do $$ begin
     raise exception 'esperava permission denied no plano';
   exception when insufficient_privilege then null;
   end;
-  -- feed/ranking são do Pro
-  begin
-    perform * from public.get_feed();
-    raise exception 'esperava pro_required';
-  exception when others then
-    if sqlerrm <> 'pro_required' then raise; end if;
-  end;
+  -- modelo híbrido: Free também vê o feed (com anúncios no app); aqui só as próprias
+  assert (select count(*) from public.get_feed()) = 3, 'Free vê o feed (só as próprias por enquanto)';
 end $$;
 
 update public.users set name = 'Ana Souza' where id = auth.uid();
@@ -91,6 +86,63 @@ do $$ begin
     raise exception 'esperava RLS no storage';
   exception when insufficient_privilege then null;
   end;
+end $$;
+commit;
+
+-- ===================== Vídeo recompensado (A, Free) =====================
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
+do $$ begin
+  assert public.claim_ad_reward() = 1, '1º vídeo = +1 captura';
+  begin
+    perform public.claim_ad_reward();
+    raise exception 'esperava ad_reward_too_soon';
+  exception when others then
+    if sqlerrm <> 'ad_reward_too_soon' then raise; end if;
+  end;
+  begin
+    insert into public.ad_rewards (user_id) values (auth.uid());
+    raise exception 'esperava bloqueio de insert direto em ad_rewards';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+-- a 4ª captura do mês passa graças ao vídeo; a 5ª não
+insert into public.catches (species_id, size_cm) values ('traira', 30);
+do $$ begin
+  begin
+    insert into public.catches (species_id, size_cm) values ('pacu', 30);
+    raise exception 'esperava free_limit_reached';
+  exception when others then
+    if sqlerrm <> 'free_limit_reached' then raise; end if;
+  end;
+end $$;
+commit;
+-- teto de 3 vídeos por mês (volta o relógio entre um e outro)
+update public.ad_rewards set created_at = now() - interval '1 minute';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
+do $$ begin assert public.claim_ad_reward() = 2; end $$;
+commit;
+update public.ad_rewards set created_at = now() - interval '1 minute';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
+do $$ begin assert public.claim_ad_reward() = 3; end $$;
+commit;
+update public.ad_rewards set created_at = now() - interval '1 minute';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
+do $$ begin
+  begin
+    perform public.claim_ad_reward();
+    raise exception 'esperava ad_reward_limit';
+  exception when others then
+    if sqlerrm <> 'ad_reward_limit' then raise; end if;
+  end;
+  assert (select count(*) from public.ad_rewards) = 3, 'A vê as próprias recompensas';
 end $$;
 commit;
 
@@ -125,6 +177,12 @@ select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, tr
 select public.set_demo_plan('pro');
 do $$ begin
   assert (select plan from public.users where id = auth.uid()) = 'pro';
+  begin
+    perform public.claim_ad_reward();
+    raise exception 'esperava pro_has_no_limit';
+  exception when others then
+    if sqlerrm <> 'pro_has_no_limit' then raise; end if;
+  end;
   assert (select count(*) from public.get_ranking('all')) = 2, 'agora A (com foto) entra no ranking';
   -- curte a captura de B; não curte em nome de outro
   insert into public.likes (catch_id) select catch_id from public.get_feed() where species_id = 'black-bass';

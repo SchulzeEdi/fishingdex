@@ -38,6 +38,10 @@ denúncia, termos).
   plano) e `sync-subscription` (confere na API do RevenueCat) publicadas no Supabase; tabela
   `subscriptions` com upsert por usuário. Sem a chave pública no build, segue a demo.
   Configuração das contas em `docs/release/revenuecat-setup.md`.
+- **Modelo híbrido (CHG-005):** Free vê feed e ranking com anúncios do AdMob (nativo no feed e no
+  ranking, banner na Dex e no Perfil) e ganha até 3 capturas extras por mês assistindo vídeo
+  (limites no servidor); Pro = sem anúncios. Consentimento UMP antes do SDK. Guia:
+  `docs/release/admob-setup.md`.
 - **Ajustes do teste no emulador:** Preferências no topo do Perfil; avatar com as iniciais do nome
   real (não de "Você"); selo "Nº no ranking" recarrega junto com o feed.
 

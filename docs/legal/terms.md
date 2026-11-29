@@ -23,9 +23,10 @@ somem para quem denunciou e são ocultadas para todos a partir de 3 denúncias. 
 conteúdo e suspender contas que violem estes termos. Tetos de tamanho por espécie barram registros
 implausíveis.
 
-## 4. Assinatura Pro
-Nesta versão de testes, o Pro é liberado sem cobrança. A cobrança real, quando ativada, será feita
-pelo Google Play, com as regras de cancelamento da loja.
+## 4. Plano Free com anúncios e assinatura Pro
+O plano Free é gratuito e mostra anúncios; assistir a um vídeo opcional dá capturas extras no mês
+(limite mensal). A assinatura Pro remove os anúncios e é cobrada pelo Google Play, com renovação
+automática e cancelamento pela própria loja.
 
 ## 5. Encerramento
 Você pode excluir sua conta a qualquer momento em **Perfil › Excluir conta**.

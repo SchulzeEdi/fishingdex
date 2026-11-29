@@ -18,8 +18,18 @@ Esta política explica quais dados coletamos, para quê e como você controla es
 
 Quem usa o plano **Free** não aparece para outros usuários (feed e ranking).
 
-Não usamos publicidade, não usamos ferramentas de análise (analytics) de terceiros e não vendemos
-nem compartilhamos seus dados com terceiros para marketing.
+Não usamos ferramentas de análise (analytics) de terceiros e não vendemos seus dados.
+
+## 1.1 Anúncios (plano Free)
+
+No plano Free o app mostra anúncios do **Google AdMob**. Para exibir e medir anúncios, o Google
+coleta o **identificador de publicidade** do aparelho, o endereço IP (do qual estima a região
+aproximada), informações do aparelho e interações com os anúncios, conforme a
+[política de privacidade do Google](https://policies.google.com/privacy) e a
+[forma como o Google usa dados de apps parceiros](https://policies.google.com/technologies/partner-sites).
+Onde a lei exige (ex.: Europa e Reino Unido), pedimos seu consentimento antes. Você pode redefinir
+ou excluir o identificador de publicidade nas configurações do Android. O plano **Pro** não tem
+anúncios.
 
 ## 2. Onde os dados ficam
 
@@ -34,8 +44,9 @@ comunicações são criptografadas (HTTPS).
 
 ## 4. Assinatura Pro
 
-Nesta versão de testes, "Assinar Pro" ativa os recursos Pro sem cobrança. Quando a cobrança real
-for ativada, ela será processada pelo Google Play; o fishingdex não recebe nem guarda dados de cartão.
+A assinatura Pro é cobrada pelo Google Play e gerenciada pelo RevenueCat (que recebe o id da sua
+conta e o status da assinatura). O fishingdex não recebe nem guarda dados de cartão. Na versão de
+testes, "Assinar Pro" pode ativar o Pro sem cobrança.
 
 ## 5. Seus direitos e exclusão da conta
 
@@ -70,7 +81,9 @@ _Last updated: November 27, 2026_
   country badge), catches (species, size, weight, lure, spot, date), catch photos, likes and your
   plan. Pro subscribers can see other Pro anglers' name, country, catches and photos — never the
   spot of catches marked "Private spot". Free users are not shown to others.
-- **No ads, no third-party analytics, no selling or sharing data for marketing.**
+- **Ads (Free plan):** Google AdMob shows ads and collects the advertising ID, IP address
+  (approximate region), device info and ad interactions under Google's privacy policy; consent is
+  requested where required by law. Pro has no ads. No third-party analytics; we don't sell data.
 - **Storage:** Supabase (database, authentication and photo storage), protected by per-user
   security rules; all traffic uses HTTPS.
 - **Device permissions:** camera only when you tap "Take photo"; photos through the system picker.

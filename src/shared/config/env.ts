@@ -6,6 +6,10 @@ export const env = {
   supabaseKey: process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '',
   /** Chave pública do SDK do RevenueCat para Android (goog_...). Vazia = compra de demonstração. */
   revenueCatAndroidKey: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
+  /** Blocos de anúncio do AdMob (ca-app-pub-.../...). Vazios = blocos de TESTE do Google. */
+  admobNativeId: process.env.EXPO_PUBLIC_ADMOB_NATIVE_ID ?? '',
+  admobBannerId: process.env.EXPO_PUBLIC_ADMOB_BANNER_ID ?? '',
+  admobRewardedId: process.env.EXPO_PUBLIC_ADMOB_REWARDED_ID ?? '',
 };
 
 export function isBackendConfigured(): boolean {

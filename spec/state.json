@@ -33,7 +33,8 @@
     { "id": "CHG-001", "artifact": "constitution", "type": "emenda", "summary": "Stack de UI/deploy: Next.js web -> React Native + Expo", "date": "2026-09-19" },
     { "id": "CHG-002", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Dex (D-12), integridade do ranking (D-13), catálogo regionalizado (D-14) + PostGIS (ADR-0007)", "date": "2026-09-20" },
     { "id": "CHG-003", "artifact": "design-tokens", "type": "emenda", "summary": "Design system v2 (Claude Design) no app + Expo SDK 58 (targetSdk 36) para a Google Play", "date": "2026-11-27" },
-    { "id": "CHG-004", "artifact": "architecture", "type": "emenda", "summary": "App online direto no Supabase (RLS + RPC, ADR-0008); feed da comunidade Pro; moderação por denúncia; exclusão de conta", "date": "2026-11-27" }
+    { "id": "CHG-004", "artifact": "architecture", "type": "emenda", "summary": "App online direto no Supabase (RLS + RPC, ADR-0008); feed da comunidade Pro; moderação por denúncia; exclusão de conta", "date": "2026-11-27" },
+    { "id": "CHG-005", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Modelo híbrido: Free vê feed/ranking com anúncios (AdMob) e ganha capturas com vídeo; Pro sem anúncios", "date": "2026-11-29" }
   ],
   "logbook": { "interactions": 0, "tokensIn": 0, "tokensOut": 0, "costUsd": 0, "timeMin": 0 },
   "experiments": []

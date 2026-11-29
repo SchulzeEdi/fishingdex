@@ -14,7 +14,8 @@ import {
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { usePlan, useProfile } from '@/entities/user';
 import { fetchRanking } from '@/features/ranking';
-import { canViewSocial, LockedContent } from '@/features/subscribe-pro';
+import { NativeAdCard, showsAds, withAdSlots, type Slotted } from '@/features/ads';
+import { canViewSocial } from '@/features/subscribe-pro';
 import { useI18n, formatRelativeTime, formatSize, formatWeight, type Locale, type Translate } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import { EmptyState, Screen, ScreenHeader, columnStyle, spacing, useTheme } from '@/shared/ui';
@@ -115,36 +116,18 @@ export function FeedScreen() {
 
   const header = <ScreenHeader title={t('feed.title')} subtitle={t('feed.subtitle')} />;
 
-  if (!isPro) {
-    return (
-      <Screen>
-        <View style={[styles.padded, styles.fill]}>
-          {header}
-          <LockedContent
-            icon="feed"
-            title={t('paywall.feedTitle')}
-            message={t('paywall.feedMessage')}
-            country={profile?.country}
-          >
-            <View style={styles.list}>
-              <CatchCardSkeleton />
-              <CatchCardSkeleton />
-            </View>
-          </LockedContent>
-        </View>
-      </Screen>
-    );
-  }
-
-  const items = feed.data ?? [];
+  // Free vê anúncio nativo no meio do feed (modelo híbrido); Pro não.
+  const items = withAdSlots(feed.data ?? [], (i) => i.id, { every: 6, firstAt: 3, enabled: showsAds(plan) });
   const firstLoad = feed.status === 'loading' && feed.data === null;
 
   return (
     <Screen>
       <FlatList
         data={items}
-        keyExtractor={(i) => i.id}
-        renderItem={({ item }) => renderCard(item)}
+        keyExtractor={(slot: Slotted<FeedItem>) => slot.key}
+        renderItem={({ item: slot }) =>
+          slot.kind === 'ad' ? <NativeAdCard onRemoveAds={() => router.push('/pro')} /> : renderCard(slot.item)
+        }
         ListHeaderComponent={header}
         refreshControl={
           <RefreshControl

@@ -2,6 +2,7 @@ export {
   FREE_MONTHLY_CATCH_LIMIT,
   canRegisterCatch,
   canViewSocial,
+  freeCatchLimit,
   isVisibleToOthers,
   remainingCatches,
 } from './model/plan-limits';

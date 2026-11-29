@@ -4,7 +4,8 @@ import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { biggestCatch, useMyCatches } from '@/entities/catch';
 import { SPECIES_SEED, speciesForRegion, speciesName, type Habitat } from '@/entities/fish-species';
-import { useProfile } from '@/entities/user';
+import { usePlan, useProfile } from '@/entities/user';
+import { AdBanner, showsAds } from '@/features/ads';
 import { DexCell, DexProgressBar, buildDex, isNewUnlock, useSeenSpecies } from '@/features/dex-collection';
 import { useI18n } from '@/shared/i18n';
 import { Screen, ScreenHeader, SegmentedControl, columnStyle, spacing } from '@/shared/ui';
@@ -15,6 +16,7 @@ export function DexScreen() {
   const router = useRouter();
   const { t, locale } = useI18n();
   const profile = useProfile();
+  const plan = usePlan();
   const catches = useMyCatches();
   const seen = useSeenSpecies();
   const { fontScale } = useWindowDimensions();
@@ -52,6 +54,7 @@ export function DexScreen() {
           },
         ]}
       />
+      {showsAds(plan) ? <AdBanner /> : null}
     </View>
   );
 

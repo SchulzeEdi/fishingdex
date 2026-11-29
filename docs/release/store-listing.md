@@ -28,7 +28,8 @@ faltam aparecem como silhueta misteriosa, esperando a próxima pescaria.
 • Anti "mentira de pescador": tamanhos acima do plausível para a espécie não passam
 • Em português, espanhol e inglês, com tema claro e escuro
 
-Plano Free: 3 capturas por mês. Plano Pro: capturas ilimitadas, feed e ranking.
+Plano Free (com anúncios): feed, ranking e 3 capturas por mês — assista a um vídeo e ganhe
+capturas extras. Plano Pro: sem anúncios, capturas ilimitadas e suas capturas no feed e no ranking.
 
 ## es-419
 
@@ -53,7 +54,8 @@ aparecen como silueta misteriosa, esperando la próxima salida.
 • Sin "mentiras de pescador": tamaños por encima de lo plausible para la especie no pasan
 • En español, portugués e inglés, con tema claro y oscuro
 
-Plan Free: 3 capturas por mes. Plan Pro: capturas ilimitadas, feed y ranking.
+Plan Free (con anuncios): feed, ranking y 3 capturas por mes — mira un video y gana capturas
+extra. Plan Pro: sin anuncios, capturas ilimitadas y tus capturas en el feed y el ranking.
 
 ## en-US
 
@@ -78,14 +80,15 @@ missing show up as a mystery silhouette, waiting for your next trip.
 • No "fish tales": sizes above what's plausible for the species are rejected
 • In English, Portuguese and Spanish, with light and dark themes
 
-Free plan: 3 catches per month. Pro plan: unlimited catches, feed and ranking.
+Free plan (with ads): feed, ranking and 3 catches a month — watch a video for extra catches.
+Pro plan: no ads, unlimited catches and your catches in the feed and ranking.
 
 ## Classificação e categoria
 
 - **Categoria:** Esportes (alternativa: Estilo de vida)
 - **Tags sugeridas:** pesca, pesca esportiva, diário
 - **Público-alvo:** 18+ (evita os requisitos da política "Famílias")
-- **Anúncios:** não contém anúncios
+- **Anúncios:** **contém anúncios** (AdMob, só no plano Free)
 - **Classificação de conteúdo (IARC):** sem violência, sem conteúdo sexual, sem apostas;
   **há interação entre usuários** (fotos e curtidas visíveis a outros) e conteúdo gerado pelo
   usuário → marcar no questionário. Esperado "Livre" com aviso de interação.
@@ -94,7 +97,7 @@ Free plan: 3 catches per month. Pro plan: unlimited catches, feed and ranking.
 
 | Pergunta | Resposta |
 |---|---|
-| O app coleta ou compartilha dados do usuário? | **Coleta: sim. Compartilha com terceiros: não** (o Supabase é operador, não conta como compartilhamento) |
+| O app coleta ou compartilha dados do usuário? | **Coleta: sim. Compartilha: sim** — com o Google (AdMob) para publicidade. O Supabase e o RevenueCat são operadores. |
 | Dados criptografados em trânsito? | **Sim** (HTTPS) |
 | O usuário pode pedir exclusão? | **Sim** — no app (Perfil › Excluir conta) e por e-mail |
 | URL de exclusão de conta (exigida pela Play) | https://github.com/SchulzeEdi/fishingdex/blob/main/docs/legal/privacy-policy.md#5-seus-direitos-e-exclusão-da-conta |
@@ -109,7 +112,10 @@ Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicaçã
 | Informações pessoais | Endereço de e-mail | Login |
 | Fotos e vídeos | Fotos | Opcional (foto da captura) |
 | Atividade no app | Outro conteúdo gerado pelo usuário | Capturas, curtidas |
-| Local | Local aproximado | **Não** — o local da captura é texto livre digitado (não usamos GPS) |
+| Local | Local aproximado | **Sim, coletado e compartilhado pelo SDK do AdMob** (estimado pelo IP) para publicidade. O local da captura é texto livre (sem GPS). |
+| Identificadores do dispositivo ou outros | ID de publicidade | Coletado e **compartilhado** (AdMob) — finalidade: publicidade e marketing, prevenção de fraudes |
+| Atividade no app | Interações no app | Coletado e compartilhado (AdMob) — publicidade, análise |
+| Informações e desempenho do app | Registros de falhas, diagnósticos | Coletado e compartilhado (AdMob) — análise |
 
 ## Recursos gráficos
 

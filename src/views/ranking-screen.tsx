@@ -13,7 +13,8 @@ import {
   type PodiumSpot,
   type RankingPeriod,
 } from '@/features/ranking';
-import { canViewSocial, LockedContent } from '@/features/subscribe-pro';
+import { NativeAdCard, showsAds, withAdSlots, type Slotted } from '@/features/ads';
+import { canViewSocial } from '@/features/subscribe-pro';
 import { formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
@@ -71,7 +72,8 @@ export function RankingScreen() {
     speciesName: speciesOf(r.speciesId),
     sizeLabel: formatSize(locale, r.sizeCm),
   }));
-  const rest = rows.slice(3);
+  // Free: um anúncio nativo depois do 5º colocado e depois a cada 10 (Pro sem anúncios).
+  const rest = withAdSlots(rows.slice(3), (r) => r.id, { every: 10, firstAt: 2, enabled: showsAds(plan) });
 
   const renderRow = (r: LeaderboardRow) => (
     <RankingRow
@@ -84,24 +86,6 @@ export function RankingScreen() {
       isMe={r.userId === profile?.id}
     />
   );
-
-  if (!isPro) {
-    return (
-      <Screen>
-        <View style={[styles.padded, styles.fill]}>
-          <ScreenHeader title={t('ranking.title')} subtitle={t('ranking.subtitle')} />
-          <LockedContent
-            icon="trophy"
-            title={t('paywall.rankingTitle')}
-            message={t('paywall.rankingMessage')}
-            country={profile?.country}
-          >
-            <SkeletonRows count={8} />
-          </LockedContent>
-        </View>
-      </Screen>
-    );
-  }
 
   const header = (
     <View>
@@ -139,8 +123,16 @@ export function RankingScreen() {
     <Screen>
       <FlatList
         data={rest}
-        keyExtractor={(r) => r.id}
-        renderItem={({ item }) => renderRow(item)}
+        keyExtractor={(slot: Slotted<LeaderboardRow>) => slot.key}
+        renderItem={({ item: slot }) =>
+          slot.kind === 'ad' ? (
+            <View style={styles.adSlot}>
+              <NativeAdCard onRemoveAds={() => router.push('/pro')} />
+            </View>
+          ) : (
+            renderRow(slot.item)
+          )
+        }
         ListHeaderComponent={header}
         refreshControl={
           <RefreshControl
@@ -185,4 +177,5 @@ const styles = StyleSheet.create({
   controls: { gap: spacing.md, marginBottom: spacing.xl },
   chips: { gap: spacing.sm },
   podium: { marginBottom: spacing.lg },
+  adSlot: { marginVertical: spacing.md },
 });
