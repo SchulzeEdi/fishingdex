@@ -1,8 +1,14 @@
-import mobileAds, { AdsConsent, MaxAdContentRating, TestIds } from 'react-native-google-mobile-ads';
+import mobileAds, {
+  AdsConsent,
+  AdsConsentPrivacyOptionsRequirementStatus,
+  MaxAdContentRating,
+  TestIds,
+  type AdsConsentInfo,
+} from 'react-native-google-mobile-ads';
 
 import { env } from '@/shared/config';
 
-import { setAdsReady } from '../model/ads-store';
+import { setAdsReady, setPrivacyOptionsRequired } from '../model/ads-store';
 
 /** Blocos de anúncio: os do AdMob do build, ou os de TESTE do Google. */
 export const adUnits = {
@@ -13,8 +19,22 @@ export const adUnits = {
 
 let started: Promise<void> | null = null;
 
+/** Com consentimento, liga o SDK; e mostra o botão de privacidade onde o Google exige. */
+async function applyConsent(info: AdsConsentInfo): Promise<void> {
+  setPrivacyOptionsRequired(
+    info.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED,
+  );
+  if (!info.canRequestAds) return;
+  await mobileAds().setRequestConfiguration({
+    maxAdContentRating: MaxAdContentRating.T,
+    tagForChildDirectedTreatment: false,
+  });
+  await mobileAds().initialize();
+  setAdsReady(true);
+}
+
 /**
- * Consentimento (UMP do Google — exigido para quem está na Europa/Reino Unido) e só depois o
+ * Consentimento (UMP do Google — Europa/Reino Unido e leis estaduais dos EUA) e só depois o
  * SDK, como manda a política do AdMob. Falhar aqui só desliga os anúncios; o app segue.
  */
 export function initAds(): Promise<void> {
@@ -25,14 +45,12 @@ export function initAds(): Promise<void> {
     } catch {
       // Sem rede/formulário: segue com o que o SDK permitir.
     }
-    const { canRequestAds } = await AdsConsent.getConsentInfo();
-    if (!canRequestAds) return;
-    await mobileAds().setRequestConfiguration({
-      maxAdContentRating: MaxAdContentRating.T,
-      tagForChildDirectedTreatment: false,
-    });
-    await mobileAds().initialize();
-    setAdsReady(true);
+    await applyConsent(await AdsConsent.getConsentInfo());
   })().catch(() => setAdsReady(false));
   return started;
+}
+
+/** "Privacidade dos anúncios": a pessoa revê ou muda o que consentiu (formulário do Google). */
+export async function openAdPrivacyOptions(): Promise<void> {
+  await applyConsent(await AdsConsent.showPrivacyOptionsForm());
 }

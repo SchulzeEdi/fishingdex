@@ -48,13 +48,13 @@ export function RankingScreen() {
   const { t, locale } = useI18n();
   const plan = usePlan();
   const profile = useProfile();
-  const isPro = canViewSocial(plan);
+  const canSee = canViewSocial(plan);
   const [period, setPeriod] = useState<RankingPeriod>('year');
   const [country, setCountry] = useState<string | undefined>(undefined);
   const ranking = useAsync(
     () => fetchRanking({ period, country }),
     `ranking:${profile?.id}:${period}:${country ?? 'global'}`,
-    isPro,
+    canSee,
   );
   const rows = ranking.data ?? [];
 

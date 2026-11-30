@@ -4,3 +4,7 @@ export const adUnits = { native: '', banner: '', rewarded: '' };
 export function initAds(): Promise<void> {
   return Promise.resolve();
 }
+
+export function openAdPrivacyOptions(): Promise<void> {
+  return Promise.resolve();
+}

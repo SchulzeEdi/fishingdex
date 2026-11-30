@@ -59,8 +59,10 @@ Onde ficam os anúncios (só para Free):
    `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` — ele vai para o site na Vercel.
    No Play Console, o **site do desenvolvedor** da ficha precisa ser esse domínio
    (`https://fishingdex-seven.vercel.app`).
-6. **Mensagem de consentimento** (AdMob › Privacidade e mensagens): crie a mensagem GDPR para
-   Europa/Reino Unido. O app já abre o formulário do Google quando for exigido.
+6. **Mensagens de consentimento** (AdMob › Privacidade e mensagens): crie e publique a mensagem
+   **GDPR** (Europa/Reino Unido) e a de **Regulamentações estaduais dos EUA**. O app abre o
+   formulário do Google quando for exigido e, onde a lei pede, mostra no Perfil (Free) o botão
+   **"Privacidade dos anúncios"** para a pessoa rever a escolha.
 7. **Play Console**: em Conteúdo do app, marque **"Contém anúncios"** e atualize a **Segurança
    dos dados** (respostas em `store-listing.md`).
 

@@ -11,12 +11,18 @@ import {
   freeCatchLimit,
   ProCta,
   QuotaMeter,
-  canViewSocial,
   demoPurchase,
   isRealBillingEnabled,
   openManageSubscriptions,
 } from '@/features/subscribe-pro';
-import { AdBanner, RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
+import {
+  AdBanner,
+  RewardButton,
+  fetchMonthAdRewards,
+  openAdPrivacyOptions,
+  showsAds,
+  usePrivacyOptionsRequired,
+} from '@/features/ads';
 import { deleteAccount, signOut } from '@/features/session';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
@@ -61,7 +67,8 @@ export function ProfileScreen() {
   const profile = useProfile();
   const plan = usePlan();
   const catches = useMyCatches();
-  const isPro = canViewSocial(plan);
+  const isPro = plan === 'pro';
+  const adPrivacy = usePrivacyOptionsRequired();
   const record = biggestCatch(catches);
   const name = profile?.name ?? '';
   const [busy, setBusy] = useState<'signOut' | 'delete' | 'plan' | null>(null);
@@ -184,6 +191,14 @@ export function ProfileScreen() {
             variant="ghost"
             loading={busy === 'plan'}
             onPress={() => run('plan', demoPurchase.cancel)}
+            style={styles.center}
+          />
+        ) : null}
+        {!isPro && adPrivacy ? (
+          <Button
+            label={t('ads.privacyOptions')}
+            variant="ghost"
+            onPress={() => run('plan', openAdPrivacyOptions)}
             style={styles.center}
           />
         ) : null}

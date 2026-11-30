@@ -52,9 +52,9 @@ export function FeedScreen() {
   const { t, locale } = useI18n();
   const plan = usePlan();
   const profile = useProfile();
-  const isPro = canViewSocial(plan);
-  const feed = useAsync(() => fetchFeed(), `feed:${profile?.id}`, isPro);
-  const top = useAsync(() => fetchRanking({ period: 'month' }, 3), `top:${profile?.id}`, isPro);
+  const canSee = canViewSocial(plan);
+  const feed = useAsync(() => fetchFeed(), `feed:${profile?.id}`, canSee);
+  const top = useAsync(() => fetchRanking({ period: 'month' }, 3), `top:${profile?.id}`, canSee);
   const { refresh: refreshFeed } = feed;
   const { refresh: refreshTop } = top;
   const refreshAll = useCallback(() => {

@@ -59,8 +59,9 @@ EAS — `appVersionSource: remote`). A `version` visível ("1.0.0") fica no `app
 5. **Política de privacidade:** URL pública
    `https://github.com/SchulzeEdi/fishingdex/blob/main/docs/legal/privacy-policy.md`
    (o repositório é público; vale depois do merge na `main`).
-6. **Conteúdo do app:** classificação (IARC), público-alvo (18+), anúncios (não), segurança dos
-   dados (respostas em `store-listing.md`), acesso ao app (sem login nesta versão).
+6. **Conteúdo do app:** classificação (IARC), público-alvo (18+), **anúncios: sim** (AdMob no
+   Free), segurança dos dados (respostas em `store-listing.md`) e **acesso ao app: exige login** —
+   informe e-mail e senha de uma conta de teste para a equipe de revisão da Play.
 7. **Primeiro envio:** o primeiro AAB precisa ser enviado **pelo Console** (Testes › Teste
    interno › Criar versão › enviar o `.aab` baixado do EAS). Depois disso,
    `npm run submit:android` funciona com a chave de conta de serviço.
@@ -74,6 +75,25 @@ EAS — `appVersionSource: remote`). A `version` visível ("1.0.0") fica no `app
    permissão de "Lançamentos".
 2. Baixar a chave JSON para `secrets/google-play-service-account.json` (pasta no `.gitignore`).
 3. `npm run submit:android` → sobe para a faixa **internal** como rascunho.
+
+### Países: Brasil e Estados Unidos (e outros)
+
+O app já é trilíngue (pt/es/en) e mostra preço em US$ para quem não é do Brasil.
+
+1. **Países:** em cada faixa (Teste fechado, Produção) › **Países/regiões** › adicionar
+   **Brasil** e **Estados Unidos** (a Argentina também está pronta: espanhol + US$). O teste
+   interno não tem restrição de país.
+2. **Ficha em inglês:** Presença na loja › Ficha principal › **Gerenciar traduções** › adicionar
+   **inglês (Estados Unidos) – en-US** e **espanhol (América Latina) – es-419**, com os textos
+   de `store-listing.md`. Capturas de tela em inglês são opcionais (sem elas, usa as em pt).
+3. **Preço do Pro nos EUA:** na assinatura `fishingdex_pro`, conferir o preço em **US$ 6,99**
+   (mensal) e **US$ 49,99** (anual) para os Estados Unidos (ver `revenuecat-setup.md`).
+4. **Impostos dos EUA:** Play Console › Configuração › Perfil de pagamentos e AdMob ›
+   Pagamentos pedem as **informações fiscais dos EUA** (formulário **W-8BEN** para quem não
+   mora nos EUA). Sem elas o Google pode reter uma parte maior dos ganhos.
+5. **Privacidade (leis estaduais dos EUA):** AdMob › Privacidade e mensagens ›
+   **Regulamentações estaduais dos EUA** › criar e publicar a mensagem. O app mostra o botão
+   **"Privacidade dos anúncios"** no Perfil (Free) quando o Google exige.
 
 ## 5. Antes da produção (pendências que a revisão da Play vai pegar)
 
