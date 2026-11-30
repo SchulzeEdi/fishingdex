@@ -23,7 +23,10 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://mfikwhzvkwdthfraghad.supabase.co",
         "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_UTpgC3w-TOQd4rTbW0MYNw_wS92kGMg",
-        "ADMOB_ANDROID_APP_ID": "ca-app-pub-3513684454002325~4538027606"
+        "ADMOB_ANDROID_APP_ID": "ca-app-pub-3513684454002325~4538027606",
+        "EXPO_PUBLIC_ADMOB_NATIVE_ID": "ca-app-pub-3513684454002325/1032850682",
+        "EXPO_PUBLIC_ADMOB_BANNER_ID": "ca-app-pub-3513684454002325/6055957551",
+        "EXPO_PUBLIC_ADMOB_REWARDED_ID": "ca-app-pub-3513684454002325/3990186515"
       }
     }
   },

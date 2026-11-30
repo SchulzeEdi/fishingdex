@@ -10,7 +10,13 @@ verdade, falta criar a conta do AdMob e colocar os IDs reais no build.
 | Conta AdMob | criada | — |
 | ID do app | `ca-app-pub-3513684454002325~4538027606` | `eas.json` (`ADMOB_ANDROID_APP_ID`) |
 | ID do editor | `pub-3513684454002325` | `public/app-ads.txt` |
-| Blocos (nativo, banner, premiado) | **pendente** — até lá o app usa os blocos de teste | `eas.json` |
+| Bloco nativo | `ca-app-pub-3513684454002325/1032850682` | `eas.json` › `production` |
+| Bloco banner | `ca-app-pub-3513684454002325/6055957551` | `eas.json` › `production` |
+| Bloco premiado | `ca-app-pub-3513684454002325/3990186515` | `eas.json` › `production` |
+
+Os blocos reais ficam **só no perfil `production`** (AAB da Play). O APK `preview` continua com os
+blocos de teste do Google, para que testes internos nunca gerem tráfego inválido na conta.
+Os blocos foram criados **sem** "Lances de parceiros" (isso é só para mediação de terceiros).
 
 ## O modelo
 
