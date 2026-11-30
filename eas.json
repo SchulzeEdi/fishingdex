@@ -11,7 +11,8 @@
       },
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://mfikwhzvkwdthfraghad.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_UTpgC3w-TOQd4rTbW0MYNw_wS92kGMg"
+        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_UTpgC3w-TOQd4rTbW0MYNw_wS92kGMg",
+        "ADMOB_ANDROID_APP_ID": "ca-app-pub-3513684454002325~4538027606"
       }
     },
     "production": {
@@ -21,7 +22,8 @@
       },
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://mfikwhzvkwdthfraghad.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_UTpgC3w-TOQd4rTbW0MYNw_wS92kGMg"
+        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_UTpgC3w-TOQd4rTbW0MYNw_wS92kGMg",
+        "ADMOB_ANDROID_APP_ID": "ca-app-pub-3513684454002325~4538027606"
       }
     }
   },
