@@ -4,6 +4,18 @@ O código está pronto (app + servidor). Falta configurar as contas, o que só o
 Enquanto a chave pública do RevenueCat não estiver no build, o app segue com a **compra de
 demonstração** (Pro sem cobrança) — nada quebra.
 
+## Estado
+
+| Item | Situação |
+|---|---|
+| Projeto e app Play Store no RevenueCat | criados (app `rc-d84ec7173e`) |
+| Chave pública `goog_...` | no `eas.json` › `production` |
+| App no Play Console | aguardando a verificação da conta (identidade + celular Android) |
+| Assinatura, conta de serviço, produtos, entitlement, oferta, webhook, chave `sk_` | pendentes |
+
+Enquanto a assinatura não existir na Play, o build de produção mostra o paywall como
+"indisponível" (sem ofertas), sem quebrar nada.
+
 ## Como funciona
 
 ```
@@ -55,11 +67,14 @@ gerenciar pedidos/assinaturas) e baixar o JSON. Pode levar até 36 h para valer.
 
 ### 4. Chaves
 - **Chave pública do SDK Android** (`goog_...`, em Project settings › API keys): é pública, vai
-  no app. Coloque em `eas.json` (perfis `preview` e `production`) como
-  `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` — ou me mande que eu coloco.
-- **Chave secreta** (`sk_...`): **não mande no chat nem coloque no repositório**. Rode você:
+  no app. **Configurada** em `eas.json`, só no perfil `production`, como
+  `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`. O APK `preview` fica sem ela de propósito: APK instalado
+  fora da Play não consegue comprar, então ele segue com a compra de demonstração para testes.
+- **Chave secreta** (`sk_...`): crie em **+ New secret API key** escolhendo a versão **V1** (a
+  função `sync-subscription` usa `GET /v1/subscribers`; chave V2 não funciona nela). **Não mande no
+  chat nem coloque no repositório.** Rode você, num terminal normal:
   ```
-  npx supabase secrets set REVENUECAT_SECRET_KEY=sk_...
+  npx supabase secrets set REVENUECAT_SECRET_KEY=sk_... --project-ref mfikwhzvkwdthfraghad
   ```
 
 ### 5. Gerar o build e testar
