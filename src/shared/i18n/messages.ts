@@ -116,6 +116,7 @@ const pt = {
   'ads.rewardLimit': 'Você já usou os vídeos deste mês.',
   'ads.rewardTooSoon': 'Espere alguns segundos para o próximo vídeo.',
   'ads.rewardUnavailable': 'Nenhum vídeo disponível agora. Tente mais tarde.',
+  'ads.privacyOptions': 'Privacidade dos anúncios',
 
   'catch.register': 'Registrar captura',
   'catch.sizeRequired': 'Informe o tamanho para entrar no ranking',
@@ -325,6 +326,7 @@ const es: Messages = {
   'ads.rewardLimit': 'Ya usaste los videos de este mes.',
   'ads.rewardTooSoon': 'Espera unos segundos para el próximo video.',
   'ads.rewardUnavailable': 'No hay videos disponibles ahora. Intenta más tarde.',
+  'ads.privacyOptions': 'Privacidad de los anuncios',
 
   'catch.register': 'Registrar captura',
   'catch.sizeRequired': 'Indica el tamaño para entrar al ranking',
@@ -531,6 +533,7 @@ const en: Messages = {
   'ads.rewardLimit': "You've used this month's videos.",
   'ads.rewardTooSoon': 'Wait a few seconds for the next video.',
   'ads.rewardUnavailable': 'No videos available right now. Try again later.',
+  'ads.privacyOptions': 'Ad privacy choices',
 
   'catch.register': 'Log a catch',
   'catch.sizeRequired': 'Enter the size to join the ranking',
