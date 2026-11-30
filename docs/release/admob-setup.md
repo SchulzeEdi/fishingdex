@@ -3,6 +3,15 @@
 O app já mostra anúncios **de teste** do Google (nunca pagam nem cobram). Para ganhar dinheiro de
 verdade, falta criar a conta do AdMob e colocar os IDs reais no build.
 
+## Estado
+
+| Item | Valor | Onde |
+|---|---|---|
+| Conta AdMob | criada | — |
+| ID do app | `ca-app-pub-3513684454002325~4538027606` | `eas.json` (`ADMOB_ANDROID_APP_ID`) |
+| ID do editor | `pub-3513684454002325` | `public/app-ads.txt` |
+| Blocos (nativo, banner, premiado) | **pendente** — até lá o app usa os blocos de teste | `eas.json` |
+
 ## O modelo
 
 | | Free | Pro (R$ 19,90) |
