@@ -2,6 +2,14 @@
 // (eas.json). Sem ele, usa o App ID de TESTE do Google (anúncios de teste, nunca cobra/paga).
 const ADMOB_TEST_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 
+// O SDK do AdMob traz o WorkManager, que cria o banco do Room por reflexão. Sem estas regras o R8
+// apaga o construtor de WorkDatabase_Impl e o app fecha ao abrir ("Failed to create an instance
+// of androidx.work.impl.WorkDatabase").
+const PROGUARD_RULES = [
+  '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+  '-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }',
+].join('\n');
+
 module.exports = ({ config }) => ({
   ...config,
   plugins: [
@@ -14,5 +22,6 @@ module.exports = ({ config }) => ({
         delayAppMeasurementInit: true,
       },
     ],
+    ['expo-build-properties', { android: { extraProguardRules: PROGUARD_RULES } }],
   ],
 });
