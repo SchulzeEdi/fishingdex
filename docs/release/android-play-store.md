@@ -65,9 +65,16 @@ EAS — `appVersionSource: remote`). A `version` visível ("1.0.0") fica no `app
 7. **Primeiro envio:** o primeiro AAB precisa ser enviado **pelo Console** (Testes › Teste
    interno › Criar versão › enviar o `.aab` baixado do EAS). Depois disso,
    `npm run submit:android` funciona com a chave de conta de serviço.
-8. **Conta pessoal nova:** a Play exige **teste fechado com pelo menos 12 testadores por 14
-   dias seguidos** antes de liberar a produção. Planeje: teste interno → teste fechado (12+
-   e-mails) → solicitar acesso à produção.
+8. **Conta de organização (feito em 01/12/2026):** a conta nasceu pessoal, e conta pessoal nova
+   exige teste fechado com 12 testadores por 14 dias antes da produção. Ela foi **convertida em
+   organização** (MEI, D-U-N-S 572989610), o que dispensa essa regra. A conversão pediu:
+   - site da organização verificado no Search Console com a mesma conta Google:
+     **`https://fishingdex.app`** (domínio comprado na Vercel, DNS na Vercel);
+   - e-mail de contato **no domínio do site** e diferente da conta Google:
+     **`contato@fishingdex.app`**, redirecionado para o Gmail pelo Forward Email (plano grátis,
+     só DNS: MX `mx1/mx2.forwardemail.net` + TXT `forward-email=contato:<gmail>`);
+   - documentos da empresa (Cartão CNPJ/CCMEI) e do titular, enviados pelo dono da conta.
+   O Google pede **72 h** depois da conversão antes de enviar apps novos para revisão.
 
 ### Envio automático (opcional)
 
