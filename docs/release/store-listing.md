@@ -100,8 +100,8 @@ Pro plan: no ads, unlimited catches and your catches in the feed and ranking.
 | O app coleta ou compartilha dados do usuário? | **Coleta: sim. Compartilha: sim** — com o Google (AdMob) para publicidade. O Supabase e o RevenueCat são operadores. |
 | Dados criptografados em trânsito? | **Sim** (HTTPS) |
 | O usuário pode pedir exclusão? | **Sim** — no app (Perfil › Excluir conta) e por e-mail |
-| URL de exclusão de conta (exigida pela Play) | https://github.com/SchulzeEdi/fishingdex/blob/main/docs/legal/privacy-policy.md#5-seus-direitos-e-exclusão-da-conta |
-| Política de privacidade | https://github.com/SchulzeEdi/fishingdex/blob/main/docs/legal/privacy-policy.md |
+| URL de exclusão de conta (exigida pela Play) | https://fishingdex.app/privacy.html#5-seus-direitos-e-exclusao-da-conta |
+| Política de privacidade | https://fishingdex.app/privacy.html (Termos: https://fishingdex.app/terms.html). Geradas de `docs/legal/*.md` por `scripts/legal/render-legal-pages.mjs` — o GitHub devolveu 503 ao verificador da Play. |
 
 Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicação, finalidade
 **Funcionalidade do app** + **Gerenciamento da conta**):
