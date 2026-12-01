@@ -57,8 +57,8 @@ Onde ficam os anúncios (só para Free):
 5. **app-ads.txt** (o AdMob exige para pagar): com seu ID de editor (`pub-...`, em Configurações
    › Informações da conta), eu crio `public/app-ads.txt` com a linha
    `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` — ele vai para o site na Vercel.
-   No Play Console, o **site do desenvolvedor** da ficha precisa ser esse domínio
-   (`https://fishingdex-seven.vercel.app`).
+   No Play Console, o **site do desenvolvedor** da ficha precisa ser esse domínio:
+   **`https://fishingdex.app`** (no ar: `https://fishingdex.app/app-ads.txt`).
 6. **Mensagens de consentimento** (AdMob › Privacidade e mensagens): crie e publique a mensagem
    **GDPR** (Europa/Reino Unido) e a de **Regulamentações estaduais dos EUA**. O app abre o
    formulário do Google quando for exigido e, onde a lei pede, mostra no Perfil (Free) o botão

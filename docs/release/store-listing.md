@@ -124,6 +124,11 @@ Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicaçã
 | Ícone | `docs/release/store-assets/play-icon-512.png` | 512×512 PNG |
 | Arte de destaque | `docs/release/store-assets/feature-graphic-{pt-BR,es,en}.png` | 1024×500 PNG/JPG |
 | Capturas de tela | tirar no aparelho com o APK instalado | 2 a 8, proporção entre 9:16 e 16:9 |
+| Ícone do desenvolvedor | `docs/release/store-assets/developer-icon-512.png` | 512×512 PNG |
+| Cabeçalho da página de desenvolvedor | `docs/release/store-assets/developer-header-4096x2304.png` | 4096×2304 PNG/JPG, até 1 MB |
+
+Os dois da página de desenvolvedor saem de `scripts/brand/render-developer-page.mjs` (mesma marca
+e fontes do design system).
 
 Sugestão de capturas de tela (nesta ordem): Dex com uma espécie "Nova" · momento "Nova
 espécie desbloqueada!" · Ranking com pódio · Feed · Registrar captura · Perfil.
