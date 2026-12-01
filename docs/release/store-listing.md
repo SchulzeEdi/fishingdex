@@ -123,12 +123,21 @@ Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicaçã
 |---|---|---|
 | Ícone | `docs/release/store-assets/play-icon-512.png` | 512×512 PNG |
 | Arte de destaque | `docs/release/store-assets/feature-graphic-{pt-BR,es,en}.png` | 1024×500 PNG/JPG |
-| Capturas de tela | tirar no aparelho com o APK instalado | 2 a 8, proporção entre 9:16 e 16:9 |
+| Capturas de tela (pt-BR) | `docs/release/store-assets/screenshots/pt-BR/1..6-*.png` | 2 a 8; lado maior ≤ 2× o menor (1200×2400, com margem na cor de fundo) |
 | Ícone do desenvolvedor | `docs/release/store-assets/developer-icon-512.png` | 512×512 PNG |
 | Cabeçalho da página de desenvolvedor | `docs/release/store-assets/developer-header-4096x2304.png` | 4096×2304 PNG/JPG, até 1 MB |
 
 Os dois da página de desenvolvedor saem de `scripts/brand/render-developer-page.mjs` (mesma marca
 e fontes do design system).
 
-Sugestão de capturas de tela (nesta ordem): Dex com uma espécie "Nova" · momento "Nova
+Capturas tiradas no emulador com a conta de demonstração `capturas.demo@fishingdex.app` (Pro, 4 espécies). Sugestão de ordem: Dex com uma espécie "Nova" · momento "Nova
 espécie desbloqueada!" · Ranking com pódio · Feed · Registrar captura · Perfil.
+
+## Estado no Play Console (01/12/2026)
+
+- Ficha principal **pt-BR + en-US + es-419** salva e "Pronta para revisão" (textos desta página; imagens do idioma padrão).
+- Categoria **Esportes**; contato `contato@fishingdex.app`; site `https://fishingdex.app`.
+- Conteúdo do app completo: política (`fishingdex.app/privacy.html`), anúncios, ID de publicidade,
+  classificação (14 anos BR / Livre EUA), público-alvo 18+, segurança dos dados, detalhes do login
+  (conta `revisao.play@fishingdex.app`; senha fora do repositório).
+- Teste interno com a versão 9 (1.0.0) e a lista `fishingdex-testadores`.
