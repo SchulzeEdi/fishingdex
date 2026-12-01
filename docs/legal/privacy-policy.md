@@ -1,6 +1,6 @@
 # Política de Privacidade — fishingdex
 
-_Última atualização: 27 de novembro de 2026_
+_Última atualização: 1 de dezembro de 2026_
 
 O **fishingdex** ("app") é um diário de pesca esportiva com coleção de espécies e ranking.
 Esta política explica quais dados coletamos, para quê e como você controla esses dados.
@@ -45,8 +45,8 @@ comunicações são criptografadas (HTTPS).
 ## 4. Assinatura Pro
 
 A assinatura Pro é cobrada pelo Google Play e gerenciada pelo RevenueCat (que recebe o id da sua
-conta e o status da assinatura). O fishingdex não recebe nem guarda dados de cartão. Na versão de
-testes, "Assinar Pro" pode ativar o Pro sem cobrança.
+conta e o status da assinatura). O fishingdex não recebe nem guarda dados de cartão. Cancele quando
+quiser em Google Play › Pagamentos e assinaturas; o Pro continua até o fim do período pago.
 
 ## 5. Seus direitos e exclusão da conta
 
@@ -67,13 +67,13 @@ Mudanças nesta política serão publicadas nesta página, com a data de atualiz
 
 ## 8. Contato
 
-edersonschulze@gmail.com
+contato@fishingdex.app (ou edersonschulze@gmail.com)
 
 ---
 
 # Privacy Policy — fishingdex (English)
 
-_Last updated: November 27, 2026_
+_Last updated: December 1, 2026_
 
 **fishingdex** is a sport fishing log with a species collection and a ranking.
 
@@ -87,9 +87,9 @@ _Last updated: November 27, 2026_
 - **Storage:** Supabase (database, authentication and photo storage), protected by per-user
   security rules; all traffic uses HTTPS.
 - **Device permissions:** camera only when you tap "Take photo"; photos through the system picker.
-- **Pro:** in this test version "Go Pro" unlocks Pro at no charge. Real billing will be handled by
-  Google Play; fishingdex never receives card data.
+- **Pro:** billed by Google Play and managed by RevenueCat (which receives your account id and
+  subscription status); fishingdex never receives card data. Cancel anytime in Google Play.
 - **Account deletion:** **Profile › Delete account** in the app deletes your account and all data
   immediately. Without app access, email us from the account's address and we delete within 7 days.
 - **Children:** the app is not directed to children under 13.
-- **Contact:** edersonschulze@gmail.com
+- **Contact:** contato@fishingdex.app (or edersonschulze@gmail.com)

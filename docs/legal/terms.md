@@ -32,4 +32,4 @@ automática e cancelamento pela própria loja.
 Você pode excluir sua conta a qualquer momento em **Perfil › Excluir conta**.
 
 ## 6. Contato
-edersonschulze@gmail.com
+contato@fishingdex.app (ou edersonschulze@gmail.com)
