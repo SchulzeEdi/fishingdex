@@ -171,6 +171,14 @@ export function SpeciesScreen({ speciesId }: { speciesId: string }) {
         onPress={() => router.push({ pathname: '/register', params: { species: species.id } })}
         style={styles.cta}
       />
+      <Button
+        label={t('fishery.whereToFish')}
+        variant="secondary"
+        icon="map-pin"
+        block
+        onPress={() => router.push({ pathname: '/fisheries', params: { species: species.id } })}
+        style={styles.whereToFish}
+      />
     </Screen>
   );
 }
@@ -201,4 +209,5 @@ const styles = StyleSheet.create({
   stat: { flex: 1, gap: spacing.xs, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1 },
   locked: { gap: spacing.xs, marginTop: spacing.xl },
   cta: { marginTop: spacing.xl },
+  whereToFish: { marginTop: spacing.sm },
 });

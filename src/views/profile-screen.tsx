@@ -23,6 +23,7 @@ import {
   showsAds,
   usePrivacyOptionsRequired,
 } from '@/features/ads';
+import { fetchIsAdmin } from '@/features/fishery-admin';
 import { deleteAccount, signOut } from '@/features/session';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
@@ -74,6 +75,7 @@ export function ProfileScreen() {
   const [busy, setBusy] = useState<'signOut' | 'delete' | 'plan' | null>(null);
   const rewards = useAsync(fetchMonthAdRewards, `rewards:${profile?.id}`, showsAds(plan));
   const extra = rewards.data ?? 0;
+  const admin = useAsync(fetchIsAdmin, `is-admin:${profile?.id}`, !!profile);
 
   const run = async (kind: 'signOut' | 'delete' | 'plan', action: () => Promise<unknown>) => {
     setBusy(kind);
@@ -169,6 +171,17 @@ export function ProfileScreen() {
           block
           onPress={() => router.push('/profile-edit')}
         />
+        <Button
+          label={t('fishery.nearMe')}
+          variant="secondary"
+          icon="map-pin"
+          block
+          onPress={() => router.push('/fisheries')}
+        />
+        <Button label={t('myFisheries.entry')} variant="secondary" block onPress={() => router.push('/my-fisheries')} />
+        {admin.data ? (
+          <Button label={t('admin.title')} variant="secondary" block onPress={() => router.push('/admin-fisheries')} />
+        ) : null}
         <Button
           label={t('auth.signOut')}
           variant="secondary"

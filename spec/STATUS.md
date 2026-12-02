@@ -73,7 +73,7 @@
 | D-6 | Ranking por tamanho (foto obrigatoria); recortes global/especie/periodo/pais | PRD-V1-01 | vigente |
 | D-7 | Social = seguir + curtir, sem comentarios | PRD-V1-01 | vigente |
 | D-8 | Marketplace so contato WhatsApp, sem agendamento interno na V1 | PRD-V1-01 | vigente |
-| D-9 | ~~Free = 3 capturas/mes isolado~~ → **Free vê feed/ranking com anúncios + até 3 capturas extras por vídeo; Pro = sem anúncios, ilimitado e visível** (CHG-005); listagem de pesqueiro paga | PRD-V1-01 / CHG-005 | vigente |
+| D-9 | ~~Free = 3 capturas/mes isolado~~ → **Free vê feed/ranking com anúncios + até 3 capturas extras por vídeo; Pro = sem anúncios, ilimitado e visível** (CHG-005); ~~listagem de pesqueiro paga~~ → **pesqueiro Básico grátis (moderado) + Parceiro pago R$ 79 / US$ 29 por mês, vendido fora do app** (CHG-006) | PRD-V1-01 / CHG-005 / CHG-006 | vigente |
 | D-10 | Online-only na V1 (sem offline/sync) | PRD-V1-01 | vigente |
 | D-11 | Catalogo de especies por curadoria posterior | PRD-V1-01 | vigente |
 | D-12 | Colecao de especies (Dex/Pokedex) | PRD-V1-01 / CHG-002 | vigente |
@@ -95,12 +95,14 @@
 | DT-03 | ✅ RLS por auth.uid() no Postgres — feito na SPRINT-007 | SPRINT-002 | — |
 | DT-04 | ✅ Acesso a dados via RLS + RPC no Supabase (ADR-0008) — SPRINT-007 | SPRINT-003 | — |
 | DT-05 | Adapters RevenueCat/Stripe + checkout real | SPRINT-004 | alta |
-| DT-06 | UI dos fluxos (registrar, feed, ranking, paywall ✅ na SPRINT-006 com dados locais; pesqueiros pendente) | SPRINT-003/004 | media |
+| DT-06 | ✅ UI dos fluxos — pesqueiros feitos no CHG-006 (busca, ficha, cadastro do dono, moderação) | SPRINT-003/004 | — |
 | DT-07 | Cobrança real: **código pronto** (RevenueCat no app + webhook/sync no Supabase); falta configurar Play Console + RevenueCat (`docs/release/revenuecat-setup.md`) e desligar a demo | SPRINT-006 | alta |
 | DT-08 | ✅ Feed/ranking reais (sem exemplos locais) — SPRINT-007 | SPRINT-006 | — |
 | DT-09 | SMTP próprio (confirmação de cadastro, esqueci a senha) | SPRINT-007 | alta |
 | DT-10 | Seguir pescadores (feed hoje é da comunidade Pro) | SPRINT-007 | media |
 | DT-11 | Login com Google/Apple (D-5) | SPRINT-007 | media |
+| DT-12 | Checkout automático do plano Parceiro (Stripe/Pix, ADR-0004); hoje ativação manual pelo admin | CHG-006 | baixa |
+| DT-13 | Ranking por pesqueiro (captura marcada no pesqueiro) — principal argumento de venda do Parceiro | CHG-006 | media |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |
@@ -118,6 +120,7 @@
 | CHG-001 | constitution (P4/P5/P12/aditivos) | Stack de UI/deploy: Next.js web -> React Native + Expo (app nas lojas) | Sem tasks reabertas (Fase 2); Fase 4 nasce com stack Expo. Ver `spec/changes/CHG-001-*.md` |
 | CHG-002 | PRD-V1-01 (D-12/D-13/D-14) + architecture + ADR-0007 | Dex, integridade do ranking (anti "mentira de pescador"), catálogo regionalizado, PostGIS | Backlog da Fase 6 cobre; refletido no scaffold. Ver `spec/changes/CHG-002-*.md` |
 | CHG-005 | PRD-V1-01 (D-9) + monetization | Modelo híbrido: anúncios AdMob no Free + Pro sem anúncios | Migration `hybrid_ads`, slice `features/ads`; Play: contém anúncios + Data safety. Ver `spec/changes/CHG-005-*.md` |
+| CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |
 | CHG-003 | design-tokens (aditivo) + versão do Expo | Design system v2 (Claude Design) + SDK 58 para a Play (targetSdk 36) | Sem tasks reabertas; DT-07/DT-08 novos. Ver `spec/changes/CHG-003-*.md` |
 

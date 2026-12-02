@@ -24,7 +24,8 @@ create table auth.users (
   raw_user_meta_data jsonb default '{}'::jsonb
 );
 create function auth.uid() returns uuid language sql stable as $$
-  select nullif(current_setting('request.jwt.claims', true)::jsonb ->> 'sub', '')::uuid
+  -- Sem claims (anon depois de um commit) = sem usuário, como no Supabase.
+  select nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub', '')::uuid
 $$;
 grant execute on function auth.uid() to anon, authenticated;
 

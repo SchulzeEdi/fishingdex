@@ -7,3 +7,8 @@ export { ProScreen } from './pro-screen';
 export { RankingScreen } from './ranking-screen';
 export { RegisterCatchScreen } from './register-catch-screen';
 export { SpeciesScreen } from './species-screen';
+export { AdminFisheriesScreen } from './admin-fisheries-screen';
+export { FisheriesScreen } from './fisheries-screen';
+export { FisheryEditScreen } from './fishery-edit-screen';
+export { FisheryScreen } from './fishery-screen';
+export { MyFisheriesScreen } from './my-fisheries-screen';

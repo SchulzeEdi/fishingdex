@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fishingdex para pesqueiros</title>
+<meta name="description" content="Pesque-pague, pesca esportiva e camping: apareça para os pescadores que procuram onde pescar. Cadastro grátis; plano Parceiro com destaque.">
+<style>
+  :root { --primary:#0e4d5c; --ink:#0b1f24; --muted:#5a564c; --sand:#f7f5f0; --line:#e3dfd5; --accent:#21c0a8; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --primary:#5fd0bd; --ink:#e8f1ef; --muted:#a9b4b1; --sand:#071519; --line:#1d3a40; --card:#0d2328; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--sand); color:var(--ink);
+    font:16px/1.6 -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif; }
+  header { background:#0e4d5c; color:#f7f5f0; padding:20px 16px; }
+  header a { color:#f7f5f0; text-decoration:none; font-weight:700; font-size:20px; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:30px; line-height:1.2; margin:8px 0 8px; }
+  h2 { margin-top:40px; font-size:21px; }
+  .lead { color:var(--muted); font-size:18px; margin:0; }
+  a { color:var(--primary); }
+  .plans { display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px; }
+  @media (min-width: 640px) { .plans { grid-template-columns:1fr 1fr; } }
+  .plan { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .plan.partner { border:2px solid var(--primary); }
+  .plan h3 { margin:0 0 4px; font-size:19px; }
+  .price { font-size:26px; font-weight:700; margin:4px 0 12px; }
+  .price small { font-size:14px; font-weight:500; color:var(--muted); }
+  .plan ul { margin:0; padding-left:20px; }
+  .plan li { margin:4px 0; }
+  ol li { margin:8px 0; }
+  .cta { display:inline-block; margin-top:12px; background:#0e4d5c; color:#f7f5f0; text-decoration:none;
+    padding:12px 20px; border-radius:12px; font-weight:600; }
+  .note { color:var(--muted); font-size:14px; }
+  dt { font-weight:600; margin-top:16px; }
+  dd { margin:4px 0 0; color:var(--muted); }
+  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:16px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><a href="/">fishingdex</a></header>
+<main>
+  <h1>Seu pesqueiro no fishingdex</h1>
+  <p class="lead">Pesque-pague, pesca esportiva ou camping com pesca: apareça para os pescadores da região que procuram onde pescar e receba o contato direto no seu WhatsApp.</p>
+
+  <h2>Planos</h2>
+  <div class="plans">
+    <section class="plan">
+      <h3>Básico</h3>
+      <p class="price">Grátis</p>
+      <ul>
+        <li>Aparece na busca e no "perto de mim"</li>
+        <li>Nome, tipo de pesca, cidade e distância</li>
+        <li>Camping sim/não</li>
+        <li>Botões "Falar no WhatsApp" e "Como chegar"</li>
+        <li>Números de visitas e cliques dos últimos 30 dias</li>
+      </ul>
+    </section>
+    <section class="plan partner">
+      <h3>Parceiro</h3>
+      <p class="price">R$ 79 <small>por mês · US$ 29 fora do Brasil</small></p>
+      <ul>
+        <li>Tudo do Básico</li>
+        <li><strong>No topo da busca</strong>, com selo Parceiro</li>
+        <li>Até 6 fotos</li>
+        <li>Preços: entrada/diária, peixe por kg e camping</li>
+        <li>Estrutura: restaurante, banheiro, aluguel de equipamento, iscas e mais</li>
+        <li>Espécies do pesqueiro: aparece em "Onde pescar" de cada peixe</li>
+        <li>Horário, endereço, Instagram e descrição</li>
+      </ul>
+    </section>
+  </div>
+  <p class="note">Você preenche tudo desde o cadastro. Os campos do Parceiro aparecem para os pescadores enquanto o plano estiver ativo; se não renovar, o pesqueiro volta para o Básico, sem perder nada.</p>
+
+  <h2>Como cadastrar</h2>
+  <ol>
+    <li>Baixe o fishingdex na <a href="https://play.google.com/store/apps/details?id=com.schulzeedi.fishingdex">Google Play</a> e crie sua conta.</li>
+    <li>Vá em <strong>Perfil › Meu pesqueiro › Cadastrar pesqueiro</strong>. Se estiver no pesqueiro, toque em "usar minha localização".</li>
+    <li>A gente confere o cadastro (é rápido) e ele passa a aparecer na busca.</li>
+  </ol>
+
+  <h2>Quero ser Parceiro</h2>
+  <p>Mande um e-mail com o nome do seu pesqueiro e a cidade. A gente responde com as formas de pagamento (Pix ou cartão) e ativa o plano.</p>
+  <a class="cta" href="mailto:contato@fishingdex.app?subject=Quero%20ser%20Parceiro%20do%20fishingdex">contato@fishingdex.app</a>
+
+  <h2>Perguntas</h2>
+  <dl>
+    <dt>Preciso pagar para aparecer?</dt>
+    <dd>Não. O plano Básico é grátis e aparece na busca.</dd>
+    <dt>Os pescadores reservam pelo app?</dt>
+    <dd>Não. O contato é direto com você pelo WhatsApp; o fishingdex não cobra comissão.</dd>
+    <dt>Posso mudar preços e fotos depois?</dt>
+    <dd>Sim, pelo app, a qualquer momento.</dd>
+    <dt>Como cancelo o Parceiro?</dt>
+    <dd>É só não renovar. O plano vence na data combinada e o pesqueiro continua no Básico.</dd>
+  </dl>
+
+  <footer>
+    <a href="/privacy.html">Política de Privacidade</a> · <a href="/terms.html">Termos de Uso</a> · contato@fishingdex.app
+  </footer>
+</main>
+</body>
+</html>

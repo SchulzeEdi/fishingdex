@@ -22,7 +22,10 @@ for (let i = 0; i < 120; i++) {
 const files = [
   'supabase/tests/00_supabase_shim.sql',
   ...readdirSync('supabase/migrations').filter((f) => f.endsWith('.sql')).sort().map((f) => `supabase/migrations/${f}`),
-  'supabase/tests/01_rules_and_rls.sql',
+  ...readdirSync('supabase/tests')
+    .filter((f) => f.endsWith('.sql') && f !== '00_supabase_shim.sql')
+    .sort()
+    .map((f) => `supabase/tests/${f}`),
 ];
 try {
   for (const f of files) {

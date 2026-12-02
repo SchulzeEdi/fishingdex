@@ -1,6 +1,6 @@
 # Política de Privacidade — fishingdex
 
-_Última atualização: 1 de dezembro de 2026_
+_Última atualização: 2 de dezembro de 2026_
 
 O **fishingdex** ("app") é um diário de pesca esportiva com coleção de espécies e ranking.
 Esta política explica quais dados coletamos, para quê e como você controla esses dados.
@@ -15,6 +15,9 @@ Esta política explica quais dados coletamos, para quê e como você controla es
 | Fotos das capturas | Comprovar a captura e ilustrar o diário, o feed e o ranking | Sim, para assinantes Pro |
 | Curtidas | Contagem de curtidas no feed | Só a contagem |
 | Plano (Free/Pro) | Liberar recursos do Pro | Não |
+| Localização do aparelho (aproximada) | Mostrar pesqueiros perto de você, só enquanto você usa a tela Pesqueiros | Não — usada na busca e não é guardada |
+| Cadastro de pesqueiro (dono): nome, tipo, cidade, localização do pesqueiro, WhatsApp, preços, estrutura, fotos, Instagram | Divulgar o estabelecimento para os pescadores | Sim, para todos (é um anúncio público do estabelecimento) |
+| Visitas e cliques na ficha de um pesqueiro | Mostrar ao dono quantas pessoas viram e chamaram (números agregados por dia) | Só os totais, para o dono |
 
 Quem usa o plano **Free** não aparece para outros usuários (feed e ranking).
 
@@ -41,6 +44,9 @@ comunicações são criptografadas (HTTPS).
 
 - **Câmera:** só quando você toca em "Tirar foto" para fotografar uma captura.
 - **Fotos:** a escolha de imagem usa o seletor de fotos do sistema; o app só recebe a foto que você escolher.
+- **Localização:** só "enquanto o app está em uso", nunca em segundo plano. Aproximada para listar
+  pesqueiros perto de você; precisa só quando o dono toca em "usar minha localização" para marcar o
+  pesqueiro no mapa. Você pode negar e buscar pelo nome ou pela cidade.
 
 ## 4. Assinatura Pro
 
@@ -73,7 +79,7 @@ contato@fishingdex.app (ou edersonschulze@gmail.com)
 
 # Privacy Policy — fishingdex (English)
 
-_Last updated: December 1, 2026_
+_Last updated: December 2, 2026_
 
 **fishingdex** is a sport fishing log with a species collection and a ranking.
 
@@ -86,7 +92,12 @@ _Last updated: December 1, 2026_
   requested where required by law. Pro has no ads. No third-party analytics; we don't sell data.
 - **Storage:** Supabase (database, authentication and photo storage), protected by per-user
   security rules; all traffic uses HTTPS.
-- **Device permissions:** camera only when you tap "Take photo"; photos through the system picker.
+- **Fishing spots:** the app uses your device's approximate location only while you use the
+  Fishing spots screen, to list nearby spots; it is not stored. Spot owners publish their
+  listing (name, type, city, spot location, WhatsApp, prices, amenities, photos, Instagram) to
+  everyone. Owners see daily totals of views and taps on their listing.
+- **Device permissions:** camera only when you tap "Take photo"; photos through the system picker;
+  location only while the app is in use (never in the background), and you can deny it.
 - **Pro:** billed by Google Play and managed by RevenueCat (which receives your account id and
   subscription status); fishingdex never receives card data. Cancel anytime in Google Play.
 - **Account deletion:** **Profile › Delete account** in the app deletes your account and all data

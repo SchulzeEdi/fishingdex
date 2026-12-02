@@ -25,6 +25,8 @@ interface TextFieldProps {
   maxLength?: number;
   returnKeyType?: 'done' | 'next' | 'search';
   secureTextEntry?: boolean;
+  /** Texto longo (descrição): caixa de várias linhas. */
+  multiline?: boolean;
 }
 
 /** Campo com label sempre visível. Foco: borda primary + halo accent. */
@@ -43,6 +45,7 @@ export function TextField({
   maxLength,
   returnKeyType,
   secureTextEntry,
+  multiline,
 }: TextFieldProps) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
@@ -60,6 +63,7 @@ export function TextField({
         <View
           style={[
             styles.input,
+            multiline && styles.inputMultiline,
             { borderColor, backgroundColor: disabled ? colors.surfaceMuted : colors.surface },
           ]}
         >
@@ -75,12 +79,14 @@ export function TextField({
             maxLength={maxLength}
             returnKeyType={returnKeyType}
             secureTextEntry={secureTextEntry}
+            multiline={multiline}
+            textAlignVertical={multiline ? 'top' : undefined}
             autoComplete={secureTextEntry ? 'password' : keyboardType === 'email-address' ? 'email' : undefined}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             accessibilityLabel={label}
             accessibilityHint={error ?? help}
-            style={[styles.native, { color: disabled ? colors.textMuted : colors.text }]}
+            style={[styles.native, multiline && styles.nativeMultiline, { color: disabled ? colors.textMuted : colors.text }]}
           />
           {unit ? (
             <AppText variant="label" style={[styles.unit, { color: colors.textMuted }]}>
@@ -117,6 +123,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
   },
+  inputMultiline: { height: undefined, minHeight: 120, alignItems: 'flex-start', paddingVertical: spacing.sm },
   native: {
     flex: 1,
     minWidth: 0,
@@ -124,6 +131,7 @@ const styles = StyleSheet.create({
     fontFamily: textStyles.body.fontFamily,
     fontSize: textStyles.body.fontSize,
   },
+  nativeMultiline: { minHeight: 100, lineHeight: textStyles.body.lineHeight },
   unit: { fontFamily: textStyles.bodyStrong.fontFamily },
   help: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   helpText: { flexShrink: 1 },
