@@ -110,6 +110,9 @@ comunicações são criptografadas (HTTPS).</p>
 <ul>
 <li><strong>Câmera:</strong> só quando você toca em &quot;Tirar foto&quot; para fotografar uma captura.</li>
 <li><strong>Fotos:</strong> a escolha de imagem usa o seletor de fotos do sistema; o app só recebe a foto que você escolher.</li>
+<li><strong>Mapa:</strong> o mapa dos pesqueiros é carregado de serviços de terceiros (biblioteca MapLibre pela
+CDN jsDelivr e mapas do OpenFreeMap, com dados do OpenStreetMap). Como em qualquer página da web,
+eles recebem o endereço IP de quem abre o mapa; o fishingdex não envia seus dados a eles.</li>
 <li><strong>Localização:</strong> só &quot;enquanto o app está em uso&quot;, nunca em segundo plano. Aproximada para listar
 pesqueiros perto de você; precisa só quando o dono toca em &quot;usar minha localização&quot; para marcar o
 pesqueiro no mapa. Você pode negar e buscar pelo nome ou pela cidade.</li>
@@ -150,7 +153,9 @@ listing (name, type, city, spot location, WhatsApp, prices, amenities, photos, I
 everyone. Owners see daily totals of views and taps on their listing. If you tag a spot on a
 catch, it can appear in that spot&#39;s ranking (same rules as the main ranking; never private catches).</li>
 <li><strong>Device permissions:</strong> camera only when you tap &quot;Take photo&quot;; photos through the system picker;
-location only while the app is in use (never in the background), and you can deny it.</li>
+location only while the app is in use (never in the background), and you can deny it. The fishing
+spots map is loaded from third-party services (MapLibre via the jsDelivr CDN and OpenFreeMap maps,
+OpenStreetMap data), which receive your IP address like any web request.</li>
 <li><strong>Pro:</strong> billed by Google Play and managed by RevenueCat (which receives your account id and
 subscription status); fishingdex never receives card data. Cancel anytime in Google Play.</li>
 <li><strong>Account deletion:</strong> <strong>Profile › Delete account</strong> in the app deletes your account and all data

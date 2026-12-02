@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Linking, Platform, ScrollView, Share, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
@@ -21,6 +21,7 @@ import { RankingRow } from '@/features/ranking';
 import { confirmAction } from '@/shared/device';
 import { formatDate, formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
+import { MapView, type MapTheme } from '@/shared/map';
 import {
   AppText,
   Badge,
@@ -162,6 +163,27 @@ export function FisheryScreen({ fisheryId }: { fisheryId: string }) {
   const detail = useAsync(() => fetchFishery(fisheryId), `fishery:${fisheryId}:${profile?.id ?? 'anon'}`);
   const fishery = detail.data;
   const tracked = useRef(false);
+  const { scheme } = useTheme();
+  const mapTheme = useMemo<MapTheme>(
+    () => ({
+      dark: scheme === 'dark',
+      primary: colors.primary,
+      highlight: colors.highlight,
+      background: colors.background,
+      surface: colors.surface,
+    }),
+    [scheme, colors.primary, colors.highlight, colors.background, colors.surface],
+  );
+  const miniMap = useMemo(
+    () =>
+      fishery
+        ? {
+            markers: [{ id: fishery.id, lat: fishery.lat, lng: fishery.lng, title: fishery.name, highlight: fishery.isPartner }],
+            fallback: { lat: fishery.lat, lng: fishery.lng, zoom: 13 },
+          }
+        : null,
+    [fishery],
+  );
   const [reported, setReported] = useState(false);
 
   useEffect(() => {
@@ -284,6 +306,19 @@ export function FisheryScreen({ fisheryId }: { fisheryId: string }) {
         </View>
       </View>
 
+      {miniMap ? (
+        <MapView
+          markers={miniMap.markers}
+          fallback={miniMap.fallback}
+          fitKey={fishery.id}
+          theme={mapTheme}
+          interactive={false}
+          onTap={openDirections}
+          accessibilityLabel={t('fishery.mapPreview')}
+          style={styles.miniMap}
+        />
+      ) : null}
+
       {fishery.isMine ? (
         <OwnerPanel fishery={fishery} onEdit={() => router.push({ pathname: '/fishery-edit', params: { id: fishery.id } })} />
       ) : null}
@@ -376,6 +411,7 @@ export function FisheryScreen({ fisheryId }: { fisheryId: string }) {
 const styles = StyleSheet.create({
   photos: { borderRadius: radius.lg, alignSelf: 'center' },
   titleBlock: { gap: spacing.sm, marginTop: spacing.lg },
+  miniMap: { width: '100%', aspectRatio: 16 / 9, borderRadius: radius.lg, marginTop: spacing.lg },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   title: { flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },

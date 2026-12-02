@@ -46,6 +46,9 @@ comunicações são criptografadas (HTTPS).
 
 - **Câmera:** só quando você toca em "Tirar foto" para fotografar uma captura.
 - **Fotos:** a escolha de imagem usa o seletor de fotos do sistema; o app só recebe a foto que você escolher.
+- **Mapa:** o mapa dos pesqueiros é carregado de serviços de terceiros (biblioteca MapLibre pela
+  CDN jsDelivr e mapas do OpenFreeMap, com dados do OpenStreetMap). Como em qualquer página da web,
+  eles recebem o endereço IP de quem abre o mapa; o fishingdex não envia seus dados a eles.
 - **Localização:** só "enquanto o app está em uso", nunca em segundo plano. Aproximada para listar
   pesqueiros perto de você; precisa só quando o dono toca em "usar minha localização" para marcar o
   pesqueiro no mapa. Você pode negar e buscar pelo nome ou pela cidade.
@@ -100,7 +103,9 @@ _Last updated: December 2, 2026_
   everyone. Owners see daily totals of views and taps on their listing. If you tag a spot on a
   catch, it can appear in that spot's ranking (same rules as the main ranking; never private catches).
 - **Device permissions:** camera only when you tap "Take photo"; photos through the system picker;
-  location only while the app is in use (never in the background), and you can deny it.
+  location only while the app is in use (never in the background), and you can deny it. The fishing
+  spots map is loaded from third-party services (MapLibre via the jsDelivr CDN and OpenFreeMap maps,
+  OpenStreetMap data), which receive your IP address like any web request.
 - **Pro:** billed by Google Play and managed by RevenueCat (which receives your account id and
   subscription status); fishingdex never receives card data. Cancel anytime in Google Play.
 - **Account deletion:** **Profile › Delete account** in the app deletes your account and all data

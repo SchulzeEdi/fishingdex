@@ -26,7 +26,7 @@ export interface SearchOrigin {
 }
 
 /** Parâmetros da RPC search_fisheries. Com posição, o raio manda; sem posição, o país do perfil. */
-export function toSearchParams(filters: FisheryFilters, origin: SearchOrigin | null, country: string | null) {
+export function toSearchParams(filters: FisheryFilters, origin: SearchOrigin | null, country: string | null, limit = 50) {
   const query = filters.query.trim();
   return {
     p_lat: origin?.lat ?? null,
@@ -37,7 +37,7 @@ export function toSearchParams(filters: FisheryFilters, origin: SearchOrigin | n
     p_species: filters.speciesId,
     p_query: query.length >= 2 ? query : null,
     p_country: origin ? null : country,
-    p_limit: 50,
+    p_limit: limit,
   };
 }
 

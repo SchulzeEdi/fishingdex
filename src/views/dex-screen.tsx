@@ -8,7 +8,7 @@ import { usePlan, useProfile } from '@/entities/user';
 import { AdBanner, showsAds } from '@/features/ads';
 import { DexCell, DexProgressBar, buildDex, isNewUnlock, useSeenSpecies } from '@/features/dex-collection';
 import { useI18n } from '@/shared/i18n';
-import { IconButton, Screen, ScreenHeader, SegmentedControl, columnStyle, spacing } from '@/shared/ui';
+import { Screen, ScreenHeader, SegmentedControl, columnStyle, spacing } from '@/shared/ui';
 
 import { TAB_BAR_SPACE } from './layout';
 
@@ -32,11 +32,7 @@ export function DexScreen() {
 
   const header = (
     <View style={styles.header}>
-      <ScreenHeader
-        title={t('dex.title')}
-        subtitle={t('dex.subtitle')}
-        right={<IconButton icon="map-pin" accessibilityLabel={t('fishery.title')} onPress={() => router.push('/fisheries')} />}
-      />
+      <ScreenHeader title={t('dex.title')} subtitle={t('dex.subtitle')} />
       <DexProgressBar unlocked={dex.unlocked} total={dex.total} percent={dex.percent} />
       <SegmentedControl
         accessibilityLabel={t('dex.habitat')}
