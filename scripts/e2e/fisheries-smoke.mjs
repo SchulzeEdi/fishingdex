@@ -112,6 +112,20 @@ try {
   const track = await angler.sb.rpc('track_fishery_event', { p_id: id, p_kind: 'view' });
   check(!track.error, `evento de visita aceito (pendente não conta) (${msg(track.error)})`);
 
+  // CHG-007: captura no pesqueiro, ranking e denúncia
+  const catchAtPending = await angler.sb.from('catches').insert({ species_id: 'tilapia', size_cm: 30, fishery_id: id });
+  check(catchAtPending.error?.message === 'fishery_not_found', `captura em pesqueiro pendente recusada (${msg(catchAtPending.error)})`);
+  const ranking = await angler.sb.rpc('get_fishery_ranking', { p_id: id });
+  check(!ranking.error && ranking.data?.length === 0, `ranking de pesqueiro não aprovado vem vazio (${msg(ranking.error)})`);
+  const anonRanking = await anon.rpc('get_fishery_ranking', { p_id: id });
+  check(!!anonRanking.error, `anon não vê ranking de pesqueiro (${msg(anonRanking.error)})`);
+  const report = await angler.sb.from('fishery_reports').insert({ fishery_id: id, reason: 'smoke' });
+  check(!report.error, `denúncia de pesqueiro aceita (${msg(report.error)})`);
+  const readReports = await angler.sb.from('fishery_reports').select('id');
+  check(!!readReports.error || readReports.data?.length === 0, 'pescador não lê denúncias');
+  const stats2 = await owner.sb.rpc('my_fishery_stats', { p_id: id });
+  check(!stats2.error && Number(stats2.data?.[0]?.catches) === 0, `números com capturas marcadas (${msg(stats2.error)})`);
+
   // Limpeza da foto
   await owner.sb.storage.from('fishery-photos').remove([path]);
 } finally {

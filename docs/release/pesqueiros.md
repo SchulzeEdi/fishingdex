@@ -12,7 +12,8 @@ Pesque-pague, pesca esportiva e camping. Cadastro **Básico grátis** (moderado)
 | Admin (você) | **feito** (edersonschulze@gmail.com) |
 | Smoke no Supabase real | **25/25 ok** em 2026-12-02 — `node --env-file=.env scripts/e2e/fisheries-smoke.mjs` (cria e apaga 2 contas de teste) |
 | Site | **no ar** (PR #30): `fishingdex.app/fisheries`, fichas `fishingdex.app/fisheries/<id>` e `fishingdex.app/parceiros.html` |
-| App Android | entra na **versão 1.1** (precisa de build novo: `expo-location`) — só depois da V1 aprovada |
+| App Android | entra no **build 10** (versionCode 10, primeira versão de produção) — precisa de `expo-location` e da Segurança dos dados com localização |
+| Ranking por pesqueiro e denúncia (CHG-007) | migration `20261202140000_fishery_ranking_reports.sql` |
 
 ## Virar admin (uma vez)
 
@@ -35,7 +36,11 @@ Aparece **Perfil › Moderar pesqueiros** no app (e no site, logado).
   o Pix/cartão → Moderar pesqueiros › "Publicados" › **Parceiro +1 mês** ou **+12 meses** (soma ao que
   já tinha). **Encerrar Parceiro** corta na hora. Ao vencer, volta para o Básico sozinho.
 - **Números do dono:** visitas e cliques (WhatsApp/Como chegar) dos últimos 30 dias, pessoas únicas
-  por dia, só usuários logados; o próprio dono não conta.
+  por dia, só usuários logados; o próprio dono não conta. Mais as capturas marcadas no pesqueiro.
+- **Ranking do pesqueiro:** quem registra a captura pode marcar o pesqueiro; o ranking aparece na
+  ficha dos Parceiros (o dono vê a prévia no Básico). Captura privada nunca fica ligada ao pesqueiro.
+- **Denúncias:** "Denunciar pesqueiro" na ficha. Na moderação, os denunciados aparecem no topo com a
+  contagem; abra a ficha, confira e recuse se for o caso.
 
 ## Por que o app não vende o Parceiro
 
@@ -45,7 +50,7 @@ não arriscar a aprovação, o app Android **não mostra preço, botão nem link
 plano atual. No site (web) aparece o link "Conhecer o plano Parceiro". Checkout automático (Stripe
 com Pix) fica para quando houver volume (DT-12).
 
-## Checklist da versão 1.1 na Play
+## Checklist do build com pesqueiros na Play
 
 1. Build novo (`npm run build:aab`) e teste no emulador antes (regra do RETRO-007).
 2. **Segurança dos dados:** declarar **Localização aproximada** e **Localização precisa** — coletadas,

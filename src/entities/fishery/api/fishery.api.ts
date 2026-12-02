@@ -119,6 +119,50 @@ export async function fetchFishery(id: string): Promise<FisheryDetail | null> {
   return row ? toFisheryDetail(row) : null;
 }
 
+export interface FisheryRankingRow {
+  position: number;
+  catchId: string;
+  userId: string;
+  userName: string;
+  userCountry: string | null;
+  speciesId: string;
+  sizeCm: number;
+  photoUrl: string | null;
+}
+
+interface RankingRpcRow {
+  rank_position: number;
+  catch_id: string;
+  user_id: string;
+  user_name: string;
+  user_country: string | null;
+  species_id: string;
+  size_cm: number;
+  photo_url: string | null;
+}
+
+/** Maiores peixes marcados no pesqueiro (Parceiro; dono/admin veem a prévia). Exige login. */
+export async function fetchFisheryRanking(id: string, limit = 10): Promise<FisheryRankingRow[]> {
+  const { data, error } = await getSupabase().rpc('get_fishery_ranking', { p_id: id, p_limit: limit });
+  if (error) throw toAppError(error);
+  return ((data ?? []) as RankingRpcRow[]).map((r) => ({
+    position: Number(r.rank_position),
+    catchId: r.catch_id,
+    userId: r.user_id,
+    userName: r.user_name,
+    userCountry: r.user_country,
+    speciesId: r.species_id,
+    sizeCm: Number(r.size_cm),
+    photoUrl: r.photo_url,
+  }));
+}
+
+/** Denuncia o pesqueiro (informação falsa, golpe, conteúdo impróprio). Repetir não dá erro. */
+export async function reportFishery(id: string, reason: string): Promise<void> {
+  const { error } = await getSupabase().from('fishery_reports').insert({ fishery_id: id, reason });
+  if (error && error.code !== '23505') throw toAppError(error);
+}
+
 export type FisheryEvent = 'view' | 'whatsapp' | 'directions';
 
 /** Conta visita/clique para os números do dono. Melhor esforço: nunca atrapalha o pescador. */

@@ -1,21 +1,25 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Linking, Platform, ScrollView, Share, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import {
   directionsUrl,
   fetchFishery,
+  fetchFisheryRanking,
   fisheryShareUrl,
   formatMoney,
   formatPlace,
   instagramUrl,
+  reportFishery,
   trackFisheryEvent,
   whatsappUrl,
   type FisheryDetail,
 } from '@/entities/fishery';
 import { useProfile, useSessionStatus } from '@/entities/user';
-import { formatDate, useI18n } from '@/shared/i18n';
+import { RankingRow } from '@/features/ranking';
+import { confirmAction } from '@/shared/device';
+import { formatDate, formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
   AppText,
@@ -58,6 +62,57 @@ function PriceRow({ label, value }: { label: string; value: string }) {
         {value}
       </AppText>
     </View>
+  );
+}
+
+/** Maiores peixes marcados no pesqueiro (Parceiro; dono/admin veem a prévia no Básico). */
+function FisheryRanking({ fishery, signedIn, myId }: { fishery: FisheryDetail; signedIn: boolean; myId?: string }) {
+  const router = useRouter();
+  const { t, locale } = useI18n();
+  const visible = fishery.status === 'approved' && (fishery.isPartner || fishery.isMine);
+  const ranking = useAsync(
+    () => fetchFisheryRanking(fishery.id),
+    `fishery-ranking:${fishery.id}:${myId ?? 'anon'}`,
+    signedIn && visible,
+  );
+  if (!visible) return null;
+  const rows = ranking.data ?? [];
+  return (
+    <Section title={t('fishery.rankingTitle')}>
+      {!signedIn ? (
+        <>
+          <AppText variant="label" tone="textMuted">
+            {t('fishery.rankingSignIn')}
+          </AppText>
+          <Button label={t('auth.signIn')} variant="secondary" onPress={() => router.push('/auth')} />
+        </>
+      ) : rows.length === 0 ? (
+        <AppText variant="label" tone="textMuted">
+          {ranking.status === 'loading' ? t('register.fisheryLoading') : t('fishery.rankingEmpty')}
+        </AppText>
+      ) : (
+        rows.map((r) => {
+          const s = SPECIES.get(r.speciesId);
+          return (
+            <RankingRow
+              key={r.catchId}
+              position={r.position}
+              name={r.userId === myId ? t('feed.you') : r.userName}
+              country={r.userCountry}
+              speciesName={s ? speciesName(s, locale) : r.speciesId}
+              sizeLabel={formatSize(locale, r.sizeCm)}
+              photoUri={r.photoUrl}
+              isMe={r.userId === myId}
+            />
+          );
+        })
+      )}
+      {fishery.isMine && !fishery.isPartner ? (
+        <AppText variant="caption" tone="textMuted">
+          {t('fishery.rankingPreview')}
+        </AppText>
+      ) : null}
+    </Section>
   );
 }
 
@@ -107,6 +162,7 @@ export function FisheryScreen({ fisheryId }: { fisheryId: string }) {
   const detail = useAsync(() => fetchFishery(fisheryId), `fishery:${fisheryId}:${profile?.id ?? 'anon'}`);
   const fishery = detail.data;
   const tracked = useRef(false);
+  const [reported, setReported] = useState(false);
 
   useEffect(() => {
     if (fishery && signedIn && !fishery.isMine && !tracked.current) {
@@ -164,6 +220,22 @@ export function FisheryScreen({ fisheryId }: { fisheryId: string }) {
     if (!fishery.whatsapp) return;
     if (signedIn && !fishery.isMine) trackFisheryEvent(fishery.id, 'whatsapp');
     Linking.openURL(whatsappUrl(fishery.whatsapp, t('fishery.whatsappMessage', { name: fishery.name })));
+  };
+  const report = async () => {
+    const ok = await confirmAction({
+      title: t('fishery.reportTitle'),
+      message: t('fishery.reportMessage'),
+      confirmLabel: t('fishery.report'),
+      cancelLabel: t('register.cancel'),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      await reportFishery(fishery.id, 'user_report');
+      setReported(true);
+    } catch {
+      // Sem conexão: a pessoa pode tentar de novo; nada a mostrar além do botão.
+    }
   };
   const openDirections = () => {
     if (signedIn && !fishery.isMine) trackFisheryEvent(fishery.id, 'directions');
@@ -283,9 +355,20 @@ export function FisheryScreen({ fisheryId }: { fisheryId: string }) {
         </Section>
       ) : null}
 
+      <FisheryRanking fishery={fishery} signedIn={signedIn} myId={profile?.id} />
+
       <AppText variant="caption" tone="textMuted" style={[styles.disclaimer, { borderTopColor: colors.border }]}>
         {t('fishery.disclaimer')}
       </AppText>
+      {signedIn && !fishery.isMine ? (
+        reported ? (
+          <AppText variant="caption" tone="textMuted" align="center" style={styles.reported}>
+            {t('fishery.reported')}
+          </AppText>
+        ) : (
+          <Button label={t('fishery.report')} variant="ghost" onPress={report} style={styles.reportButton} />
+        )
+      ) : null}
     </Screen>
   );
 }
@@ -308,4 +391,6 @@ const styles = StyleSheet.create({
   },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   disclaimer: { marginTop: spacing.xl, paddingTop: spacing.md, borderTopWidth: 1 },
+  reportButton: { alignSelf: 'center', marginTop: spacing.sm },
+  reported: { marginTop: spacing.md },
 });

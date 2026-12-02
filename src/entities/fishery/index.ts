@@ -24,8 +24,11 @@ export { formatDistance, formatMoney, formatPlace } from './lib/format';
 export { directionsUrl, fisheryShareUrl, instagramUrl, whatsappUrl } from './lib/links';
 export {
   fetchFishery,
+  fetchFisheryRanking,
+  reportFishery,
   toFisherySummary,
   trackFisheryEvent,
   type FisheryEvent,
+  type FisheryRankingRow,
   type FisherySummaryRow,
 } from './api/fishery.api';

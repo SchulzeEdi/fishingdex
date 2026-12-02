@@ -31,6 +31,7 @@ export function FisheryStatsRow({ stats }: { stats: FisheryStats }) {
       <Stat label={t('fisheryStats.views')} value={stats.views} />
       <Stat label={t('fisheryStats.whatsapp')} value={stats.whatsapp} />
       <Stat label={t('fisheryStats.directions')} value={stats.directions} />
+      <Stat label={t('fisheryStats.catches')} value={stats.catches} />
     </View>
   );
 }

@@ -16,6 +16,7 @@ import {
   type PhotoSource,
 } from '@/features/register-catch';
 import { RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
+import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
 import { PaywallCard, QuotaMeter, canRegisterCatch, freeCatchLimit } from '@/features/subscribe-pro';
 import { toAppError } from '@/shared/api';
 import { useI18n } from '@/shared/i18n';
@@ -138,6 +139,7 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
   const [bait, setBait] = useState('');
   const [place, setPlace] = useState('');
   const [isPrivate, setIsPrivate] = useState(false);
+  const [fishery, setFishery] = useState<PickedFishery | null>(null);
   const [errors, setErrors] = useState<CatchFormErrors>({});
   const [saved, setSaved] = useState<Saved | null>(null);
   const [saving, setSaving] = useState(false);
@@ -206,6 +208,7 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
         photoUri,
         bait: bait.trim() || undefined,
         place: place.trim() || undefined,
+        fisheryId: isPrivate ? undefined : fishery?.id,
       });
       setSaved({ entry, species, unlocked });
     } catch (e) {
@@ -331,8 +334,13 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
             description={t('register.privateHelp')}
             icon="lock"
             value={isPrivate}
-            onValueChange={setIsPrivate}
+            onValueChange={(v) => {
+              setIsPrivate(v);
+              // Local privado não revela o pesqueiro.
+              if (v) setFishery(null);
+            }}
           />
+          {!isPrivate ? <FisheryPicker value={fishery} onChange={setFishery} country={profile?.country ?? null} /> : null}
 
           {plan === 'free' ? <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} /> : null}
 

@@ -102,7 +102,7 @@
 | DT-10 | Seguir pescadores (feed hoje é da comunidade Pro) | SPRINT-007 | media |
 | DT-11 | Login com Google/Apple (D-5) | SPRINT-007 | media |
 | DT-12 | Checkout automático do plano Parceiro (Stripe/Pix, ADR-0004); hoje ativação manual pelo admin | CHG-006 | baixa |
-| DT-13 | Ranking por pesqueiro (captura marcada no pesqueiro) — principal argumento de venda do Parceiro | CHG-006 | media |
+| DT-13 | ✅ Ranking por pesqueiro (captura marcada no pesqueiro) — feito no CHG-007 | CHG-006 | — |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |
@@ -120,6 +120,7 @@
 | CHG-001 | constitution (P4/P5/P12/aditivos) | Stack de UI/deploy: Next.js web -> React Native + Expo (app nas lojas) | Sem tasks reabertas (Fase 2); Fase 4 nasce com stack Expo. Ver `spec/changes/CHG-001-*.md` |
 | CHG-002 | PRD-V1-01 (D-12/D-13/D-14) + architecture + ADR-0007 | Dex, integridade do ranking (anti "mentira de pescador"), catálogo regionalizado, PostGIS | Backlog da Fase 6 cobre; refletido no scaffold. Ver `spec/changes/CHG-002-*.md` |
 | CHG-005 | PRD-V1-01 (D-9) + monetization | Modelo híbrido: anúncios AdMob no Free + Pro sem anúncios | Migration `hybrid_ads`, slice `features/ads`; Play: contém anúncios + Data safety. Ver `spec/changes/CHG-005-*.md` |
+| CHG-007 | PRD-V1-01 (RF-6, D-6) + CHG-006 | Ranking por pesqueiro (captura marcada no pesqueiro, benefício do Parceiro) + denúncia de pesqueiro (UGC) + links legais em fishingdex.app | Migration `fishery_ranking_reports`; seletor de pesqueiro no registro. Ver `spec/changes/CHG-007-*.md` |
 | CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |
 | CHG-003 | design-tokens (aditivo) + versão do Expo | Design system v2 (Claude Design) + SDK 58 para a Play (targetSdk 36) | Sem tasks reabertas; DT-07/DT-08 novos. Ver `spec/changes/CHG-003-*.md` |
