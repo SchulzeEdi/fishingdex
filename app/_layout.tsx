@@ -14,7 +14,6 @@ function RootStack() {
       <Stack.Screen name="auth" />
       <Stack.Screen name="profile-edit" />
       <Stack.Screen name="pro" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-      <Stack.Screen name="fisheries/index" />
       <Stack.Screen name="fisheries/[id]" />
       <Stack.Screen name="my-fisheries" />
       <Stack.Screen name="fishery-edit" />

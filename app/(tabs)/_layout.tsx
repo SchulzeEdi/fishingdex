@@ -19,6 +19,7 @@ export default function TabsLayout() {
     { route: 'index', label: t('tab.feed'), icon: 'feed' },
     { route: 'ranking', label: t('tab.ranking'), icon: 'trophy' },
     { route: 'dex', label: t('tab.dex'), icon: 'fish' },
+    { route: 'fisheries', label: t('tab.fisheries'), icon: 'map-pin' },
     { route: 'profile', label: t('tab.profile'), icon: 'user' },
   ];
 
@@ -41,6 +42,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" options={{ title: t('tab.feed') }} />
       <Tabs.Screen name="ranking" options={{ title: t('tab.ranking') }} />
       <Tabs.Screen name="dex" options={{ title: t('tab.dex') }} />
+      <Tabs.Screen name="fisheries" options={{ title: t('tab.fisheries') }} />
       <Tabs.Screen name="profile" options={{ title: t('tab.profile') }} />
     </Tabs>
   );

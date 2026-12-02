@@ -21,8 +21,9 @@ interface TabBarProps {
 }
 
 /**
- * Navegação inferior com 5 posições e o FAB "Registrar" no centro (ícones do design system,
- * nunca emoji). Altura tabbar-height + safe area, fundo surface, shadow-md.
+ * Navegação inferior com o FAB "Registrar" sempre no centro: as abas se dividem em duas metades
+ * iguais (com 5 abas, 3 à esquerda e 2 à direita). Ícones do design system, nunca emoji.
+ * Altura tabbar-height + safe area, fundo surface, shadow-md.
  */
 export function TabBar({ tabs, activeRoute, onSelect, onRegister, insets }: TabBarProps) {
   const { colors, shadow } = useTheme();
@@ -49,6 +50,8 @@ export function TabBar({ tabs, activeRoute, onSelect, onRegister, insets }: TabB
         <AppText
           variant="caption"
           numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.85}
           style={[{ color }, active && { fontFamily: textStyles.bodyStrong.fontFamily }]}
         >
           {tab.label}
@@ -71,7 +74,7 @@ export function TabBar({ tabs, activeRoute, onSelect, onRegister, insets }: TabB
       ]}
     >
       <View accessibilityRole="tablist" style={[styles.row, columnStyle]}>
-        {left.map(renderTab)}
+        <View style={styles.half}>{left.map(renderTab)}</View>
         <View style={styles.fabSlot}>
           <Pressable
             onPress={onRegister}
@@ -90,7 +93,7 @@ export function TabBar({ tabs, activeRoute, onSelect, onRegister, insets }: TabB
             <Icon name="plus" size={28} color={colors.primaryForeground} />
           </Pressable>
         </View>
-        {right.map(renderTab)}
+        <View style={styles.half}>{right.map(renderTab)}</View>
       </View>
     </View>
   );
@@ -101,7 +104,8 @@ const FAB_RING = 4;
 const styles = StyleSheet.create({
   bar: { borderTopWidth: 1 },
   row: { flex: 1, flexDirection: 'row', alignItems: 'stretch' },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2, minHeight: size.touchMin },
+  half: { flex: 2, flexDirection: 'row', alignItems: 'stretch' },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2, minHeight: size.touchMin, paddingHorizontal: 2 },
   activeIcon: { transform: [{ translateY: -1 }] },
   fabSlot: { flex: 1, alignItems: 'center' },
   fab: {

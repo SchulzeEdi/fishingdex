@@ -8,8 +8,9 @@ export async function searchFisheries(
   filters: FisheryFilters,
   origin: SearchOrigin | null,
   country: string | null,
+  limit = 50,
 ): Promise<FisherySummary[]> {
-  const { data, error } = await getSupabase().rpc('search_fisheries', toSearchParams(filters, origin, country));
+  const { data, error } = await getSupabase().rpc('search_fisheries', toSearchParams(filters, origin, country, limit));
   if (error) throw toAppError(error);
   return ((data ?? []) as FisherySummaryRow[]).map(toFisherySummary);
 }

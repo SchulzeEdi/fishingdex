@@ -171,13 +171,6 @@ export function ProfileScreen() {
           block
           onPress={() => router.push('/profile-edit')}
         />
-        <Button
-          label={t('fishery.nearMe')}
-          variant="secondary"
-          icon="map-pin"
-          block
-          onPress={() => router.push('/fisheries')}
-        />
         <Button label={t('myFisheries.entry')} variant="secondary" block onPress={() => router.push('/my-fisheries')} />
         {admin.data ? (
           <Button label={t('admin.title')} variant="secondary" block onPress={() => router.push('/admin-fisheries')} />
