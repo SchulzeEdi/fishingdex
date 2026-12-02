@@ -8,10 +8,10 @@ Pesque-pague, pesca esportiva e camping. Cadastro **Básico grátis** (moderado)
 
 | Item | Situação |
 |---|---|
-| Migration `20261202120000_fisheries_marketplace.sql` | testada localmente (`npm run db:test:supabase`); **aplicar em produção** com `npx supabase db push --remote` |
-| Admin (você) | depois da migration: SQL abaixo |
-| Smoke no Supabase real | `node --env-file=.env scripts/e2e/fisheries-smoke.mjs` (cria e apaga 2 contas de teste) |
-| Site | `fishingdex.app/parceiros.html` e as fichas `fishingdex.app/fisheries/<id>` sobem com o merge na main (Vercel) |
+| Migration `20261202120000_fisheries_marketplace.sql` | **aplicada em produção** em 2026-12-02 (testada antes com `npm run db:test:supabase`) |
+| Admin (você) | **feito** (edersonschulze@gmail.com) |
+| Smoke no Supabase real | **25/25 ok** em 2026-12-02 — `node --env-file=.env scripts/e2e/fisheries-smoke.mjs` (cria e apaga 2 contas de teste) |
+| Site | **no ar** (PR #30): `fishingdex.app/fisheries`, fichas `fishingdex.app/fisheries/<id>` e `fishingdex.app/parceiros.html` |
 | App Android | entra na **versão 1.1** (precisa de build novo: `expo-location`) — só depois da V1 aprovada |
 
 ## Virar admin (uma vez)

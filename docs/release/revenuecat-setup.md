@@ -16,7 +16,7 @@ demonstração** (Pro sem cobrança) — nada quebra.
 | Credenciais da conta de serviço no RevenueCat | **válidas** (produtos `Published`) |
 | Notificações em tempo real (RTDN) | **ligadas**: tópico `projects/fishingdex-516319/topics/Play-Store-Notifications`, conteúdo "assinaturas e compras anuladas"; teste recebido em 2026-12-01 |
 | Compra de teste (conta de teste de licença) | pendente — fazer no celular pelo link do teste interno |
-| Desligar a compra de demonstração (`demo_purchases`) | pendente — só depois da compra de teste |
+| Desligar a compra de demonstração (`demo_purchases`) | **desligada** em 2026-12-02 (o build de produção usa o RevenueCat; APK `preview` sem chave não consegue mais virar Pro) |
 
 Enquanto a assinatura não existir na Play, o build de produção mostra o paywall como
 "indisponível" (sem ofertas), sem quebrar nada.
