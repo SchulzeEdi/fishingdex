@@ -245,6 +245,14 @@ export function FisheryEditScreen({ fisheryId }: { fisheryId?: string }) {
       <Screen scroll edges={['top', 'bottom']} keyboardShouldPersistTaps="handled">
         {header}
         <View style={styles.form}>
+          {existing.data?.status === 'approved' ? (
+            <View style={[styles.notice, { backgroundColor: colors.surfaceMuted }]}>
+              <Icon name="alert" size={16} color={colors.textMuted} />
+              <AppText variant="label" tone="textMuted" style={styles.grow}>
+                {t('fisheryEdit.reviewOnChange')}
+              </AppText>
+            </View>
+          ) : null}
           <SectionTitle title={t('fisheryEdit.basicSection')} help={t('fisheryEdit.basicSectionHelp')} />
           <TextField
             label={t('fisheryEdit.name')}
@@ -503,4 +511,5 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '45deg' }],
   },
   formError: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  notice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg },
 });

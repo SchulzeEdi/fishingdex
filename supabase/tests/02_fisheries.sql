@@ -11,6 +11,8 @@ insert into auth.users (id, email, raw_user_meta_data) values
   (:'p', 'p@test.dev', '{"name":"Rafael","country":"BR"}'),
   (:'m', 'm@test.dev', '{"name":"Admin","country":"BR"}');
 insert into public.admins (user_id) values (:'m');
+-- Host do Storage dos testes (em produção é o do projeto).
+update public.app_settings set value = '"abc.supabase.co"' where key = 'storage_host';
 
 -- ===================== Como O (dono) =====================
 begin;
@@ -87,6 +89,20 @@ begin
   exception when others then
     if sqlerrm <> 'invalid_photo' then raise; end if;
   end;
+  begin
+    update public.fisheries
+    set photos = array['https://evil.supabase.co/storage/v1/object/public/fishery-photos/44444444-4444-4444-4444-444444444444/x.jpg']
+    where id = v_id;
+    raise exception 'esperava invalid_photo (outro projeto Supabase)';
+  exception when others then
+    if sqlerrm <> 'invalid_photo' then raise; end if;
+  end;
+  begin
+    update public.fisheries set photos = array[null]::text[] where id = v_id;
+    raise exception 'esperava invalid_photo (nulo)';
+  exception when others then
+    if sqlerrm <> 'invalid_photo' then raise; end if;
+  end;
   -- validações de formato
   begin
     update public.fisheries set whatsapp = '+55 (47) 9999' where id = v_id;
@@ -151,6 +167,7 @@ declare v_jorge uuid; v_lagoa uuid; v_until timestamptz;
 begin
   assert public.is_admin(), 'admin reconhecido';
   assert (select count(*) from public.admin_list_fisheries('pending')) = 2;
+  assert (select bool_and(updated_at is not null) from public.admin_list_fisheries(null)), 'lista traz updated_at';
   select id into v_jorge from public.admin_list_fisheries(null) where name = 'Pesqueiro do Jorge';
   select id into v_lagoa from public.admin_list_fisheries(null) where name = 'Lagoa Azul';
   -- Parceiro só depois de aprovado
@@ -282,6 +299,53 @@ commit;
 do $$ begin
   assert (select status from public.fisheries where name = 'Lagoa Azul') = 'pending', 'reenviado para análise';
   assert (select listing_active from public.fisheries where name = 'Lagoa Azul') = false;
+end $$;
+
+-- O admin revisa tudo, inclusive os campos do Parceiro de um Básico
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'m')::text, true);
+do $$ begin
+  assert (select description from public.get_fishery((select id from public.admin_list_fisheries(null) where name = 'Lagoa Azul')))
+    = 'Agora com foto e preço', 'admin vê a descrição do Básico';
+  assert (select status from public.get_fishery((select id from public.admin_list_fisheries(null) where name = 'Lagoa Azul')))
+    = 'pending', 'admin vê o status';
+end $$;
+commit;
+
+-- ===================== Aprovado: mudar identidade volta para análise =====================
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'o')::text, true);
+update public.fisheries set entry_price = 35, opening_hours = 'Todo dia' where name = 'Pesqueiro do Jorge';
+commit;
+do $$ begin
+  assert (select status from public.fisheries where name = 'Pesqueiro do Jorge') = 'approved', 'preço e horário seguem no ar';
+end $$;
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'o')::text, true);
+update public.fisheries set whatsapp = '5547911112222' where name = 'Pesqueiro do Jorge';
+commit;
+do $$ begin
+  assert (select status from public.fisheries where name = 'Pesqueiro do Jorge') = 'pending', 'trocar WhatsApp volta para análise';
+  assert (select listing_active from public.fisheries where name = 'Pesqueiro do Jorge') = false;
+  assert (select partner_until from public.fisheries where name = 'Pesqueiro do Jorge') > now(), 'Parceiro continua contratado';
+end $$;
+begin;
+set local role anon;
+do $$ begin
+  assert (select count(*) from public.search_fisheries(p_query => 'Jorge')) = 0, 'em reanálise sai da busca';
+end $$;
+commit;
+-- admin reaprova e o que o admin muda não dispara reanálise
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'m')::text, true);
+select public.admin_set_fishery_status((select id from public.admin_list_fisheries(null) where name = 'Pesqueiro do Jorge'), 'approved');
+commit;
+do $$ begin
+  assert (select status from public.fisheries where name = 'Pesqueiro do Jorge') = 'approved', 'reaprovado';
 end $$;
 
 \echo 'OK: pesqueiros (moderação, Parceiro, RLS, números)'

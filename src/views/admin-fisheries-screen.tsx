@@ -68,6 +68,9 @@ function ReviewItem({ item, onDone }: { item: ReviewFishery; onDone: () => void 
       ) : null}
       <AppText variant="caption" tone="textMuted">
         {t('admin.createdAt', { date: formatDate(locale, new Date(item.createdAt)) })}
+        {item.updatedAt !== item.createdAt
+          ? ` · ${t('admin.updatedAt', { date: formatDate(locale, new Date(item.updatedAt)) })}`
+          : ''}
         {partner && item.partnerUntil
           ? ` · ${t('fishery.planPartnerUntil', { date: formatDate(locale, new Date(item.partnerUntil)) })}`
           : ''}

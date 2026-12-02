@@ -40,15 +40,34 @@ alter table public.fisheries
     ]::text[]
   ) not valid;
 
+-- Fotos só do Storage deste projeto (o teste local troca o host).
+insert into public.app_settings (key, value)
+values ('storage_host', '"mfikwhzvkwdthfraghad.supabase.co"')
+on conflict (key) do nothing;
+
 create index fisheries_owner_idx on public.fisheries (owner_id);
 create index fisheries_status_idx on public.fisheries (status);
+
+-- Admin (moderação e plano Parceiro): fora do alcance do app.
+create table public.admins (
+  user_id uuid primary key references public.users (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.admins enable row level security;
+revoke all on public.admins from anon, authenticated;
+
+create function public.is_admin() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.admins where user_id = auth.uid());
+$$;
 
 -- Validação (autoridade) e campos que só o servidor controla.
 create function public.validate_fishery() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
-  v_photo_url text := '^https://[a-z0-9-]+\.supabase\.co/storage/v1/object/public/fishery-photos/'
-    || new.owner_id::text || '/[A-Za-z0-9._-]+$';
+  v_host text := (select value #>> '{}' from public.app_settings where key = 'storage_host');
+  v_photo_url text := '^https://' || replace(coalesce(v_host, 'invalid.host'), '.', '\.')
+    || '/storage/v1/object/public/fishery-photos/' || new.owner_id::text || '/[A-Za-z0-9._-]+$';
 begin
   new.name := trim(new.name);
   new.species := coalesce(array(select distinct s from unnest(new.species) as s order by s), '{}');
@@ -59,11 +78,13 @@ begin
     raise exception 'species_not_found' using errcode = 'P0001';
   end if;
   -- Fotos só da pasta do próprio dono no bucket do app (nada de imagem de fora).
-  if exists (select 1 from unnest(new.photos) as p where p !~ v_photo_url) then
+  if exists (select 1 from unnest(new.photos) as p where p is null or p !~ v_photo_url) then
     raise exception 'invalid_photo' using errcode = 'P0001';
   end if;
 
   if tg_op = 'INSERT' then
+    -- Trava por dono: INSERTs em paralelo não furam o limite.
+    perform pg_advisory_xact_lock(hashtext(new.owner_id::text));
     if (select count(*) from public.fisheries where owner_id = new.owner_id) >= 5 then
       raise exception 'fishery_limit_reached' using errcode = 'P0001';
     end if;
@@ -71,6 +92,14 @@ begin
     new.updated_at := now();
     -- Recusado e editado pelo dono = volta para análise.
     if old.status = 'rejected' and new.status = 'rejected' then
+      new.status := 'pending';
+    end if;
+    -- Aprovado não vira anúncio livre: mudar o que identifica o pesqueiro (nome, local, contato,
+    -- fotos, texto) volta para análise. Preço, horário, estrutura e espécies seguem no ar.
+    if old.status = 'approved' and new.status = 'approved' and not public.is_admin()
+       and row(new.name, new.lat, new.lng, new.whatsapp, new.instagram, new.description, new.photos, new.address)
+           is distinct from
+           row(old.name, old.lat, old.lng, old.whatsapp, old.instagram, old.description, old.photos, old.address) then
       new.status := 'pending';
     end if;
   end if;
@@ -108,22 +137,11 @@ grant update (
 -- ---------------------------------------------------------------------------------------
 -- Administração (moderação e plano Parceiro)
 -- ---------------------------------------------------------------------------------------
-create table public.admins (
-  user_id uuid primary key references public.users (id) on delete cascade,
-  created_at timestamptz not null default now()
-);
-alter table public.admins enable row level security;
-revoke all on public.admins from anon, authenticated;
-
-create function public.is_admin() returns boolean
-language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.admins where user_id = auth.uid());
-$$;
-
 create function public.admin_list_fisheries(p_status text default 'pending')
 returns table (
   id uuid, name text, kind text, city text, state text, country text, whatsapp text,
-  owner_name text, owner_email text, status text, partner_until timestamptz, created_at timestamptz
+  owner_name text, owner_email text, status text, partner_until timestamptz, created_at timestamptz,
+  updated_at timestamptz
 )
 language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -132,11 +150,11 @@ begin
   end if;
   return query
     select f.id, f.name, f.kind, f.city, f.state, f.country, f.whatsapp, u.name, u.email,
-           f.status, f.partner_until, f.created_at
+           f.status, f.partner_until, f.created_at, f.updated_at
     from public.fisheries f
     join public.users u on u.id = f.owner_id
     where p_status is null or f.status = p_status
-    order by f.created_at desc
+    order by f.updated_at desc
     limit 200;
 end;
 $$;
@@ -244,7 +262,8 @@ language sql stable security definer set search_path = '' as $$
   limit least(greatest(coalesce(p_limit, 50), 1), 100);
 $$;
 
--- Ficha de um pesqueiro: aprovado para todos; o dono (e o admin) também veem em análise.
+-- Ficha de um pesqueiro: aprovado para todos; o dono (e o admin) também veem em análise. O admin
+-- vê todos os campos, para revisar o que vai aparecer quando o Parceiro for ativado.
 create function public.get_fishery(p_id uuid)
 returns table (
   id uuid, name text, kind text, city text, state text, country text, lat double precision,
@@ -259,22 +278,23 @@ language sql stable security definer set search_path = '' as $$
          case when x.manage then f.partner_until end,
          case when x.manage then f.status else 'approved' end,
          x.mine,
-         case when x.partner then f.address end,
-         case when x.partner then f.instagram end,
-         case when x.partner then f.description end,
-         case when x.partner then f.opening_hours end,
-         case when x.partner then f.amenities else '{}'::text[] end,
-         case when x.partner then f.photos else '{}'::text[] end,
-         case when x.partner then f.species else '{}'::text[] end,
-         case when x.partner then f.entry_price end,
-         case when x.partner then f.price_per_kg end,
-         case when x.partner then f.camping_price end,
+         case when x.full_view then f.address end,
+         case when x.full_view then f.instagram end,
+         case when x.full_view then f.description end,
+         case when x.full_view then f.opening_hours end,
+         case when x.full_view then f.amenities else '{}'::text[] end,
+         case when x.full_view then f.photos else '{}'::text[] end,
+         case when x.full_view then f.species else '{}'::text[] end,
+         case when x.full_view then f.entry_price end,
+         case when x.full_view then f.price_per_kg end,
+         case when x.full_view then f.camping_price end,
          f.currency
   from public.fisheries f
   cross join lateral (
     select coalesce(f.partner_until > now(), false) as partner,
            coalesce(f.owner_id = auth.uid(), false) as mine,
-           coalesce(f.owner_id = auth.uid(), false) or public.is_admin() as manage
+           coalesce(f.owner_id = auth.uid(), false) or public.is_admin() as manage,
+           coalesce(f.partner_until > now(), false) or public.is_admin() as full_view
   ) x
   where f.id = p_id and (f.status = 'approved' or x.manage);
 $$;
@@ -307,6 +327,9 @@ begin
   from public.fisheries f
   where f.id = p_id and f.status = 'approved' and f.owner_id <> auth.uid()
   on conflict do nothing;
+  -- Só os últimos 30 dias importam: não guarda histórico individual além disso.
+  delete from public.fishery_events
+  where fishery_id = p_id and day < ((now() at time zone 'utc')::date - 31);
 end;
 $$;
 

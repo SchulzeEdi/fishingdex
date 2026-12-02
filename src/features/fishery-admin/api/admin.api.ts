@@ -23,6 +23,7 @@ export interface ReviewFishery {
   /** Parceiro ativo agora (calculado ao buscar). */
   isPartner: boolean;
   createdAt: string;
+  updatedAt: string;
 }
 
 interface ReviewRow {
@@ -38,6 +39,7 @@ interface ReviewRow {
   status: FisheryStatus;
   partner_until: string | null;
   created_at: string;
+  updated_at: string;
 }
 
 export async function fetchFisheriesForReview(status: FisheryStatus): Promise<ReviewFishery[]> {
@@ -57,6 +59,7 @@ export async function fetchFisheriesForReview(status: FisheryStatus): Promise<Re
     partnerUntil: r.partner_until,
     isPartner: r.partner_until !== null && new Date(r.partner_until).getTime() > Date.now(),
     createdAt: r.created_at,
+    updatedAt: r.updated_at,
   }));
 }
 

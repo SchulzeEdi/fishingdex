@@ -99,10 +99,17 @@ export async function deleteAccount(): Promise<void> {
   const { data: auth } = await supabase.auth.getUser();
   const uid = auth.user?.id;
   if (!uid) throw new AppError('not_authenticated');
+  // As fotos ficariam públicas e sem dono: se não der para apagar, a conta não é excluída (tente de novo).
   for (const bucketId of ['catch-photos', 'fishery-photos']) {
     const bucket = supabase.storage.from(bucketId);
-    const { data: files } = await bucket.list(uid, { limit: 1000 });
-    if (files && files.length > 0) await bucket.remove(files.map((f) => `${uid}/${f.name}`));
+    for (;;) {
+      const { data: files, error: listError } = await bucket.list(uid, { limit: 1000 });
+      if (listError) throw toAppError(listError);
+      if (!files || files.length === 0) break;
+      const { error: removeError } = await bucket.remove(files.map((f) => `${uid}/${f.name}`));
+      if (removeError) throw toAppError(removeError);
+      if (files.length < 1000) break;
+    }
   }
   const { error } = await supabase.rpc('delete_my_account');
   if (error) throw toAppError(error);

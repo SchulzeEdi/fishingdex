@@ -88,6 +88,21 @@ para quem é Básico).
   usada para a funcionalidade do app, não armazenada para o pescador.
 - **Web:** página `public/parceiros.html` (oferta para estabelecimentos).
 
+## Segurança (auditoria do diff, 2026-12-02)
+Sem achado crítico; corrigidos antes de ir para produção:
+- **Alto:** pesqueiro aprovado que muda nome, localização, WhatsApp, Instagram, endereço, fotos ou
+  descrição **volta para análise** (preço, horário, estrutura e espécies seguem no ar). Mudanças
+  feitas pelo admin não disparam reanálise. A moderação mostra a data da última atualização.
+- **Médio:** fotos só do Storage **deste** projeto (host em `app_settings.storage_host`, não qualquer
+  `*.supabase.co`); o admin vê todos os campos (inclusive os do Parceiro) para revisar.
+- **Baixo:** trava por dono no limite de 5 pesqueiros; foto nula recusada; eventos de visita com
+  mais de 31 dias apagados; exclusão de conta não apaga a conta se as fotos não saírem do Storage.
+
+Riscos aceitos (baixos, revisitar com volume): números do dono podem ser inflados com contas falsas
+enquanto o cadastro não confirma e-mail (DT-09); o dono pode trocar os bytes de uma foto mantendo o
+nome do arquivo; o bucket aceita fotos de qualquer usuário logado na própria pasta (limite por pasta
+com policy causou recursão no RLS do Storage — ficaria para uma função de upload).
+
 ## Fora do escopo (próximos passos)
 - **Ranking por pesqueiro** (captura marcada no pesqueiro + "maiores peixes do Pesqueiro X") —
   próximo CHG; é o principal argumento de venda do Parceiro depois do lançamento.
