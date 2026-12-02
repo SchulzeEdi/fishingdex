@@ -18,7 +18,7 @@ import { NativeAdCard, showsAds, withAdSlots, type Slotted } from '@/features/ad
 import { canViewSocial } from '@/features/subscribe-pro';
 import { useI18n, formatRelativeTime, formatSize, formatWeight, type Locale, type Translate } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
-import { EmptyState, Screen, ScreenHeader, columnStyle, spacing, useTheme } from '@/shared/ui';
+import { EmptyState, IconButton, Screen, ScreenHeader, columnStyle, spacing, useTheme } from '@/shared/ui';
 
 import { TAB_BAR_SPACE } from './layout';
 
@@ -114,7 +114,13 @@ export function FeedScreen() {
     );
   };
 
-  const header = <ScreenHeader title={t('feed.title')} subtitle={t('feed.subtitle')} />;
+  const header = (
+    <ScreenHeader
+      title={t('feed.title')}
+      subtitle={t('feed.subtitle')}
+      right={<IconButton icon="map-pin" accessibilityLabel={t('fishery.title')} onPress={() => router.push('/fisheries')} />}
+    />
+  );
 
   // Free vê anúncio nativo no meio do feed (modelo híbrido); Pro não.
   const items = withAdSlots(feed.data ?? [], (i) => i.id, { every: 6, firstAt: 3, enabled: showsAds(plan) });

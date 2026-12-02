@@ -9,11 +9,12 @@
 |---|---|---|---|
 | Free | $0 | R$0 | Registrar até **3 capturas/mês**, isolado: não vê feed/ranking e não é visto (D-9). Dex própria visível. |
 | Pescador Pro | **$6,99/mês** (ou $49,99/ano) | **R$19,90/mês** (ou R$149/ano) | Capturas ilimitadas, feed, ranking, seguir/curtir, histórico, estatísticas, mapa detalhado, Dex completa. |
-| Listagem Pesqueiro (B2B) | **$29/mês** | **R$79/mês** | Dono cadastra o pesqueiro no marketplace/mapa e recebe contatos (WhatsApp). |
+| Pesqueiro Básico (B2B) | grátis | grátis | Cadastro moderado: nome, tipo, local, WhatsApp e camping aparecem na busca (CHG-006). |
+| Pesqueiro Parceiro (B2B) | **$29/mês** | **R$79/mês** | Topo da busca com selo, fotos, preços, estrutura, espécies ("Onde pescar") (CHG-006). |
 
 ## Gateways por mercado
 - **Assinatura Pro (app mobile):** **IAP via RevenueCat** (Apple App Store + Google Play) — regra das lojas exige in-app purchase para conteúdo digital consumido no app (ADR-0004). RevenueCat unifica o estado da assinatura entre as duas lojas.
-- **Listagem de Pesqueiro (B2B):** **Stripe** — cobrança de serviço B2B, não sujeita à regra de IAP. USD via Stripe global; **BRL com Pix + cartão** via Stripe Brasil. Pix obrigatório no mercado BRL.
+- **Pesqueiro Parceiro (B2B):** vendido **fora do app Android** (CHG-006): a política de pagamentos da Play não isenta claramente serviço B2B dentro do app e proíbe direcionar para pagamento externo, então o app não mostra preço nem botão de contratação. Venda direta do fundador + página `fishingdex.app/parceiros.html`; Pix/cartão fora da loja; o admin ativa N meses (`admin_set_fishery_partner`). Checkout automático **Stripe** (USD global; BRL com Pix + cartão) quando houver volume — DT-12.
 
 ## Camada de billing (código)
 - Interface `PaymentProvider` (em `shared/billing` / `entities/subscription`) com métodos: `createCheckout`, `handleWebhook`, `getSubscription`, `cancel`.

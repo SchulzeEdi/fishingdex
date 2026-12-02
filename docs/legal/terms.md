@@ -1,6 +1,6 @@
 # Termos de Uso — fishingdex
 
-_Última atualização: 27 de novembro de 2026_
+_Última atualização: 2 de dezembro de 2026_
 
 Ao criar uma conta no **fishingdex** você concorda com estes termos e com a
 [Política de Privacidade](./privacy-policy.md).
@@ -28,8 +28,17 @@ O plano Free é gratuito e mostra anúncios; assistir a um vídeo opcional dá c
 (limite mensal). A assinatura Pro remove os anúncios e é cobrada pelo Google Play, com renovação
 automática e cancelamento pela própria loja.
 
-## 5. Encerramento
+## 5. Pesqueiros (estabelecimentos)
+Quem cadastra um pesqueiro declara que é responsável pelo estabelecimento e que as informações
+(localização, preços, fotos, espécies, estrutura e contato) são verdadeiras e atualizadas. Todo
+cadastro passa por análise e pode ser recusado ou removido se for falso, enganoso ou impróprio. O
+contato e qualquer negociação entre pescador e estabelecimento acontecem fora do app (WhatsApp); o
+fishingdex não participa nem responde por eles. O plano Parceiro é contratado diretamente com o
+fishingdex, fora da loja de aplicativos, pelo período combinado; ao vencer, o pesqueiro volta ao
+plano Básico.
+
+## 6. Encerramento
 Você pode excluir sua conta a qualquer momento em **Perfil › Excluir conta**.
 
-## 6. Contato
+## 7. Contato
 contato@fishingdex.app (ou edersonschulze@gmail.com)

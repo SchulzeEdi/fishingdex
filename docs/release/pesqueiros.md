@@ -1,0 +1,57 @@
+# Pesqueiros (CHG-006) — como operar
+
+Pesque-pague, pesca esportiva e camping. Cadastro **Básico grátis** (moderado) e plano
+**Parceiro** (R$ 79/mês · US$ 29/mês) vendido **fora do app** — ver
+`spec/changes/CHG-006-pesqueiros-pesque-pague.md`.
+
+## Estado
+
+| Item | Situação |
+|---|---|
+| Migration `20261202120000_fisheries_marketplace.sql` | testada localmente (`npm run db:test:supabase`); **aplicar em produção** com `npx supabase db push --remote` |
+| Admin (você) | depois da migration: SQL abaixo |
+| Smoke no Supabase real | `node --env-file=.env scripts/e2e/fisheries-smoke.mjs` (cria e apaga 2 contas de teste) |
+| Site | `fishingdex.app/parceiros.html` e as fichas `fishingdex.app/fisheries/<id>` sobem com o merge na main (Vercel) |
+| App Android | entra na **versão 1.1** (precisa de build novo: `expo-location`) — só depois da V1 aprovada |
+
+## Virar admin (uma vez)
+
+Depois de aplicar a migration, rode no SQL Editor do Supabase (ou `npx supabase db query --remote`),
+trocando pelo e-mail da sua conta no app:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'SEU-EMAIL-DO-APP'
+on conflict do nothing;
+```
+
+Aparece **Perfil › Moderar pesqueiros** no app (e no site, logado).
+
+## Rotina
+
+- **Moderar:** Perfil › Moderar pesqueiros › "Em análise" › Aprovar ou Recusar. Recusado que o dono
+  edita volta sozinho para "Em análise".
+- **Vender o Parceiro:** o dono fala com você (e-mail/WhatsApp, ou pela página de Parceiros). Recebeu
+  o Pix/cartão → Moderar pesqueiros › "Publicados" › **Parceiro +1 mês** ou **+12 meses** (soma ao que
+  já tinha). **Encerrar Parceiro** corta na hora. Ao vencer, volta para o Básico sozinho.
+- **Números do dono:** visitas e cliques (WhatsApp/Como chegar) dos últimos 30 dias, pessoas únicas
+  por dia, só usuários logados; o próprio dono não conta.
+
+## Por que o app não vende o Parceiro
+
+A política de pagamentos da Google Play exige o faturamento da Play para "recursos ou serviços no
+app" e proíbe levar o usuário a outro meio de pagamento; ela não isenta claramente serviço B2B. Para
+não arriscar a aprovação, o app Android **não mostra preço, botão nem link** de contratação — só o
+plano atual. No site (web) aparece o link "Conhecer o plano Parceiro". Checkout automático (Stripe
+com Pix) fica para quando houver volume (DT-12).
+
+## Checklist da versão 1.1 na Play
+
+1. Build novo (`npm run build:aab`) e teste no emulador antes (regra do RETRO-007).
+2. **Segurança dos dados:** declarar **Localização aproximada** e **Localização precisa** — coletadas,
+   opcionais, finalidade "Funcionalidade do app", não compartilhadas com terceiros.
+3. Conferir que a Play não pede declaração de permissão especial (o app só pede localização "durante
+   o uso"; nada em segundo plano, sem serviço em primeiro plano).
+4. Política de Privacidade e Termos já falam de localização e pesqueiros (fishingdex.app/privacy.html
+   e /terms.html, atualizados em 02/12/2026).
+5. Notas da versão: "Pesqueiros: encontre pesque-pague, pesca esportiva e camping perto de você."

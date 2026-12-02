@@ -25,8 +25,11 @@ export default defineConfig({
         'src/app-init/**',
         'src/views/**',
         'src/widgets/**',
-        // Adaptadores de dispositivo (câmera/arquivos) e hooks React.
+        // Adaptadores de dispositivo (câmera/arquivos/localização/Storage) e hooks React.
         'src/features/register-catch/lib/**',
+        'src/features/fishery-manage/lib/**',
+        'src/shared/device/**',
+        'src/shared/storage/**',
         'src/shared/lib/store/use-store.ts',
       ],
       // Gate de 80% de cobertura do domínio (regra da constitution).
