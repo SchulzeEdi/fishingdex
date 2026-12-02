@@ -10,11 +10,19 @@ demonstração** (Pro sem cobrança) — nada quebra.
 |---|---|
 | Projeto e app Play Store no RevenueCat | criados (app `rc-d84ec7173e`) |
 | Chave pública `goog_...` | no `eas.json` › `production` |
-| App no Play Console | aguardando a verificação da conta (identidade + celular Android) |
-| Assinatura, conta de serviço, produtos, entitlement, oferta, webhook, chave `sk_` | pendentes |
+| App no Play Console | criado (`com.schulzeedi.fishingdex`), AAB 9 no teste interno |
+| Conta de serviço, produtos, entitlement `pro`, oferta `default`, webhook, chave `sk_` | feitos |
+| Assinatura `fishingdex_pro` (Play) | **ativa** desde 2026-12-01: `monthly` R$ 19,90 / US$ 6,99 · `yearly` R$ 149 / US$ 49,99 (175 países) |
+| Credenciais da conta de serviço no RevenueCat | **válidas** (produtos `Published`) |
+| Notificações em tempo real (RTDN) | **ligadas**: tópico `projects/fishingdex-516319/topics/Play-Store-Notifications`, conteúdo "assinaturas e compras anuladas"; teste recebido em 2026-12-01 |
+| Compra de teste (conta de teste de licença) | pendente — fazer no celular pelo link do teste interno |
+| Desligar a compra de demonstração (`demo_purchases`) | pendente — só depois da compra de teste |
 
 Enquanto a assinatura não existir na Play, o build de produção mostra o paywall como
 "indisponível" (sem ofertas), sem quebrar nada.
+
+> **Pegadinha do Play Console:** o campo de preço segue o formato brasileiro. Digitar `49.99`
+> vira **4.999,00** — use vírgula (`49,99`) e confira um país na tabela antes de salvar.
 
 ## Como funciona
 
