@@ -52,6 +52,8 @@ export interface NewCatch {
   isPrivate: boolean;
   bait?: string;
   place?: string;
+  /** Pesqueiro onde pescou (entra no ranking do local; o servidor tira se for privada). */
+  fisheryId?: string;
 }
 
 /**
@@ -69,6 +71,7 @@ export async function insertCatch(input: NewCatch): Promise<Catch> {
       is_private: input.isPrivate,
       bait: input.bait ?? null,
       place: input.place ?? null,
+      fishery_id: input.fisheryId ?? null,
     })
     .select(CATCH_COLUMNS)
     .single<CatchRow>();

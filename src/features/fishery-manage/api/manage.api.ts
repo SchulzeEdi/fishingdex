@@ -166,12 +166,19 @@ export interface FisheryStats {
   views: number;
   whatsapp: number;
   directions: number;
+  /** Capturas marcadas no pesqueiro (30 dias). */
+  catches: number;
 }
 
 /** Últimos 30 dias: pessoas que abriram a ficha e clicaram em WhatsApp/Como chegar. */
 export async function fetchFisheryStats(id: string): Promise<FisheryStats> {
   const { data, error } = await getSupabase().rpc('my_fishery_stats', { p_id: id });
   if (error) throw toAppError(error);
-  const row = ((data ?? []) as { views: number; whatsapp: number; directions: number }[])[0];
-  return { views: Number(row?.views ?? 0), whatsapp: Number(row?.whatsapp ?? 0), directions: Number(row?.directions ?? 0) };
+  const row = ((data ?? []) as { views: number; whatsapp: number; directions: number; catches?: number }[])[0];
+  return {
+    views: Number(row?.views ?? 0),
+    whatsapp: Number(row?.whatsapp ?? 0),
+    directions: Number(row?.directions ?? 0),
+    catches: Number(row?.catches ?? 0),
+  };
 }

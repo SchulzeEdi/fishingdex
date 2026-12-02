@@ -17,6 +17,8 @@ Esta política explica quais dados coletamos, para quê e como você controla es
 | Plano (Free/Pro) | Liberar recursos do Pro | Não |
 | Localização do aparelho (aproximada) | Mostrar pesqueiros perto de você, só enquanto você usa a tela Pesqueiros | Não — usada na busca e não é guardada |
 | Cadastro de pesqueiro (dono): nome, tipo, cidade, localização do pesqueiro, WhatsApp, preços, estrutura, fotos, Instagram | Divulgar o estabelecimento para os pescadores | Sim, para todos (é um anúncio público do estabelecimento) |
+| Captura marcada num pesqueiro (opcional) | Ranking dos maiores peixes daquele pesqueiro | Sim, nas mesmas regras do ranking — nunca captura com "Local privado" |
+| Denúncia de pesqueiro | Moderação | Não |
 | Visitas e cliques na ficha de um pesqueiro | Mostrar ao dono quantas pessoas viram e chamaram (números agregados por dia) | Só os totais, para o dono |
 
 Quem usa o plano **Free** não aparece para outros usuários (feed e ranking).
@@ -95,7 +97,8 @@ _Last updated: December 2, 2026_
 - **Fishing spots:** the app uses your device's approximate location only while you use the
   Fishing spots screen, to list nearby spots; it is not stored. Spot owners publish their
   listing (name, type, city, spot location, WhatsApp, prices, amenities, photos, Instagram) to
-  everyone. Owners see daily totals of views and taps on their listing.
+  everyone. Owners see daily totals of views and taps on their listing. If you tag a spot on a
+  catch, it can appear in that spot's ranking (same rules as the main ranking; never private catches).
 - **Device permissions:** camera only when you tap "Take photo"; photos through the system picker;
   location only while the app is in use (never in the background), and you can deny it.
 - **Pro:** billed by Google Play and managed by RevenueCat (which receives your account id and

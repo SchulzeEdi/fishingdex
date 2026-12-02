@@ -24,6 +24,7 @@ export interface ReviewFishery {
   isPartner: boolean;
   createdAt: string;
   updatedAt: string;
+  reportCount: number;
 }
 
 interface ReviewRow {
@@ -40,6 +41,7 @@ interface ReviewRow {
   partner_until: string | null;
   created_at: string;
   updated_at: string;
+  report_count?: number;
 }
 
 export async function fetchFisheriesForReview(status: FisheryStatus): Promise<ReviewFishery[]> {
@@ -60,6 +62,7 @@ export async function fetchFisheriesForReview(status: FisheryStatus): Promise<Re
     isPartner: r.partner_until !== null && new Date(r.partner_until).getTime() > Date.now(),
     createdAt: r.created_at,
     updatedAt: r.updated_at,
+    reportCount: Number(r.report_count ?? 0),
   }));
 }
 

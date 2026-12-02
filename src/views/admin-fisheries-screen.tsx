@@ -75,6 +75,11 @@ function ReviewItem({ item, onDone }: { item: ReviewFishery; onDone: () => void 
           ? ` · ${t('fishery.planPartnerUntil', { date: formatDate(locale, new Date(item.partnerUntil)) })}`
           : ''}
       </AppText>
+      {item.reportCount > 0 ? (
+        <AppText variant="label" tone="danger">
+          {t('admin.reports', { n: item.reportCount })}
+        </AppText>
+      ) : null}
       {error ? (
         <AppText variant="caption" tone="danger">
           {t('error.unknown')}
