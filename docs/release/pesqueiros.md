@@ -12,7 +12,7 @@ Pesque-pague, pesca esportiva e camping. Cadastro **Básico grátis** (moderado)
 | Admin (você) | **feito** (edersonschulze@gmail.com) |
 | Smoke no Supabase real | **25/25 ok** em 2026-12-02 — `node --env-file=.env scripts/e2e/fisheries-smoke.mjs` (cria e apaga 2 contas de teste) |
 | Site | **no ar** (PR #30): `fishingdex.app/fisheries`, fichas `fishingdex.app/fisheries/<id>` e `fishingdex.app/parceiros.html` |
-| App Android | entra no **build 10** (versionCode 10, primeira versão de produção) — precisa de `expo-location` e da Segurança dos dados com localização |
+| App Android | **build 10** gerado (EAS `9b80a74a`) e testado no emulador a partir do próprio AAB (bundletool → APK universal): abre sem crash, pedido de localização "durante o uso", busca no servidor ok. Segurança dos dados atualizada (localização + telefone), salva sem enviar. Falta: subir o AAB no teste interno (arquivo de 78 MB, upload manual) |
 | Ranking por pesqueiro e denúncia (CHG-007) | migration `20261202140000_fishery_ranking_reports.sql` |
 
 ## Virar admin (uma vez)
