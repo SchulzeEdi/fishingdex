@@ -19,7 +19,7 @@
     "db:migrate": "node scripts/db/run-sql.mjs src/shared/db/migrations",
     "db:seed": "node scripts/db/run-sql.mjs src/shared/db/seed",
     "db:reset": "node scripts/db/run-sql.mjs src/shared/db/migrations && node scripts/db/run-sql.mjs src/shared/db/seed",
-    "build": "expo export --platform web --output-dir dist",
+    "build": "expo export --platform web --output-dir dist && node scripts/web/promote-landing.mjs dist",
     "build:apk": "npx eas-cli@latest build --platform android --profile preview",
     "build:aab": "npx eas-cli@latest build --platform android --profile production",
     "submit:android": "npx eas-cli@latest submit --platform android --profile production",
