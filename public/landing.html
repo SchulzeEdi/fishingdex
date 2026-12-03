@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fishingdex — seu diário de pesca com coleção, ranking e pesqueiros</title>
+    <meta
+      name="description"
+      content="Registre cada captura com foto, complete a coleção de espécies, dispute o ranking do maior peixe com tamanho conferido e ache pesqueiros perto de você. Grátis na Google Play."
+    />
+    <meta name="theme-color" content="#0e4d5c" />
+    <link rel="canonical" href="https://fishingdex.app/" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fishingdex.app/" />
+    <meta property="og:title" content="fishingdex — pescou? Registre, colecione e prove." />
+    <meta
+      property="og:description"
+      content="Diário de pesca com coleção de espécies, ranking com tamanho conferido e pesqueiros perto de você."
+    />
+    <meta property="og:image" content="https://fishingdex.app/landing/og.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #0e4d5c;
+        --primary-ink: #f7f5f0;
+        --accent: #21c0a8;
+        --highlight: #ff7a1a;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --muted: #efede6;
+        --ink: #0b1f24;
+        --ink-2: #4f5b5e;
+        --line: #e3dfd5;
+        --deep: #0b1f24;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --primary: #5fd0bd;
+          --primary-ink: #071519;
+          --bg: #071519;
+          --surface: #0d2328;
+          --muted: #12302f;
+          --ink: #e8f1ef;
+          --ink-2: #a9b4b1;
+          --line: #1d3a40;
+          --deep: #04100f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Inter,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          Arial,
+          sans-serif;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: var(--primary);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Sora, Inter, sans-serif;
+        line-height: 1.15;
+        margin: 0;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        font-family: Sora, sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .nav {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-size: 14px;
+      }
+      .nav a {
+        text-decoration: none;
+        color: var(--ink);
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+      .nav a:hover {
+        background: var(--muted);
+      }
+      .nav .hide-sm {
+        display: none;
+      }
+      @media (min-width: 640px) {
+        .nav .hide-sm {
+          display: inline-block;
+        }
+      }
+
+      .hero {
+        padding: 40px 0 24px;
+        display: grid;
+        gap: 32px;
+        align-items: center;
+      }
+      @media (min-width: 900px) {
+        .hero {
+          grid-template-columns: 1.15fr 0.85fr;
+          padding: 72px 0 48px;
+        }
+      }
+      .eyebrow {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+        margin: 0 0 14px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 7vw, 56px);
+        letter-spacing: -0.02em;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--primary);
+      }
+      .lead {
+        font-size: clamp(17px, 2.4vw, 20px);
+        color: var(--ink-2);
+        margin: 18px 0 26px;
+        max-width: 34em;
+      }
+      .ctas {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 18px;
+      }
+      .badge {
+        display: inline-block;
+      }
+      .badge img {
+        height: 70px;
+        width: auto;
+        margin: -11px 0;
+      }
+      .ghost {
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 12px 16px;
+        border-radius: 12px;
+      }
+      .ghost:hover {
+        border-color: var(--primary);
+      }
+      .fine {
+        font-size: 13px;
+        color: var(--ink-2);
+        margin-top: 14px;
+      }
+
+      .phone {
+        width: min(300px, 78vw);
+        margin: 0 auto;
+        border: 10px solid var(--deep);
+        border-radius: 38px;
+        overflow: hidden;
+        background: var(--deep);
+        box-shadow: 0 24px 60px rgba(11, 31, 36, 0.25);
+        aspect-ratio: 1 / 2;
+      }
+      .phone img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero .phone {
+        transform: rotate(2deg);
+      }
+
+      section {
+        padding: 48px 0;
+      }
+      .sec-title {
+        font-size: clamp(26px, 4.4vw, 38px);
+        letter-spacing: -0.01em;
+        margin-bottom: 10px;
+      }
+      .sec-lead {
+        color: var(--ink-2);
+        max-width: 40em;
+        margin: 0 0 28px;
+      }
+
+      .steps {
+        display: grid;
+        gap: 14px;
+        counter-reset: step;
+      }
+      @media (min-width: 760px) {
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .step {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+      }
+      .step::before {
+        counter-increment: step;
+        content: counter(step);
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: var(--primary-ink);
+        font-weight: 700;
+        font-family: Sora, sans-serif;
+        margin-bottom: 12px;
+      }
+      .step h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+      }
+      .step p {
+        margin: 0;
+        color: var(--ink-2);
+      }
+
+      .features {
+        display: grid;
+        gap: 14px;
+      }
+      @media (min-width: 760px) {
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .feature {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 14px;
+      }
+      .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--muted);
+        color: var(--primary);
+      }
+      .feature h3 {
+        font-size: 18px;
+        margin: 2px 0 6px;
+      }
+      .feature p {
+        margin: 0;
+        color: var(--ink-2);
+      }
+
+      .shots {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 8px 4px 20px;
+        scroll-snap-type: x mandatory;
+      }
+      .shots figure {
+        margin: 0;
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+        text-align: center;
+      }
+      .shots .phone {
+        width: 220px;
+        border-width: 8px;
+        border-radius: 30px;
+      }
+      .shots figcaption {
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+      @media (min-width: 900px) {
+        .shots {
+          justify-content: center;
+          overflow: visible;
+        }
+      }
+
+      .band {
+        background: var(--primary);
+        color: var(--primary-ink);
+        border-radius: 24px;
+        padding: 32px 22px;
+        display: grid;
+        gap: 18px;
+      }
+      @media (min-width: 760px) {
+        .band {
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          padding: 40px;
+        }
+      }
+      .band h2 {
+        font-size: clamp(24px, 4vw, 34px);
+      }
+      .band p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+        max-width: 36em;
+      }
+      .band .btn {
+        background: var(--bg);
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 14px 18px;
+        border-radius: 12px;
+        white-space: nowrap;
+        justify-self: start;
+      }
+
+      .plans {
+        display: grid;
+        gap: 14px;
+      }
+      @media (min-width: 760px) {
+        .plans {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .plan {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+      }
+      .plan.pro {
+        border: 2px solid var(--primary);
+      }
+      .plan h3 {
+        font-size: 20px;
+      }
+      .price {
+        font-family: Sora, sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        margin: 6px 0 12px;
+      }
+      .price small {
+        display: block;
+        margin-top: 4px;
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--ink-2);
+      }
+      .plan ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .plan li {
+        margin: 6px 0;
+      }
+
+      details {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        margin: 10px 0 2px;
+        color: var(--ink-2);
+      }
+
+      .final {
+        text-align: center;
+      }
+      .final h2 {
+        font-size: clamp(26px, 4.4vw, 38px);
+        margin-bottom: 18px;
+      }
+      .final .ctas {
+        justify-content: center;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0 40px;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+      footer .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 8px;
+      }
+      footer a {
+        color: var(--ink-2);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="fishingdex">
+          <svg width="34" height="28" viewBox="0 0 48 40" aria-hidden="true">
+            <rect x="0" y="4" width="20" height="28" rx="6" fill="#0e4d5c" />
+            <rect x="24" y="17" width="15" height="15" rx="4" fill="#21c0a8" />
+            <circle cx="42" cy="8" r="4.5" fill="#ff7a1a" />
+          </svg>
+          fishingdex
+        </a>
+        <nav class="nav">
+          <a class="hide-sm" href="#como-funciona" data-i18n="nav.how">Como funciona</a>
+          <a class="hide-sm" href="/parceiros.html" data-i18n="nav.owners">Para pesqueiros</a>
+          <a href="/auth" data-i18n="nav.web">Entrar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">
+            Diário de pesca · Coleção · Ranking · Pesqueiros
+          </p>
+          <h1 data-i18n-html="hero.title">Pescou? Registre, colecione e <em>prove</em>.</h1>
+          <p class="lead" data-i18n="hero.lead">
+            Guarde cada captura com foto, complete a coleção de espécies, dispute o ranking do maior
+            peixe com o tamanho conferido e ache pesqueiros perto de você.
+          </p>
+          <div class="ctas">
+            <a
+              class="badge js-play"
+              href="https://play.google.com/store/apps/details?id=com.schulzeedi.fishingdex"
+            >
+              <img
+                class="js-badge"
+                src="https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png"
+                alt="Disponível no Google Play"
+                width="210"
+                height="81"
+              />
+            </a>
+            <a class="ghost" href="/auth" data-i18n="hero.web"
+              >iPhone ou computador? Use no navegador</a
+            >
+          </div>
+          <p class="fine" data-i18n="hero.fine">
+            Grátis para baixar · Android 7 ou mais novo · Português, Español e English
+          </p>
+        </div>
+        <div class="phone">
+          <img
+            src="/landing/1-colecao.webp"
+            width="600"
+            height="1200"
+            alt="Tela da coleção de espécies do fishingdex, com quatro espécies desbloqueadas"
+            data-i18n-alt="img.colecao"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
+
+      <section id="como-funciona">
+        <h2 class="sec-title" data-i18n="how.title">Três toques depois da fisgada</h2>
+        <p class="sec-lead" data-i18n="how.lead">
+          Sem planilha, sem caderno molhado: o celular que já está no seu bolso vira o diário da
+          pescaria.
+        </p>
+        <div class="steps">
+          <div class="step">
+            <h3 data-i18n="how.s1.t">Fotografe o peixe</h3>
+            <p data-i18n="how.s1.p">Pela câmera ou pela galeria. Sem foto não entra no ranking.</p>
+          </div>
+          <div class="step">
+            <h3 data-i18n="how.s2.t">Diga a espécie e o tamanho</h3>
+            <p data-i18n="how.s2.p">
+              O app confere se o tamanho é possível para aquela espécie: tilápia de um metro não
+              passa.
+            </p>
+          </div>
+          <div class="step">
+            <h3 data-i18n="how.s3.t">Desbloqueie e dispute</h3>
+            <p data-i18n="how.s3.p">
+              A primeira de cada espécie entra na sua coleção. No Pro, a maior vai para o ranking.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec-title" data-i18n="feat.title">Tudo o que a pescaria rende, num lugar só</h2>
+        <div class="features">
+          <div class="feature">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2.5 12c2.5-4 8-5.5 12.5-2.5L20 6v12l-5-3.5C10.5 17.5 5 16 2.5 12z" />
+                <path d="M7 11.3v.01" stroke-width="2.4" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat.dex.t">Coleção de espécies</h3>
+              <p data-i18n="feat.dex.p">
+                113 espécies de água doce e salgada (81 do Brasil). Cada captura nova desbloqueia
+                uma figurinha. Quantas você já pegou?
+              </p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
+                <path d="M8 6H5a3 3 0 0 0 3.2 4" />
+                <path d="M16 6h3a3 3 0 0 1-3.2 4" />
+                <path d="M12 13v4" />
+                <path d="M8 20h8" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat.rank.t">Ranking sem mentira de pescador</h3>
+              <p data-i18n="feat.rank.p">
+                Foto obrigatória e tamanho máximo por espécie. No Pro, você disputa o maior peixe do
+                mês, do ano e do país, também por espécie.
+              </p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
+                <path d="M9 9h6" />
+                <path d="M9 13h4" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat.log.t">Diário da pescaria</h3>
+              <p data-i18n="feat.log.p">
+                Local, isca, tamanho e peso de cada captura. Na próxima vez você sabe o que
+                funcionou.
+              </p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 data-i18n="feat.spots.t">Pesqueiros perto de você</h3>
+              <p data-i18n="feat.spots.p">
+                Pesque-pague, pesca esportiva e camping no mapa, com preços, espécies, WhatsApp e
+                rota até lá.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Telas do app" data-i18n-aria="shots.label">
+        <div class="shots">
+          <figure>
+            <div class="phone">
+              <img
+                src="/landing/2-nova-especie.webp"
+                width="480"
+                height="960"
+                loading="lazy"
+                alt="Aviso de nova espécie desbloqueada"
+                data-i18n-alt="img.nova"
+              />
+            </div>
+            <figcaption data-i18n="shots.nova">Nova espécie desbloqueada</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="/landing/4-registrar-captura.webp"
+                width="480"
+                height="960"
+                loading="lazy"
+                alt="Tela de registrar captura com foto, espécie e tamanho"
+                data-i18n-alt="img.registrar"
+              />
+            </div>
+            <figcaption data-i18n="shots.registrar">Registro em segundos</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="/landing/5-feed.webp"
+                width="480"
+                height="960"
+                loading="lazy"
+                alt="Feed com capturas da comunidade"
+                data-i18n-alt="img.feed"
+              />
+            </div>
+            <figcaption data-i18n="shots.feed">Capturas da comunidade</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <div class="band">
+          <div>
+            <h2 data-i18n="owners.title">Tem um pesqueiro?</h2>
+            <p data-i18n="owners.p">
+              Coloque seu pesque-pague, pesca esportiva ou camping no mapa de graça e receba os
+              pescadores direto no WhatsApp.
+            </p>
+          </div>
+          <a class="btn" href="/parceiros.html" data-i18n="owners.cta">Cadastrar meu pesqueiro</a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec-title" data-i18n="plans.title">Comece grátis</h2>
+        <p class="sec-lead" data-i18n="plans.lead">
+          O Pro é assinado dentro do app, pela Google Play, e pode ser cancelado quando quiser.
+        </p>
+        <div class="plans">
+          <div class="plan">
+            <h3 data-i18n="plans.free.t">Grátis</h3>
+            <p class="price" data-i18n="plans.free.price">R$ 0</p>
+            <ul>
+              <li data-i18n="plans.free.1">3 capturas por mês, mais 3 assistindo a um vídeo</li>
+              <li data-i18n="plans.free.2">Coleção de espécies e diário completos</li>
+              <li data-i18n="plans.free.3">Veja o feed, o ranking e os pesqueiros, com anúncios</li>
+            </ul>
+          </div>
+          <div class="plan pro">
+            <h3>Pro</h3>
+            <p class="price" data-i18n-html="plans.pro.price">
+              R$ 19,90 <small>por mês · ou R$ 149 por ano</small>
+            </p>
+            <ul>
+              <li data-i18n="plans.pro.1">Capturas ilimitadas</li>
+              <li data-i18n="plans.pro.2">Sem anúncios</li>
+              <li data-i18n="plans.pro.3">Suas capturas aparecem no feed e disputam o ranking</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec-title" data-i18n="faq.title">Perguntas</h2>
+        <details>
+          <summary data-i18n="faq.1.q">É grátis mesmo?</summary>
+          <p data-i18n="faq.1.a">
+            Sim. Baixar e usar é grátis, com anúncios e até 3 capturas por mês (mais 3 assistindo a
+            vídeos). O Pro é opcional.
+          </p>
+        </details>
+        <details>
+          <summary data-i18n="faq.2.q">Tem para iPhone?</summary>
+          <p data-i18n="faq.2.a">
+            Ainda não na App Store. No iPhone, use pelo navegador em fishingdex.app com a mesma
+            conta.
+          </p>
+        </details>
+        <details>
+          <summary data-i18n="faq.3.q">Como o ranking evita a mentira de pescador?</summary>
+          <p data-i18n="faq.3.a">
+            Só entra captura com foto, e cada espécie tem um tamanho e um peso máximos possíveis.
+            Captura denunciada pela comunidade sai do ranking.
+          </p>
+        </details>
+        <details>
+          <summary data-i18n="faq.4.q">O app mostra onde eu pesco?</summary>
+          <p data-i18n="faq.4.a">
+            Só se você quiser. Marque a captura como local privado e ninguém vê onde foi. A
+            localização do celular só é usada para mostrar pesqueiros perto de você.
+          </p>
+        </details>
+        <details>
+          <summary data-i18n-html="faq.5.q">Como cadastro meu pesqueiro?</summary>
+          <p data-i18n-html="faq.5.a">
+            No app, em Perfil › Meu pesqueiro. O cadastro é grátis e passa por análise. Veja os
+            planos em <a href="/parceiros.html">fishingdex.app/parceiros</a>.
+          </p>
+        </details>
+      </section>
+
+      <section class="final">
+        <h2 data-i18n="final.title">Sua próxima captura merece entrar na coleção.</h2>
+        <div class="ctas">
+          <a
+            class="badge js-play"
+            href="https://play.google.com/store/apps/details?id=com.schulzeedi.fishingdex"
+          >
+            <img
+              class="js-badge"
+              src="https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png"
+              alt="Disponível no Google Play"
+              width="210"
+              height="81"
+              loading="lazy"
+            />
+          </a>
+          <a class="ghost" href="/auth" data-i18n="hero.web"
+            >iPhone ou computador? Use no navegador</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          © 2026 fishingdex ·
+          <span data-i18n="foot.resp"
+            >Pesca responsável: respeite o tamanho mínimo e a piracema.</span
+          >
+        </div>
+        <div class="links">
+          <a href="/privacy.html" data-i18n="foot.privacy">Política de Privacidade</a>
+          <a href="/terms.html" data-i18n="foot.terms">Termos de Uso</a>
+          <a href="/parceiros.html" data-i18n="nav.owners">Para pesqueiros</a>
+          <a href="mailto:contato@fishingdex.app">contato@fishingdex.app</a>
+        </div>
+        <div class="links">
+          <a href="?lang=pt">Português</a><a href="?lang=es">Español</a
+          ><a href="?lang=en">English</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Idioma: ?lang= vence; senão o do navegador. Português é o texto da página.
+        var T = {
+          es: {
+            'nav.how': 'Cómo funciona',
+            'nav.owners': 'Para pesqueros',
+            'nav.web': 'Entrar',
+            'hero.eyebrow': 'Diario de pesca · Colección · Ranking · Pesqueros',
+            'hero.title': '¿Pescaste? Regístralo, colecciónalo y <em>demuéstralo</em>.',
+            'hero.lead':
+              'Guarda cada captura con foto, completa la colección de especies, compite en el ranking del pez más grande con la medida verificada y encuentra pesqueros cerca de ti.',
+            'hero.web': '¿iPhone o computadora? Úsalo en el navegador',
+            'hero.fine': 'Gratis · Android 7 o superior · Español, Português y English',
+            'img.colecao': 'Pantalla de la colección de especies de fishingdex',
+            'how.title': 'Tres toques después de la picada',
+            'how.lead':
+              'Sin planillas ni cuadernos mojados: el celular que ya llevas en el bolsillo se vuelve el diario de pesca.',
+            'how.s1.t': 'Fotografía el pez',
+            'how.s1.p': 'Con la cámara o desde la galería. Sin foto no entra en el ranking.',
+            'how.s2.t': 'Elige la especie y la medida',
+            'how.s2.p':
+              'La app verifica que la medida sea posible para esa especie: una tilapia de un metro no pasa.',
+            'how.s3.t': 'Desbloquea y compite',
+            'how.s3.p':
+              'La primera de cada especie entra en tu colección. Con Pro, la más grande va al ranking.',
+            'feat.title': 'Todo lo que deja la pesca, en un solo lugar',
+            'feat.dex.t': 'Colección de especies',
+            'feat.dex.p':
+              '113 especies de agua dulce y salada (39 de Argentina). Cada captura nueva desbloquea una figurita. ¿Cuántas ya sacaste?',
+            'feat.rank.t': 'Ranking sin cuentos de pescador',
+            'feat.rank.p':
+              'Foto obligatoria y medida máxima por especie. Con Pro, compites por el pez más grande del mes, del año y del país, también por especie.',
+            'feat.log.t': 'Diario de pesca',
+            'feat.log.p':
+              'Lugar, carnada, medida y peso de cada captura. La próxima vez sabes qué funcionó.',
+            'feat.spots.t': 'Pesqueros cerca de ti',
+            'feat.spots.p':
+              'Pesca y pague, pesca deportiva y camping en el mapa, con precios, especies, WhatsApp y cómo llegar.',
+            'shots.label': 'Pantallas de la app',
+            'shots.nova': 'Nueva especie desbloqueada',
+            'shots.registrar': 'Registro en segundos',
+            'shots.feed': 'Capturas de la comunidad',
+            'img.nova': 'Aviso de nueva especie desbloqueada',
+            'img.registrar': 'Pantalla para registrar una captura',
+            'img.feed': 'Feed con capturas de la comunidad',
+            'owners.title': '¿Tienes un pesquero?',
+            'owners.p':
+              'Pon tu pesca y pague, pesca deportiva o camping en el mapa gratis y recibe a los pescadores directo en WhatsApp.',
+            'owners.cta': 'Registrar mi pesquero',
+            'plans.title': 'Empieza gratis',
+            'plans.lead':
+              'Pro se contrata dentro de la app, con Google Play, y se cancela cuando quieras.',
+            'plans.free.t': 'Gratis',
+            'plans.free.price': 'US$ 0',
+            'plans.free.1': '3 capturas por mes, más 3 viendo un video',
+            'plans.free.2': 'Colección de especies y diario completos',
+            'plans.free.3': 'Mira el feed, el ranking y los pesqueros, con anuncios',
+            'plans.pro.price': 'US$ 6,99 <small>por mes · o US$ 49,99 por año</small>',
+            'plans.pro.1': 'Capturas ilimitadas',
+            'plans.pro.2': 'Sin anuncios',
+            'plans.pro.3': 'Tus capturas aparecen en el feed y compiten en el ranking',
+            'faq.title': 'Preguntas',
+            'faq.1.q': '¿Es gratis de verdad?',
+            'faq.1.a':
+              'Sí. Descargar y usar es gratis, con anuncios y hasta 3 capturas por mes (más 3 viendo videos). Pro es opcional.',
+            'faq.2.q': '¿Hay versión para iPhone?',
+            'faq.2.a':
+              'Todavía no en la App Store. En el iPhone, úsalo en el navegador en fishingdex.app con la misma cuenta.',
+            'faq.3.q': '¿Cómo evita el ranking los cuentos de pescador?',
+            'faq.3.a':
+              'Solo entra la captura con foto, y cada especie tiene una medida y un peso máximos posibles. Una captura denunciada por la comunidad sale del ranking.',
+            'faq.4.q': '¿La app muestra dónde pesco?',
+            'faq.4.a':
+              'Solo si quieres. Marca la captura como lugar privado y nadie ve dónde fue. La ubicación del celular solo se usa para mostrar pesqueros cercanos.',
+            'faq.5.q': '¿Cómo registro mi pesquero?',
+            'faq.5.a':
+              'En la app, en Perfil › Mi pesquero. El registro es gratis y pasa por revisión. Mira los planes en <a href="/parceiros.html">fishingdex.app/parceiros</a>.',
+            'final.title': 'Tu próxima captura merece entrar en la colección.',
+            'foot.resp': 'Pesca responsable: respeta la medida mínima y la veda.',
+            'foot.privacy': 'Política de Privacidad',
+            'foot.terms': 'Términos de Uso',
+          },
+          en: {
+            'nav.how': 'How it works',
+            'nav.owners': 'For fishing spots',
+            'nav.web': 'Sign in',
+            'hero.eyebrow': 'Fishing log · Collection · Ranking · Fishing spots',
+            'hero.title': 'Caught one? Log it, collect it, <em>prove it</em>.',
+            'hero.lead':
+              'Save every catch with a photo, complete your species collection, compete for the biggest fish with verified sizes and find fishing spots near you.',
+            'hero.web': 'iPhone or computer? Use it in your browser',
+            'hero.fine': 'Free to download · Android 7 or newer · English, Español and Português',
+            'img.colecao': 'fishingdex species collection screen',
+            'how.title': 'Three taps after the bite',
+            'how.lead':
+              'No spreadsheets, no soggy notebooks: the phone already in your pocket becomes your fishing log.',
+            'how.s1.t': 'Snap the fish',
+            'how.s1.p': 'With the camera or from your gallery. No photo, no ranking.',
+            'how.s2.t': 'Pick the species and size',
+            'how.s2.p':
+              'The app checks the size is possible for that species: a three-foot tilapia won’t pass.',
+            'how.s3.t': 'Unlock and compete',
+            'how.s3.p':
+              'Your first of each species joins your collection. With Pro, the biggest goes to the ranking.',
+            'feat.title': 'Everything a fishing trip gives you, in one place',
+            'feat.dex.t': 'Species collection',
+            'feat.dex.p':
+              '113 freshwater and saltwater species (65 in the US). Every new catch unlocks a card. How many have you caught?',
+            'feat.rank.t': 'A ranking without fish tales',
+            'feat.rank.p':
+              'Photo required and a maximum size per species. With Pro, compete for the biggest fish of the month, the year and the country, by species too.',
+            'feat.log.t': 'Fishing log',
+            'feat.log.p':
+              'Spot, lure, size and weight of every catch. Next time you know what worked.',
+            'feat.spots.t': 'Fishing spots near you',
+            'feat.spots.p':
+              'Pay lakes, catch-and-release spots and camping on a map, with prices, species, WhatsApp and directions.',
+            'shots.label': 'App screens',
+            'shots.nova': 'New species unlocked',
+            'shots.registrar': 'Log a catch in seconds',
+            'shots.feed': 'Community catches',
+            'img.nova': 'New species unlocked notice',
+            'img.registrar': 'Screen to log a catch',
+            'img.feed': 'Feed with community catches',
+            'owners.title': 'Own a fishing spot?',
+            'owners.p':
+              'Put your pay lake, catch-and-release spot or campground on the map for free and get anglers straight on WhatsApp.',
+            'owners.cta': 'List my fishing spot',
+            'plans.title': 'Start free',
+            'plans.lead':
+              'Pro is purchased in the app through Google Play and can be canceled anytime.',
+            'plans.free.t': 'Free',
+            'plans.free.price': 'US$ 0',
+            'plans.free.1': '3 catches a month, plus 3 by watching a video',
+            'plans.free.2': 'Full species collection and log',
+            'plans.free.3': 'Browse the feed, ranking and fishing spots, with ads',
+            'plans.pro.price': 'US$ 6.99 <small>per month · or US$ 49.99 per year</small>',
+            'plans.pro.1': 'Unlimited catches',
+            'plans.pro.2': 'No ads',
+            'plans.pro.3': 'Your catches show in the feed and compete in the ranking',
+            'faq.title': 'Questions',
+            'faq.1.q': 'Is it really free?',
+            'faq.1.a':
+              'Yes. Downloading and using it is free, with ads and up to 3 catches a month (plus 3 by watching videos). Pro is optional.',
+            'faq.2.q': 'Is there an iPhone app?',
+            'faq.2.a':
+              'Not on the App Store yet. On iPhone, use it in your browser at fishingdex.app with the same account.',
+            'faq.3.q': 'How does the ranking stop fish tales?',
+            'faq.3.a':
+              'Only catches with a photo count, and every species has a maximum possible size and weight. Catches reported by the community drop out of the ranking.',
+            'faq.4.q': 'Does the app show where I fish?',
+            'faq.4.a':
+              'Only if you want. Mark a catch as a private spot and nobody sees where it was. Your phone’s location is only used to show nearby fishing spots.',
+            'faq.5.q': 'How do I list my fishing spot?',
+            'faq.5.a':
+              'In the app, under Profile › My fishing spot. Listing is free and reviewed first. See the plans at <a href="/parceiros.html">fishingdex.app/parceiros</a>.',
+            'final.title': 'Your next catch deserves a spot in the collection.',
+            'foot.resp': 'Fish responsibly: respect minimum sizes and closed seasons.',
+            'foot.privacy': 'Privacy Policy',
+            'foot.terms': 'Terms of Use',
+          },
+        };
+        var BADGE = {
+          pt: [
+            'https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png',
+            'Disponível no Google Play',
+            'pt_BR',
+            'pt-BR',
+          ],
+          es: [
+            'https://play.google.com/intl/es-419/badges/static/images/badges/es-419_badge_web_generic.png',
+            'Disponible en Google Play',
+            'es_419',
+            'es',
+          ],
+          en: [
+            'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png',
+            'Get it on Google Play',
+            'en_US',
+            'en',
+          ],
+        };
+        var params = new URLSearchParams(location.search);
+        var asked = (params.get('lang') || '').slice(0, 2).toLowerCase();
+        var nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
+        var lang = BADGE[asked] ? asked : BADGE[nav] ? nav : 'pt';
+        var dict = T[lang];
+        if (dict) {
+          document.documentElement.lang = BADGE[lang][3];
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var v = dict[el.getAttribute('data-i18n')];
+            if (v) el.textContent = v;
+          });
+          document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+            var v = dict[el.getAttribute('data-i18n-html')];
+            if (v) el.innerHTML = v;
+          });
+          document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+            var v = dict[el.getAttribute('data-i18n-alt')];
+            if (v) el.alt = v;
+          });
+          document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+            var v = dict[el.getAttribute('data-i18n-aria')];
+            if (v) el.setAttribute('aria-label', v);
+          });
+        }
+        // Selo e link da Play no idioma; UTM da placa/anúncio segue para a Play (relatório de aquisição).
+        var utm = [];
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(
+          function (k) {
+            var v = params.get(k);
+            if (v) utm.push(k + '=' + encodeURIComponent(v.slice(0, 80)));
+          },
+        );
+        if (utm.length === 0) utm.push('utm_source=site', 'utm_medium=landing');
+        var play =
+          'https://play.google.com/store/apps/details?id=com.schulzeedi.fishingdex&hl=' +
+          BADGE[lang][2] +
+          '&referrer=' +
+          encodeURIComponent(utm.join('&'));
+        document.querySelectorAll('.js-play').forEach(function (a) {
+          a.href = play;
+        });
+        document.querySelectorAll('.js-badge').forEach(function (img) {
+          img.src = BADGE[lang][0];
+          img.alt = BADGE[lang][1];
+        });
+      })();
+    </script>
+  </body>
+</html>
