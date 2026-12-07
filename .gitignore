@@ -37,3 +37,4 @@ expo-env.d.ts
 
 # cache da busca de fotos das espécies (CHG-009)
 scripts/species/.cache/
+__pycache__/
