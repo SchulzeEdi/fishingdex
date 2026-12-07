@@ -1,17 +1,26 @@
 export type { Catch, CommunityCatch } from './model/catch';
-export { biggestCatch, catchesThisMonth, sortByRecent, toggleId } from './model/catch-log';
+export {
+  biggestCatch,
+  catchesThisMonth,
+  coverPhotoUrl,
+  sortByRecent,
+  toggleId,
+} from './model/catch-log';
 export {
   catchActions,
   catchStore,
+  useDexCovers,
   useMyCatches,
   useMyCatchesStatus,
   type CatchesStatus,
 } from './model/catch-store';
 export {
+  fetchDexCovers,
   fetchFeed,
   fetchMyCatches,
   insertCatch,
   reportCatch,
+  saveDexCover,
   setLike,
   type FeedItem,
   type NewCatch,

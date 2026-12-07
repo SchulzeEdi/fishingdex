@@ -1,10 +1,19 @@
 import { useState, type ReactNode } from 'react';
-import { Alert, Platform, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, StyleSheet, View } from 'react-native';
 
-import { useCurrencyPreference } from '@/shared/config';
+import { links, useCurrencyPreference } from '@/shared/config';
 import { useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
-import { AppText, Button, Icon, SegmentedControl, radius, spacing, useTheme, type IconName } from '@/shared/ui';
+import {
+  AppText,
+  Button,
+  Icon,
+  SegmentedControl,
+  radius,
+  spacing,
+  useTheme,
+  type IconName,
+} from '@/shared/ui';
 
 import {
   fetchProOffers,
@@ -13,7 +22,6 @@ import {
   restoreProPurchase,
   type ProPeriod,
 } from '../api/billing';
-import { demoPurchase } from '../api/purchase.client';
 import { proPriceLabels, resolveCurrency } from '../model/prices';
 
 interface PaywallCardProps {
@@ -24,36 +32,30 @@ interface PaywallCardProps {
   country?: string | null;
 }
 
-/** CTA de demonstração (sem chave do RevenueCat no build): ativa o Pro sem cobrança. */
-function DemoProCta({ country }: { country?: string | null }) {
+/**
+ * Sem Google Play Billing (site, iPhone): o Pro só é vendido no app Android. Mostra o preço e
+ * leva à Google Play; quem assina lá entra com a mesma conta aqui e o Pro vale em todo lugar.
+ */
+function AndroidOnlyProCta({ country }: { country?: string | null }) {
   const { t, locale } = useI18n();
-  const [busy, setBusy] = useState(false);
   // Moeda escolhida em Perfil › Preferências (ou a do país).
   const price = proPriceLabels(resolveCurrency(useCurrencyPreference(), country), locale);
 
-  const subscribe = async () => {
-    setBusy(true);
-    try {
-      await demoPurchase.subscribe();
-    } catch {
-      Alert.alert(t('paywall.cta'), t('error.unknown'));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const restore = async () => {
-    const result = await demoPurchase.restore();
-    if (result === 'none') Alert.alert(t('paywall.restore'), t('paywall.restoreNone'));
-  };
-
   return (
-    <View>
-      <Button label={t('paywall.cta')} variant="pro" icon="star-fill" block loading={busy} onPress={subscribe} />
-      <AppText variant="caption" tone="textMuted" align="center" style={styles.price}>
+    <View style={styles.storeCta}>
+      <Button
+        label={t('paywall.getAndroid')}
+        variant="pro"
+        icon="star-fill"
+        block
+        onPress={() => void Linking.openURL(links.playStore)}
+      />
+      <AppText variant="caption" tone="textMuted" align="center">
         {t('paywall.price', price)}
       </AppText>
-      <Button label={t('paywall.restore')} variant="ghost" onPress={restore} style={styles.restore} />
+      <AppText variant="caption" tone="textMuted" align="center">
+        {t('paywall.androidOnly')}
+      </AppText>
     </View>
   );
 }
@@ -83,7 +85,10 @@ function StoreProCta() {
     setBusy('restore');
     try {
       const result = await restoreProPurchase();
-      Alert.alert(t('paywall.restore'), t(result === 'restored' ? 'paywall.restored' : 'paywall.restoreNone'));
+      Alert.alert(
+        t('paywall.restore'),
+        t(result === 'restored' ? 'paywall.restored' : 'paywall.restoreNone'),
+      );
     } catch {
       Alert.alert(t('paywall.restore'), t('error.unknown'));
     } finally {
@@ -127,7 +132,9 @@ function StoreProCta() {
       />
       <AppText variant="caption" tone="textMuted" align="center">
         {selected
-          ? t(selected.period === 'monthly' ? 'paywall.perMonth' : 'paywall.perYear', { price: selected.priceLabel })
+          ? t(selected.period === 'monthly' ? 'paywall.perMonth' : 'paywall.perYear', {
+              price: selected.priceLabel,
+            })
           : ' '}
       </AppText>
       <AppText variant="caption" tone="textMuted" align="center">
@@ -146,7 +153,7 @@ function StoreProCta() {
 
 /** CTA do Pro: "Assinar Pro" (laranja reservado), preço logo abaixo e "Restaurar compra". */
 export function ProCta({ country }: { country?: string | null }) {
-  return isRealBillingEnabled() ? <StoreProCta /> : <DemoProCta country={country} />;
+  return isRealBillingEnabled() ? <StoreProCta /> : <AndroidOnlyProCta country={country} />;
 }
 
 /**
@@ -175,14 +182,16 @@ export function PaywallCard({ icon, title, message, country }: PaywallCardProps)
         {message}
       </AppText>
       <View style={styles.perks}>
-        {(['paywall.perkNoAds', 'paywall.perkUnlimited', 'paywall.perkVisible'] as const).map((k) => (
-          <View key={k} style={styles.perk}>
-            <Icon name="check" size={18} color={colors.accentInk} />
-            <AppText variant="label" style={styles.perkText}>
-              {t(k)}
-            </AppText>
-          </View>
-        ))}
+        {(['paywall.perkNoAds', 'paywall.perkUnlimited', 'paywall.perkVisible'] as const).map(
+          (k) => (
+            <View key={k} style={styles.perk}>
+              <Icon name="check" size={18} color={colors.accentInk} />
+              <AppText variant="label" style={styles.perkText}>
+                {t(k)}
+              </AppText>
+            </View>
+          ),
+        )}
       </View>
       <ProCta country={country} />
     </View>
@@ -209,7 +218,10 @@ export function LockedContent({ children, ...card }: LockedContentProps) {
       <View
         style={[
           styles.veil,
-          { backgroundColor: scheme === 'dark' ? 'rgba(7, 21, 25, 0.55)' : 'rgba(247, 245, 240, 0.55)' },
+          {
+            backgroundColor:
+              scheme === 'dark' ? 'rgba(7, 21, 25, 0.55)' : 'rgba(247, 245, 240, 0.55)',
+          },
         ]}
       >
         <PaywallCard {...card} />
@@ -235,7 +247,10 @@ export function QuotaMeter({ used, limit }: { used: number; limit: number }) {
             key={i}
             style={[
               styles.pip,
-              { borderColor: colors.primary, backgroundColor: i < shown ? colors.primary : 'transparent' },
+              {
+                borderColor: colors.primary,
+                backgroundColor: i < shown ? colors.primary : 'transparent',
+              },
             ]}
           />
         ))}
@@ -272,7 +287,6 @@ const styles = StyleSheet.create({
   perks: { gap: spacing.sm, marginBottom: spacing.lg },
   perk: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   perkText: { flex: 1 },
-  price: { marginTop: spacing.sm },
   storeCta: { gap: spacing.sm },
   restore: { alignSelf: 'center', marginTop: spacing.xs },
   locked: { flex: 1, overflow: 'hidden', borderRadius: radius.lg },

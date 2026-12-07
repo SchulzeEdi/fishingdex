@@ -34,3 +34,6 @@ credentials.json
 
 expo-env.d.ts
 # @end expo-cli
+
+# cache da busca de fotos das espécies (CHG-009)
+scripts/species/.cache/

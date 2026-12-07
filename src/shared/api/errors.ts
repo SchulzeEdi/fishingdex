@@ -10,7 +10,6 @@ export type AppErrorCode =
   | 'species_not_found'
   | 'free_limit_reached'
   | 'pro_required'
-  | 'demo_purchases_disabled'
   | 'invalid_credentials'
   | 'email_taken'
   | 'weak_password'
@@ -28,12 +27,14 @@ const KNOWN: readonly AppErrorCode[] = [
   'species_not_found',
   'free_limit_reached',
   'pro_required',
-  'demo_purchases_disabled',
   'not_authenticated',
 ];
 
 export class AppError extends Error {
-  constructor(public readonly code: AppErrorCode, message?: string) {
+  constructor(
+    public readonly code: AppErrorCode,
+    message?: string,
+  ) {
     super(message ?? code);
     this.name = 'AppError';
   }
@@ -59,7 +60,11 @@ export function toAppError(error: unknown): AppError {
   if (code === 'invalid_credentials' || /invalid login credentials/i.test(message)) {
     return new AppError('invalid_credentials', message);
   }
-  if (code === 'user_already_exists' || code === 'email_exists' || /already registered/i.test(message)) {
+  if (
+    code === 'user_already_exists' ||
+    code === 'email_exists' ||
+    /already registered/i.test(message)
+  ) {
     return new AppError('email_taken', message);
   }
   if (code === 'weak_password' || /password should be/i.test(message)) {
@@ -68,7 +73,11 @@ export function toAppError(error: unknown): AppError {
   if (code === 'email_address_invalid' || /invalid.*email|email.*invalid/i.test(message)) {
     return new AppError('invalid_email', message);
   }
-  if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit' || e.status === 429) {
+  if (
+    code === 'over_request_rate_limit' ||
+    code === 'over_email_send_rate_limit' ||
+    e.status === 429
+  ) {
     return new AppError('rate_limited', message);
   }
   if (/network request failed|failed to fetch|fetch failed|network/i.test(message)) {

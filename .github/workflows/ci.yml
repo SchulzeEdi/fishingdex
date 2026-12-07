@@ -69,7 +69,7 @@ jobs:
           PGPASSWORD: fishingdex_dev_pw
         run: |
           psql -h localhost -U fishingdex -d fishingdex -c 'CREATE DATABASE fd_supabase'
-          for f in supabase/tests/00_supabase_shim.sql supabase/migrations/*.sql supabase/tests/01_rules_and_rls.sql; do
+          for f in supabase/tests/00_supabase_shim.sql supabase/migrations/*.sql $(ls supabase/tests/*.sql | grep -v 00_supabase_shim); do
             echo "== $f"
             psql -h localhost -U fishingdex -d fd_supabase -v ON_ERROR_STOP=1 -q -f "$f" > /dev/null
           done
@@ -82,13 +82,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # Sonar precisa do histórico p/ blame/novos códigos
+          fetch-depth: 0 # Sonar precisa do histórico p/ blame/novos códigos
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: npm audit (high+)
         run: npm audit --audit-level=high
-        continue-on-error: true   # audit não bloqueia; o gate de segurança é o Sonar
+        continue-on-error: true # audit não bloqueia; o gate de segurança é o Sonar
       - name: test:coverage (gera lcov p/ Sonar)
         run: npm run --if-present test:coverage
       - name: SonarQube Scan

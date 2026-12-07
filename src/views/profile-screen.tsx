@@ -2,7 +2,13 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
-import { CatchRow, biggestCatch, catchesThisMonth, sortByRecent, useMyCatches } from '@/entities/catch';
+import {
+  CatchRow,
+  biggestCatch,
+  catchesThisMonth,
+  sortByRecent,
+  useMyCatches,
+} from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { usePlan, useProfile } from '@/entities/user';
 import { unlockedSpeciesIds } from '@/features/dex-collection';
@@ -11,7 +17,6 @@ import {
   freeCatchLimit,
   ProCta,
   QuotaMeter,
-  demoPurchase,
   isRealBillingEnabled,
   openManageSubscriptions,
 } from '@/features/subscribe-pro';
@@ -91,7 +96,11 @@ export function ProfileScreen() {
   const confirmDelete = () =>
     Alert.alert(t('auth.deleteConfirmTitle'), t('auth.deleteConfirmMessage'), [
       { text: t('register.cancel'), style: 'cancel' },
-      { text: t('auth.deleteConfirm'), style: 'destructive', onPress: () => run('delete', deleteAccount) },
+      {
+        text: t('auth.deleteConfirm'),
+        style: 'destructive',
+        onPress: () => run('delete', deleteAccount),
+      },
     ]);
 
   return (
@@ -115,7 +124,10 @@ export function ProfileScreen() {
       <View style={styles.stats}>
         <Stat label={t('profile.catches')} value={String(catches.length)} />
         <Stat label={t('profile.species')} value={String(unlockedSpeciesIds(catches).size)} />
-        <Stat label={t('profile.record')} value={record ? formatSize(locale, record.sizeCm) : '—'} />
+        <Stat
+          label={t('profile.record')}
+          value={record ? formatSize(locale, record.sizeCm) : '—'}
+        />
       </View>
 
       {!isPro ? (
@@ -171,9 +183,19 @@ export function ProfileScreen() {
           block
           onPress={() => router.push('/profile-edit')}
         />
-        <Button label={t('myFisheries.entry')} variant="secondary" block onPress={() => router.push('/my-fisheries')} />
+        <Button
+          label={t('myFisheries.entry')}
+          variant="secondary"
+          block
+          onPress={() => router.push('/my-fisheries')}
+        />
         {admin.data ? (
-          <Button label={t('admin.title')} variant="secondary" block onPress={() => router.push('/admin-fisheries')} />
+          <Button
+            label={t('admin.title')}
+            variant="secondary"
+            block
+            onPress={() => router.push('/admin-fisheries')}
+          />
         ) : null}
         <Button
           label={t('auth.signOut')}
@@ -189,15 +211,6 @@ export function ProfileScreen() {
             icon="star"
             block
             onPress={() => run('plan', () => openManageSubscriptions())}
-          />
-        ) : null}
-        {isPro && !isRealBillingEnabled() ? (
-          <Button
-            label={t('profile.backToFree')}
-            variant="ghost"
-            loading={busy === 'plan'}
-            onPress={() => run('plan', demoPurchase.cancel)}
-            style={styles.center}
           />
         ) : null}
         {!isPro && adPrivacy ? (
@@ -216,12 +229,6 @@ export function ProfileScreen() {
           style={styles.center}
         />
       </View>
-
-      {isRealBillingEnabled() ? null : (
-        <AppText variant="caption" tone="textMuted" align="center" style={styles.note}>
-          {t('app.demoNote')}
-        </AppText>
-      )}
     </Screen>
   );
 }
@@ -234,5 +241,4 @@ const styles = StyleSheet.create({
   section: { gap: spacing.md, marginTop: spacing.xl },
   actions: { gap: spacing.sm, marginTop: spacing.xl },
   center: { alignSelf: 'center' },
-  note: { marginTop: spacing.lg },
 });

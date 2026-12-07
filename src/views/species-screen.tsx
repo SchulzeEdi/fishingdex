@@ -1,11 +1,23 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { biggestCatch, useMyCatches } from '@/entities/catch';
-import { SPECIES_SEED, speciesForRegion, speciesName } from '@/entities/fish-species';
+import { biggestCatch, coverPhotoUrl, useDexCovers, useMyCatches } from '@/entities/catch';
+import {
+  SPECIES_SEED,
+  speciesForRegion,
+  speciesName,
+  speciesPhotoCredit,
+  speciesPhotoUrl,
+} from '@/entities/fish-species';
 import { useProfile } from '@/entities/user';
-import { RarityBadge, buildDex, formatDexNumber, markSpeciesSeen } from '@/features/dex-collection';
+import {
+  CoverPicker,
+  RarityBadge,
+  buildDex,
+  formatDexNumber,
+  markSpeciesSeen,
+} from '@/features/dex-collection';
 import { formatSize, formatWeight, useI18n } from '@/shared/i18n';
 import {
   AppText,
@@ -53,15 +65,19 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Ficha da espécie: revelada depois da primeira captura; antes disso, mistério. */
+/** Ficha da espécie: foto real em cinza até a primeira captura; depois, colorida e com capa à escolha. */
 export function SpeciesScreen({ speciesId }: { speciesId: string }) {
   const router = useRouter();
   const { colors } = useTheme();
   const { t, locale } = useI18n();
   const profile = useProfile();
   const catches = useMyCatches();
+  const covers = useDexCovers();
 
-  const regional = useMemo(() => speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR'), [profile?.country]);
+  const regional = useMemo(
+    () => speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR'),
+    [profile?.country],
+  );
   const entry = useMemo(
     () => buildDex(regional, catches).entries.find((e) => e.species.id === speciesId),
     [regional, catches, speciesId],
@@ -70,6 +86,12 @@ export function SpeciesScreen({ speciesId }: { speciesId: string }) {
   const unlocked = entry?.unlocked ?? catches.some((c) => c.speciesId === speciesId);
   const mine = catches.filter((c) => c.speciesId === speciesId);
   const best = biggestCatch(mine);
+  // Capa (CHG-009): a captura escolhida ou a foto da espécie; bloqueada mostra a foto em cinza.
+  const myCover = unlocked ? coverPhotoUrl(speciesId, catches, covers) : null;
+  const shownPhoto = unlocked
+    ? (myCover ?? speciesPhotoUrl(speciesId))
+    : speciesPhotoUrl(speciesId, 'gray');
+  const credit = shownPhoto && !myCover ? speciesPhotoCredit(speciesId) : null;
 
   useEffect(() => {
     if (unlocked) markSpeciesSeen(speciesId);
@@ -82,13 +104,18 @@ export function SpeciesScreen({ speciesId }: { speciesId: string }) {
       <Screen>
         <View style={styles.padded}>
           <BackButton onPress={goBack} label={t('species.back')} />
-          <EmptyState icon="alert" title={t('species.lockedTitle')} message={t('species.lockedMessage')} />
+          <EmptyState
+            icon="alert"
+            title={t('species.lockedTitle')}
+            message={t('species.lockedMessage')}
+          />
         </View>
       </Screen>
     );
   }
 
   const no = entry ? t('dex.number', { number: formatDexNumber(entry.number) }) : null;
+  const name = speciesName(species, locale);
   const habitatChip = (
     <Chip
       variant="water"
@@ -101,11 +128,28 @@ export function SpeciesScreen({ speciesId }: { speciesId: string }) {
     <Screen scroll>
       <BackButton onPress={goBack} label={t('species.back')} />
 
-      {unlocked ? (
-        <Photo uri={best?.photoUrl} aspectRatio={1} rounded={radius.lg} accessibilityLabel={speciesName(species, locale)} />
+      {unlocked || shownPhoto ? (
+        <Photo
+          uri={shownPhoto}
+          aspectRatio={1}
+          rounded={radius.lg}
+          accessibilityLabel={name}
+          style={!unlocked && styles.faded}
+        >
+          {unlocked ? null : (
+            <View
+              style={[styles.mysteryLock, styles.lockBubble, { backgroundColor: colors.surface }]}
+            >
+              <Icon name="lock" size={16} color={colors.textMuted} />
+            </View>
+          )}
+        </Photo>
       ) : (
         <View
-          style={[styles.mystery, { backgroundColor: colors.surfaceMuted, borderColor: colors.borderStrong }]}
+          style={[
+            styles.mystery,
+            { backgroundColor: colors.surfaceMuted, borderColor: colors.borderStrong },
+          ]}
           accessibilityLabel={t('dex.locked')}
         >
           <Icon name="fish-silhouette" width="62%" height="40%" color={colors.silhouette} />
@@ -114,6 +158,22 @@ export function SpeciesScreen({ speciesId }: { speciesId: string }) {
           </View>
         </View>
       )}
+      {credit ? (
+        <AppText
+          variant="caption"
+          tone="textMuted"
+          numberOfLines={2}
+          accessibilityRole="link"
+          onPress={() => void Linking.openURL(credit.page)}
+          style={styles.credit}
+        >
+          {t('species.photoCredit', {
+            author: credit.author,
+            license: credit.license,
+            source: credit.source,
+          })}
+        </AppText>
+      ) : null}
 
       <View style={styles.titleBlock}>
         {no ? (
@@ -122,16 +182,14 @@ export function SpeciesScreen({ speciesId }: { speciesId: string }) {
           </AppText>
         ) : null}
         <AppText variant="title" accessibilityRole="header">
-          {unlocked ? speciesName(species, locale) : '???'}
+          {name}
         </AppText>
-        {unlocked ? (
-          <AppText variant="label" tone="textMuted">
-            {t('species.scientific')}: {species.scientificName}
-          </AppText>
-        ) : null}
+        <AppText variant="label" tone="textMuted">
+          {t('species.scientific')}: {species.scientificName}
+        </AppText>
         <View style={styles.tags}>
           {habitatChip}
-          {unlocked ? <RarityBadge rarity={species.rarity} /> : null}
+          <RarityBadge rarity={species.rarity} />
         </View>
       </View>
 
@@ -154,8 +212,17 @@ export function SpeciesScreen({ speciesId }: { speciesId: string }) {
           ) : null}
           <View style={styles.stats}>
             <Stat label={t('species.catchCount')} value={String(mine.length)} />
-            <Stat label={t('species.maxSize')} value={formatSize(locale, species.maxPlausibleSizeCm)} />
+            <Stat
+              label={t('species.maxSize')}
+              value={formatSize(locale, species.maxPlausibleSizeCm)}
+            />
           </View>
+          <CoverPicker
+            speciesId={species.id}
+            speciesPhotoUri={speciesPhotoUrl(species.id)}
+            catches={mine}
+            selectedCatchId={myCover ? (covers[species.id] ?? null) : null}
+          />
         </>
       ) : (
         <View style={styles.locked}>
@@ -202,6 +269,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   mysteryLock: { position: 'absolute', top: spacing.md, right: spacing.md },
+  lockBubble: {
+    width: 32,
+    height: 32,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  faded: { opacity: 0.85 },
+  credit: { marginTop: spacing.xs },
   titleBlock: { gap: spacing.xs, marginTop: spacing.lg },
   tags: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
   hero: { marginTop: spacing.xl },
