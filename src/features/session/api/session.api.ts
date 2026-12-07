@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
 
-import { catchActions, fetchMyCatches } from '@/entities/catch';
+import { catchActions, fetchDexCovers, fetchMyCatches } from '@/entities/catch';
 import { fetchProfile, sessionActions, type Country } from '@/entities/user';
 import { AppError, getSupabase, toAppError } from '@/shared/api';
 import { isBackendConfigured } from '@/shared/config';
@@ -15,6 +15,16 @@ async function loadUserData(session: Session): Promise<void> {
   } catch {
     catchActions.failed();
   }
+  await loadDexCovers();
+}
+
+/** Capas da Coleção (CHG-009). Falhar aqui não atrapalha: vale a foto de cada espécie. */
+async function loadDexCovers(): Promise<void> {
+  try {
+    catchActions.coversLoaded(await fetchDexCovers());
+  } catch {
+    // sem rede ou servidor antigo: segue com as fotos das espécies
+  }
 }
 
 /** Recarrega as capturas (ex.: puxar para atualizar). */
@@ -26,6 +36,7 @@ export async function reloadMyCatches(): Promise<void> {
     catchActions.failed();
     throw toAppError(e);
   }
+  await loadDexCovers();
 }
 
 let started = false;
@@ -61,7 +72,10 @@ export async function startSession(): Promise<void> {
 }
 
 export async function signIn(email: string, password: string): Promise<void> {
-  const { data, error } = await getSupabase().auth.signInWithPassword({ email: email.trim(), password });
+  const { data, error } = await getSupabase().auth.signInWithPassword({
+    email: email.trim(),
+    password,
+  });
   if (error) throw toAppError(error);
   await loadUserData(data.session);
 }

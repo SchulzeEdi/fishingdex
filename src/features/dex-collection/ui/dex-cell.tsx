@@ -15,12 +15,24 @@ interface DexCellProps {
   unlocked: boolean;
   /** Recém-desbloqueada: anel accent + selo "Nova" até abrir a ficha. */
   isNew?: boolean;
+  /** Capa da desbloqueada: foto da espécie (colorida) ou a captura escolhida (CHG-009). */
   photoUri?: string | null;
+  /** Foto da espécie em cinza, para a bloqueada. Sem foto: silhueta. */
+  lockedPhotoUri?: string | null;
   onPress?: () => void;
 }
 
-/** Célula da coleção (grade de 3 colunas). Bloqueada é mistério (silhueta + ???), não erro. */
-export function DexCell({ number, name, rarity, unlocked, isNew, photoUri, onPress }: DexCellProps) {
+/** Célula da coleção (grade de 3 colunas). Bloqueada: a foto real em cinza esperando cor. */
+export function DexCell({
+  number,
+  name,
+  rarity,
+  unlocked,
+  isNew,
+  photoUri,
+  lockedPhotoUri,
+  onPress,
+}: DexCellProps) {
   const { colors } = useTheme();
   const { t } = useI18n();
   const no = t('dex.number', { number: formatDexNumber(number) });
@@ -30,7 +42,7 @@ export function DexCell({ number, name, rarity, unlocked, isNew, photoUri, onPre
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
-        accessibilityLabel={t('dex.lockedCell', { number: formatDexNumber(number) })}
+        accessibilityLabel={t('dex.lockedCell', { number: formatDexNumber(number), name })}
         style={({ pressed }) => [
           styles.cell,
           styles.locked,
@@ -38,15 +50,27 @@ export function DexCell({ number, name, rarity, unlocked, isNew, photoUri, onPre
           pressed && styles.pressed,
         ]}
       >
-        <View style={styles.lock}>
-          <Icon name="lock" size={14} color={colors.textMuted} />
-        </View>
-        <View style={styles.art}>
-          <Icon name="fish-silhouette" width="62%" height="40%" color={colors.silhouette} />
+        {lockedPhotoUri ? (
+          <Photo
+            uri={lockedPhotoUri}
+            aspectRatio={1}
+            rounded={0}
+            accessibilityLabel={name}
+            style={styles.faded}
+          />
+        ) : (
+          <View style={styles.art}>
+            <Icon name="fish-silhouette" width="62%" height="40%" color={colors.silhouette} />
+          </View>
+        )}
+        <View style={[styles.lock, styles.lockBubble, { backgroundColor: colors.surface }]}>
+          <Icon name="lock" size={12} color={colors.textMuted} />
         </View>
         <View style={styles.meta}>
           <AppText style={[styles.no, { color: colors.textMuted }]}>{no}</AppText>
-          <AppText style={[styles.name, styles.mystery, { color: colors.textMuted }]}>???</AppText>
+          <AppText style={[styles.name, { color: colors.textMuted }]} numberOfLines={1}>
+            {name}
+          </AppText>
         </View>
       </Pressable>
     );
@@ -110,10 +134,23 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
   art: { aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
   meta: { paddingTop: spacing.sm, paddingHorizontal: 10, paddingBottom: 10, gap: 2 },
-  no: { fontFamily: fonts.display600, fontSize: 11, lineHeight: 14, letterSpacing: 0.44, fontVariant: ['tabular-nums'] },
+  no: {
+    fontFamily: fonts.display600,
+    fontSize: 11,
+    lineHeight: 14,
+    letterSpacing: 0.44,
+    fontVariant: ['tabular-nums'],
+  },
   name: { fontFamily: fonts.body600, fontSize: 14, lineHeight: 18 },
-  mystery: { letterSpacing: 1.4 },
+  faded: { opacity: 0.8 },
   lock: { position: 'absolute', top: spacing.sm, right: spacing.sm, zIndex: 1 },
+  lockBubble: {
+    width: 22,
+    height: 22,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   newTag: {
     position: 'absolute',
     top: spacing.sm,

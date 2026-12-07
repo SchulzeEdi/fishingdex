@@ -66,6 +66,7 @@
 | ADR-0007 | PostGIS para dados espaciais (raio/mapa) | architect / CHG-002 | aceito |
 | ADR-0008 | App direto no Supabase (RLS + RPC); Vercel para web e webhooks | SPRINT-007 / CHG-004 | aceito |
 | ADR-0009 | Mapa com MapLibre GL em WebView + OpenFreeMap (sem Google Maps) | CHG-008 | aceito |
+| ADR-0010 | Fotos reais das espécies (iNaturalist/Wikimedia, licença livre) servidas pelo site | CHG-009 | aceito |
 | D-1 | Plataforma React Native + Expo (app nas lojas) | PRD-V1-01 / CHG-001 | vigente |
 | D-2 | Identificacao de especie manual na V1 (IA depois) | PRD-V1-01 | vigente |
 | D-3 | App trilingue pt/es/en desde a V1 | PRD-V1-01 | vigente |
@@ -122,6 +123,7 @@
 | CHG-002 | PRD-V1-01 (D-12/D-13/D-14) + architecture + ADR-0007 | Dex, integridade do ranking (anti "mentira de pescador"), catálogo regionalizado, PostGIS | Backlog da Fase 6 cobre; refletido no scaffold. Ver `spec/changes/CHG-002-*.md` |
 | CHG-005 | PRD-V1-01 (D-9) + monetization | Modelo híbrido: anúncios AdMob no Free + Pro sem anúncios | Migration `hybrid_ads`, slice `features/ads`; Play: contém anúncios + Data safety. Ver `spec/changes/CHG-005-*.md` |
 | CHG-008 | design system (navegação) + CHG-006 + ADR-0009 | Aba Pesqueiros (5 abas + Registrar no centro) com Lista/Mapa e prévia do mapa na ficha | `shared/map` (react-native-webview), rota `(tabs)/fisheries`, build novo. Ver `spec/changes/CHG-008-*.md` |
+| CHG-009 | design system (Coleção) + dex_unlocks + ADR-0010 | Coleção com nome e foto real (cinza bloqueada, colorida desbloqueada) e capa à escolha (foto da espécie ou captura própria) | migration `dex_cover` + RPC `set_dex_cover`, `public/species-photos`, build 1.1.0. Ver `spec/changes/CHG-009-*.md` |
 | CHG-007 | PRD-V1-01 (RF-6, D-6) + CHG-006 | Ranking por pesqueiro (captura marcada no pesqueiro, benefício do Parceiro) + denúncia de pesqueiro (UGC) + links legais em fishingdex.app | Migration `fishery_ranking_reports`; seletor de pesqueiro no registro. Ver `spec/changes/CHG-007-*.md` |
 | CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |

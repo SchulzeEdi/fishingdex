@@ -4,7 +4,6 @@ export type Locale = 'pt' | 'es' | 'en';
 // no desbloqueio). Reserve +30% de largura para es/en. Manter as 3 tabelas em sincronia.
 const pt = {
   'app.tagline': 'Seu diário de pesca',
-  'app.demoNote': 'Versão de testes: o Pro é liberado sem cobrança.',
 
   'tab.feed': 'Feed',
   'tab.ranking': 'Ranking',
@@ -49,7 +48,7 @@ const pt = {
   'dex.progress': '{unlocked} de {total} espécies',
   'dex.ofTotal': 'de {total} espécies',
   'dex.locked': 'Bloqueada',
-  'dex.lockedCell': 'Espécie Nº {number} bloqueada',
+  'dex.lockedCell': 'Nº {number}, {name}, bloqueada',
   'dex.number': 'Nº {number}',
   'dex.new': 'Nova',
   'dex.habitat': 'Habitat',
@@ -65,8 +64,15 @@ const pt = {
   'species.best': 'Seu maior',
   'species.catchCount': 'Capturas',
   'species.maxSize': 'Tamanho máximo plausível',
-  'species.lockedTitle': 'Espécie misteriosa',
-  'species.lockedMessage': 'Capture um exemplar para revelar a ficha.',
+  'species.lockedTitle': 'Ainda não capturada',
+  'species.lockedMessage':
+    'Capture um exemplar para a foto ganhar cor e a espécie entrar na sua coleção.',
+  'species.photoCredit': 'Foto: {author} · {license} · {source}',
+  'species.cover': 'Capa na coleção',
+  'species.coverHint': 'Escolha a foto que aparece na sua Coleção.',
+  'species.coverSpecies': 'Foto da espécie',
+  'species.coverCatch': 'Sua captura de {size}',
+  'species.coverError': 'Não deu para trocar a capa. Tente de novo.',
 
   'profile.title': 'Perfil',
   'profile.catches': 'Capturas',
@@ -74,7 +80,6 @@ const pt = {
   'profile.record': 'Recorde',
   'profile.myCatches': 'Minhas capturas',
   'profile.edit': 'Editar perfil',
-  'profile.backToFree': 'Voltar ao Free',
   'profile.emptyTitle': 'Seu diário está vazio',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
@@ -101,8 +106,12 @@ const pt = {
   'paywall.renewNote': 'Renova automaticamente. Cancele quando quiser na Google Play.',
   'paywall.restored': 'Assinatura Pro restaurada.',
   'paywall.purchaseFailed': 'Não deu pra concluir a compra. Nada foi cobrado.',
-  'paywall.unavailable': 'Assinatura indisponível agora. Confira a internet e a conta da Google Play.',
+  'paywall.unavailable':
+    'Assinatura indisponível agora. Confira a internet e a conta da Google Play.',
   'paywall.manage': 'Gerenciar assinatura',
+  'paywall.getAndroid': 'Assinar no app Android',
+  'paywall.androidOnly':
+    'O Pro é assinado no app Android, pela Google Play. Depois é só entrar com a mesma conta aqui.',
   'paywall.perkNoAds': 'Sem anúncios',
   'paywall.perkVisible': 'Suas capturas no feed e no ranking',
   'paywall.proTitle': 'Pesque sem anúncios',
@@ -153,7 +162,6 @@ const pt = {
   'unlock.viewDex': 'Ver na coleção',
   'unlock.continue': 'Continuar',
 
-
   'auth.signInTitle': 'Entrar',
   'auth.signUpTitle': 'Criar conta',
   'auth.email': 'E-mail',
@@ -183,7 +191,8 @@ const pt = {
   'auth.privacy': 'Política de Privacidade',
   'feed.report': 'Denunciar',
   'feed.reportTitle': 'Denunciar esta captura?',
-  'feed.reportMessage': 'Use para foto imprópria ou tamanho falso. Ela some do seu feed e vai para análise.',
+  'feed.reportMessage':
+    'Use para foto imprópria ou tamanho falso. Ela some do seu feed e vai para análise.',
 
   'error.invalid_credentials': 'E-mail ou senha incorretos',
   'error.email_taken': 'Este e-mail já tem conta. Entre com ele.',
@@ -215,11 +224,13 @@ const pt = {
   'fishery.close': 'Fechar',
   'fishery.rankingTitle': 'Maiores peixes do pesqueiro',
   'fishery.rankingSignIn': 'Entre para ver o ranking do pesqueiro.',
-  'fishery.rankingEmpty': 'Ninguém no ranking ainda. Registre uma captura com foto e marque este pesqueiro.',
+  'fishery.rankingEmpty':
+    'Ninguém no ranking ainda. Registre uma captura com foto e marque este pesqueiro.',
   'fishery.rankingPreview': 'Prévia: o ranking aparece para os pescadores no plano Parceiro.',
   'fishery.report': 'Denunciar pesqueiro',
   'fishery.reportTitle': 'Denunciar este pesqueiro?',
-  'fishery.reportMessage': 'Use para informação falsa, golpe ou conteúdo impróprio. A equipe do fishingdex analisa.',
+  'fishery.reportMessage':
+    'Use para informação falsa, golpe ou conteúdo impróprio. A equipe do fishingdex analisa.',
   'fishery.reported': 'Denúncia enviada. Obrigado.',
   'fisheryStats.catches': 'Capturas',
   'register.fishery': 'Pesqueiro',
@@ -250,7 +261,8 @@ const pt = {
   'fishery.useLocation': 'Usar minha localização',
   'fishery.loadError': 'Não deu pra carregar os pesqueiros. Confira a internet.',
   'fishery.emptyTitle': 'Nenhum pesqueiro por aqui ainda',
-  'fishery.emptyMessage': 'Aumente o raio ou tire filtros. Conhece um pesqueiro? Indique o fishingdex para o dono.',
+  'fishery.emptyMessage':
+    'Aumente o raio ou tire filtros. Conhece um pesqueiro? Indique o fishingdex para o dono.',
   'fishery.registerCta': 'Cadastrar meu pesqueiro',
   'fishery.ownerTitle': 'Tem um pesqueiro?',
   'fishery.ownerMessage': 'Cadastre grátis e receba contato de pescadores pelo WhatsApp.',
@@ -259,10 +271,12 @@ const pt = {
   'fishery.status.pending': 'Em análise',
   'fishery.status.approved': 'Publicado',
   'fishery.status.rejected': 'Não aprovado',
-  'fishery.statusHelp.pending': 'Estamos conferindo o cadastro. Depois de aprovado, ele aparece na busca.',
+  'fishery.statusHelp.pending':
+    'Estamos conferindo o cadastro. Depois de aprovado, ele aparece na busca.',
   'fishery.statusHelp.approved': 'Aparece na busca e no "perto de mim".',
   'fishery.statusHelp.rejected': 'Ajuste os dados e salve para enviar de novo para análise.',
-  'fishery.basicNote': 'No plano Básico, fotos, preços, estrutura e espécies não aparecem para os pescadores.',
+  'fishery.basicNote':
+    'No plano Básico, fotos, preços, estrutura e espécies não aparecem para os pescadores.',
   'fishery.partnerLearnMore': 'Conhecer o plano Parceiro',
   'fishery.edit': 'Editar',
   'fishery.share': 'Compartilhar link',
@@ -281,7 +295,8 @@ const pt = {
   'fishery.infoTitle': 'Informações',
   'fishery.hours': 'Horário',
   'fishery.about': 'Sobre',
-  'fishery.disclaimer': 'Preços e informações são do estabelecimento. Confirme pelo WhatsApp antes de ir.',
+  'fishery.disclaimer':
+    'Preços e informações são do estabelecimento. Confirme pelo WhatsApp antes de ir.',
 
   'amenity.restaurant': 'Restaurante',
   'amenity.snack_bar': 'Lanchonete',
@@ -309,7 +324,8 @@ const pt = {
   'myFisheries.howTitle': 'Como funciona',
   'myFisheries.how1': 'Cadastro grátis: nome, tipo, local, WhatsApp e camping aparecem para todos.',
   'myFisheries.how2': 'Todo cadastro passa por análise antes de aparecer na busca.',
-  'myFisheries.how3': 'O plano Parceiro coloca o pesqueiro no topo, com selo, fotos, preços, estrutura e espécies.',
+  'myFisheries.how3':
+    'O plano Parceiro coloca o pesqueiro no topo, com selo, fotos, preços, estrutura e espécies.',
 
   'fisheryEdit.titleNew': 'Cadastrar pesqueiro',
   'fisheryEdit.titleEdit': 'Editar pesqueiro',
@@ -317,18 +333,22 @@ const pt = {
   'fisheryEdit.basicSection': 'Dados do pesqueiro',
   'fisheryEdit.basicSectionHelp': 'Aparecem para todos os pescadores.',
   'fisheryEdit.partnerSection': 'Plano Parceiro',
-  'fisheryEdit.partnerSectionHelp': 'Preencha já: estes dados aparecem quando o plano Parceiro estiver ativo.',
+  'fisheryEdit.partnerSectionHelp':
+    'Preencha já: estes dados aparecem quando o plano Parceiro estiver ativo.',
   'fisheryEdit.name': 'Nome do pesqueiro',
   'fisheryEdit.namePlaceholder': 'Ex.: Pesqueiro do Jorge',
   'fisheryEdit.nameTooShort': 'Nome muito curto',
   'fisheryEdit.kind': 'Tipo de pesca',
-  'fisheryEdit.kindHelp': 'Esportiva: pesca e solta. Pesque-pague: o pescador leva o peixe e paga por kg.',
+  'fisheryEdit.kindHelp':
+    'Esportiva: pesca e solta. Pesque-pague: o pescador leva o peixe e paga por kg.',
   'fisheryEdit.city': 'Cidade',
   'fisheryEdit.state': 'Estado',
   'fisheryEdit.location': 'Localização no mapa',
-  'fisheryEdit.locationHelp': 'No Google Maps, toque e segure no pesqueiro e cole aqui as coordenadas.',
+  'fisheryEdit.locationHelp':
+    'No Google Maps, toque e segure no pesqueiro e cole aqui as coordenadas.',
   'fisheryEdit.useMyLocation': 'Estou no pesqueiro: usar minha localização',
-  'fisheryEdit.locationDenied': 'Permita a localização nas configurações do aparelho ou cole as coordenadas.',
+  'fisheryEdit.locationDenied':
+    'Permita a localização nas configurações do aparelho ou cole as coordenadas.',
   'fisheryEdit.coordinatesInvalid': 'Coordenadas inválidas. Ex.: -27.21420, -49.64310',
   'fisheryEdit.whatsapp': 'WhatsApp',
   'fisheryEdit.whatsappPlaceholder': '(47) 99999-0000',
@@ -360,7 +380,8 @@ const pt = {
   'fisheryEdit.submit': 'Enviar para análise',
   'fisheryEdit.reviewNote': 'Depois de aprovado, o pesqueiro aparece na busca.',
   'fisheryEdit.delete': 'Excluir pesqueiro',
-  'fisheryEdit.reviewOnChange': 'Mudar nome, localização, WhatsApp, Instagram, endereço, fotos ou descrição manda o pesqueiro de volta para análise. Preços, horário, estrutura e espécies mudam na hora.',
+  'fisheryEdit.reviewOnChange':
+    'Mudar nome, localização, WhatsApp, Instagram, endereço, fotos ou descrição manda o pesqueiro de volta para análise. Preços, horário, estrutura e espécies mudam na hora.',
   'fisheryEdit.deleteTitle': 'Excluir este pesqueiro?',
   'fisheryEdit.deleteMessage': 'O cadastro e as fotos serão apagados para sempre.',
 
@@ -384,7 +405,6 @@ export type Messages = { [K in keyof typeof pt]: string };
 
 const es: Messages = {
   'app.tagline': 'Tu diario de pesca',
-  'app.demoNote': 'Versión de prueba: Pro se activa sin cobro.',
 
   'tab.feed': 'Feed',
   'tab.ranking': 'Ranking',
@@ -429,7 +449,7 @@ const es: Messages = {
   'dex.progress': '{unlocked} de {total} especies',
   'dex.ofTotal': 'de {total} especies',
   'dex.locked': 'Bloqueada',
-  'dex.lockedCell': 'Especie Nº {number} bloqueada',
+  'dex.lockedCell': 'Nº {number}, {name}, bloqueada',
   'dex.number': 'Nº {number}',
   'dex.new': 'Nueva',
   'dex.habitat': 'Hábitat',
@@ -445,8 +465,15 @@ const es: Messages = {
   'species.best': 'Tu mayor',
   'species.catchCount': 'Capturas',
   'species.maxSize': 'Tamaño máximo plausible',
-  'species.lockedTitle': 'Especie misteriosa',
-  'species.lockedMessage': 'Captura un ejemplar para revelar la ficha.',
+  'species.lockedTitle': 'Todavía no capturada',
+  'species.lockedMessage':
+    'Captura un ejemplar para que la foto tome color y la especie entre en tu colección.',
+  'species.photoCredit': 'Foto: {author} · {license} · {source}',
+  'species.cover': 'Portada en la colección',
+  'species.coverHint': 'Elige la foto que aparece en tu Colección.',
+  'species.coverSpecies': 'Foto de la especie',
+  'species.coverCatch': 'Tu captura de {size}',
+  'species.coverError': 'No se pudo cambiar la portada. Inténtalo de nuevo.',
 
   'profile.title': 'Perfil',
   'profile.catches': 'Capturas',
@@ -454,7 +481,6 @@ const es: Messages = {
   'profile.record': 'Récord',
   'profile.myCatches': 'Mis capturas',
   'profile.edit': 'Editar perfil',
-  'profile.backToFree': 'Volver a Free',
   'profile.emptyTitle': 'Tu diario está vacío',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
@@ -481,12 +507,17 @@ const es: Messages = {
   'paywall.renewNote': 'Se renueva automáticamente. Cancela cuando quieras en Google Play.',
   'paywall.restored': 'Suscripción Pro restaurada.',
   'paywall.purchaseFailed': 'No se pudo completar la compra. No se cobró nada.',
-  'paywall.unavailable': 'Suscripción no disponible ahora. Revisa internet y tu cuenta de Google Play.',
+  'paywall.unavailable':
+    'Suscripción no disponible ahora. Revisa internet y tu cuenta de Google Play.',
   'paywall.manage': 'Administrar suscripción',
+  'paywall.getAndroid': 'Suscribirse en la app de Android',
+  'paywall.androidOnly':
+    'Pro se contrata en la app de Android, con Google Play. Después solo entra aquí con la misma cuenta.',
   'paywall.perkNoAds': 'Sin anuncios',
   'paywall.perkVisible': 'Tus capturas en el feed y el ranking',
   'paywall.proTitle': 'Pesca sin anuncios',
-  'paywall.proMessage': 'Suscríbete a Pro: sin anuncios, capturas ilimitadas y tus peces en la competencia.',
+  'paywall.proMessage':
+    'Suscríbete a Pro: sin anuncios, capturas ilimitadas y tus peces en la competencia.',
   'ads.sponsored': 'Patrocinado',
   'ads.removeAds': 'Quitar anuncios',
   'ads.rewardCta': 'Ver video y ganar +1 captura',
@@ -533,7 +564,6 @@ const es: Messages = {
   'unlock.viewDex': 'Ver en la colección',
   'unlock.continue': 'Continuar',
 
-
   'auth.signInTitle': 'Iniciar sesión',
   'auth.signUpTitle': 'Crear cuenta',
   'auth.email': 'Correo',
@@ -563,7 +593,8 @@ const es: Messages = {
   'auth.privacy': 'Política de Privacidad',
   'feed.report': 'Denunciar',
   'feed.reportTitle': '¿Denunciar esta captura?',
-  'feed.reportMessage': 'Úsalo para fotos inapropiadas o tamaños falsos. Desaparece de tu feed y se revisa.',
+  'feed.reportMessage':
+    'Úsalo para fotos inapropiadas o tamaños falsos. Desaparece de tu feed y se revisa.',
 
   'error.invalid_credentials': 'Correo o contraseña incorrectos',
   'error.email_taken': 'Este correo ya tiene cuenta. Inicia sesión.',
@@ -595,11 +626,14 @@ const es: Messages = {
   'fishery.close': 'Cerrar',
   'fishery.rankingTitle': 'Los peces más grandes del pesquero',
   'fishery.rankingSignIn': 'Inicia sesión para ver el ranking del pesquero.',
-  'fishery.rankingEmpty': 'Todavía nadie en el ranking. Registra una captura con foto y marca este pesquero.',
-  'fishery.rankingPreview': 'Vista previa: el ranking se muestra a los pescadores con el plan Socio.',
+  'fishery.rankingEmpty':
+    'Todavía nadie en el ranking. Registra una captura con foto y marca este pesquero.',
+  'fishery.rankingPreview':
+    'Vista previa: el ranking se muestra a los pescadores con el plan Socio.',
   'fishery.report': 'Denunciar pesquero',
   'fishery.reportTitle': '¿Denunciar este pesquero?',
-  'fishery.reportMessage': 'Úsalo para información falsa, estafa o contenido inapropiado. El equipo de fishingdex lo revisa.',
+  'fishery.reportMessage':
+    'Úsalo para información falsa, estafa o contenido inapropiado. El equipo de fishingdex lo revisa.',
   'fishery.reported': 'Denuncia enviada. Gracias.',
   'fisheryStats.catches': 'Capturas',
   'register.fishery': 'Pesquero',
@@ -630,7 +664,8 @@ const es: Messages = {
   'fishery.useLocation': 'Usar mi ubicación',
   'fishery.loadError': 'No pudimos cargar los pesqueros. Revisa la conexión.',
   'fishery.emptyTitle': 'Todavía no hay pesqueros por aquí',
-  'fishery.emptyMessage': 'Aumenta el radio o quita filtros. ¿Conoces un pesquero? Recomiéndale fishingdex al dueño.',
+  'fishery.emptyMessage':
+    'Aumenta el radio o quita filtros. ¿Conoces un pesquero? Recomiéndale fishingdex al dueño.',
   'fishery.registerCta': 'Registrar mi pesquero',
   'fishery.ownerTitle': '¿Tienes un pesquero?',
   'fishery.ownerMessage': 'Regístralo gratis y recibe contactos de pescadores por WhatsApp.',
@@ -639,10 +674,12 @@ const es: Messages = {
   'fishery.status.pending': 'En revisión',
   'fishery.status.approved': 'Publicado',
   'fishery.status.rejected': 'No aprobado',
-  'fishery.statusHelp.pending': 'Estamos revisando el registro. Cuando se apruebe, aparecerá en la búsqueda.',
+  'fishery.statusHelp.pending':
+    'Estamos revisando el registro. Cuando se apruebe, aparecerá en la búsqueda.',
   'fishery.statusHelp.approved': 'Aparece en la búsqueda y en "cerca de mí".',
   'fishery.statusHelp.rejected': 'Ajusta los datos y guarda para enviarlo de nuevo a revisión.',
-  'fishery.basicNote': 'En el plan Básico, fotos, precios, servicios y especies no se muestran a los pescadores.',
+  'fishery.basicNote':
+    'En el plan Básico, fotos, precios, servicios y especies no se muestran a los pescadores.',
   'fishery.partnerLearnMore': 'Conocer el plan Socio',
   'fishery.edit': 'Editar',
   'fishery.share': 'Compartir enlace',
@@ -661,7 +698,8 @@ const es: Messages = {
   'fishery.infoTitle': 'Información',
   'fishery.hours': 'Horario',
   'fishery.about': 'Acerca de',
-  'fishery.disclaimer': 'Precios e información son del establecimiento. Confirma por WhatsApp antes de ir.',
+  'fishery.disclaimer':
+    'Precios e información son del establecimiento. Confirma por WhatsApp antes de ir.',
 
   'amenity.restaurant': 'Restaurante',
   'amenity.snack_bar': 'Cafetería',
@@ -685,11 +723,14 @@ const es: Messages = {
   'myFisheries.view': 'Ver ficha',
   'myFisheries.add': 'Registrar pesquero',
   'myFisheries.emptyTitle': 'Registra tu pesquero',
-  'myFisheries.emptyMessage': 'Es gratis. Los pescadores de la zona te encuentran y te escriben por WhatsApp.',
+  'myFisheries.emptyMessage':
+    'Es gratis. Los pescadores de la zona te encuentran y te escriben por WhatsApp.',
   'myFisheries.howTitle': 'Cómo funciona',
-  'myFisheries.how1': 'Registro gratis: nombre, tipo, ubicación, WhatsApp y camping se muestran a todos.',
+  'myFisheries.how1':
+    'Registro gratis: nombre, tipo, ubicación, WhatsApp y camping se muestran a todos.',
   'myFisheries.how2': 'Cada registro pasa por revisión antes de aparecer en la búsqueda.',
-  'myFisheries.how3': 'El plan Socio pone el pesquero arriba, con sello, fotos, precios, servicios y especies.',
+  'myFisheries.how3':
+    'El plan Socio pone el pesquero arriba, con sello, fotos, precios, servicios y especies.',
 
   'fisheryEdit.titleNew': 'Registrar pesquero',
   'fisheryEdit.titleEdit': 'Editar pesquero',
@@ -702,13 +743,16 @@ const es: Messages = {
   'fisheryEdit.namePlaceholder': 'Ej.: Pesquero Don Jorge',
   'fisheryEdit.nameTooShort': 'Nombre muy corto',
   'fisheryEdit.kind': 'Tipo de pesca',
-  'fisheryEdit.kindHelp': 'Deportiva: captura y suelta. Pesca y pague: el pescador se lleva el pescado y paga por kg.',
+  'fisheryEdit.kindHelp':
+    'Deportiva: captura y suelta. Pesca y pague: el pescador se lleva el pescado y paga por kg.',
   'fisheryEdit.city': 'Ciudad',
   'fisheryEdit.state': 'Provincia',
   'fisheryEdit.location': 'Ubicación en el mapa',
-  'fisheryEdit.locationHelp': 'En Google Maps, mantén presionado sobre el pesquero y pega aquí las coordenadas.',
+  'fisheryEdit.locationHelp':
+    'En Google Maps, mantén presionado sobre el pesquero y pega aquí las coordenadas.',
   'fisheryEdit.useMyLocation': 'Estoy en el pesquero: usar mi ubicación',
-  'fisheryEdit.locationDenied': 'Permite la ubicación en los ajustes del teléfono o pega las coordenadas.',
+  'fisheryEdit.locationDenied':
+    'Permite la ubicación en los ajustes del teléfono o pega las coordenadas.',
   'fisheryEdit.coordinatesInvalid': 'Coordenadas inválidas. Ej.: -34.60370, -58.38160',
   'fisheryEdit.whatsapp': 'WhatsApp',
   'fisheryEdit.whatsappPlaceholder': '11 2345-6789',
@@ -733,14 +777,16 @@ const es: Messages = {
   'fisheryEdit.instagram': 'Instagram',
   'fisheryEdit.instagramInvalid': 'Usuario de Instagram inválido',
   'fisheryEdit.description': 'Acerca del pesquero',
-  'fisheryEdit.descriptionPlaceholder': 'Lagunas, reglas, carnadas permitidas, qué lo hace distinto',
+  'fisheryEdit.descriptionPlaceholder':
+    'Lagunas, reglas, carnadas permitidas, qué lo hace distinto',
   'fisheryEdit.required': 'Obligatorio',
   'fisheryEdit.fixErrors': 'Revisa los campos marcados.',
   'fisheryEdit.limitReached': 'Ya tienes el máximo de 5 pesqueros.',
   'fisheryEdit.submit': 'Enviar a revisión',
   'fisheryEdit.reviewNote': 'Cuando se apruebe, el pesquero aparecerá en la búsqueda.',
   'fisheryEdit.delete': 'Eliminar pesquero',
-  'fisheryEdit.reviewOnChange': 'Cambiar nombre, ubicación, WhatsApp, Instagram, dirección, fotos o descripción envía el pesquero de nuevo a revisión. Precios, horario, servicios y especies cambian al instante.',
+  'fisheryEdit.reviewOnChange':
+    'Cambiar nombre, ubicación, WhatsApp, Instagram, dirección, fotos o descripción envía el pesquero de nuevo a revisión. Precios, horario, servicios y especies cambian al instante.',
   'fisheryEdit.deleteTitle': '¿Eliminar este pesquero?',
   'fisheryEdit.deleteMessage': 'El registro y las fotos se borrarán para siempre.',
 
@@ -761,7 +807,6 @@ const es: Messages = {
 
 const en: Messages = {
   'app.tagline': 'Your fishing log',
-  'app.demoNote': 'Test version: Pro is unlocked at no charge.',
 
   'tab.feed': 'Feed',
   'tab.ranking': 'Ranking',
@@ -806,7 +851,7 @@ const en: Messages = {
   'dex.progress': '{unlocked} of {total} species',
   'dex.ofTotal': 'of {total} species',
   'dex.locked': 'Locked',
-  'dex.lockedCell': 'Species No. {number} locked',
+  'dex.lockedCell': 'No. {number}, {name}, locked',
   'dex.number': 'No. {number}',
   'dex.new': 'New',
   'dex.habitat': 'Habitat',
@@ -822,8 +867,15 @@ const en: Messages = {
   'species.best': 'Your biggest',
   'species.catchCount': 'Catches',
   'species.maxSize': 'Max plausible size',
-  'species.lockedTitle': 'Mystery species',
-  'species.lockedMessage': 'Catch one to reveal its card.',
+  'species.lockedTitle': 'Not caught yet',
+  'species.lockedMessage':
+    'Catch one to bring the photo to color and add the species to your collection.',
+  'species.photoCredit': 'Photo: {author} · {license} · {source}',
+  'species.cover': 'Collection cover',
+  'species.coverHint': 'Choose the photo shown in your Collection.',
+  'species.coverSpecies': 'Species photo',
+  'species.coverCatch': 'Your {size} catch',
+  'species.coverError': "Couldn't change the cover. Try again.",
 
   'profile.title': 'Profile',
   'profile.catches': 'Catches',
@@ -831,7 +883,6 @@ const en: Messages = {
   'profile.record': 'Record',
   'profile.myCatches': 'My catches',
   'profile.edit': 'Edit profile',
-  'profile.backToFree': 'Switch back to Free',
   'profile.emptyTitle': 'Your log is empty',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
@@ -858,8 +909,12 @@ const en: Messages = {
   'paywall.renewNote': 'Renews automatically. Cancel anytime in Google Play.',
   'paywall.restored': 'Pro subscription restored.',
   'paywall.purchaseFailed': "Couldn't complete the purchase. You weren't charged.",
-  'paywall.unavailable': 'Subscription unavailable right now. Check your internet and Google Play account.',
+  'paywall.unavailable':
+    'Subscription unavailable right now. Check your internet and Google Play account.',
   'paywall.manage': 'Manage subscription',
+  'paywall.getAndroid': 'Subscribe in the Android app',
+  'paywall.androidOnly':
+    'Pro is purchased in the Android app through Google Play. Then just sign in here with the same account.',
   'paywall.perkNoAds': 'No ads',
   'paywall.perkVisible': 'Your catches in the feed and ranking',
   'paywall.proTitle': 'Fish without ads',
@@ -910,7 +965,6 @@ const en: Messages = {
   'unlock.viewDex': 'See in collection',
   'unlock.continue': 'Continue',
 
-
   'auth.signInTitle': 'Sign in',
   'auth.signUpTitle': 'Create account',
   'auth.email': 'Email',
@@ -940,7 +994,8 @@ const en: Messages = {
   'auth.privacy': 'Privacy Policy',
   'feed.report': 'Report',
   'feed.reportTitle': 'Report this catch?',
-  'feed.reportMessage': 'Use it for inappropriate photos or fake sizes. It disappears from your feed and gets reviewed.',
+  'feed.reportMessage':
+    'Use it for inappropriate photos or fake sizes. It disappears from your feed and gets reviewed.',
 
   'error.invalid_credentials': 'Wrong email or password',
   'error.email_taken': 'This email already has an account. Sign in instead.',
@@ -976,7 +1031,8 @@ const en: Messages = {
   'fishery.rankingPreview': 'Preview: anglers see the ranking on the Partner plan.',
   'fishery.report': 'Report fishing spot',
   'fishery.reportTitle': 'Report this fishing spot?',
-  'fishery.reportMessage': 'Use it for false info, scams or inappropriate content. The fishingdex team reviews it.',
+  'fishery.reportMessage':
+    'Use it for false info, scams or inappropriate content. The fishingdex team reviews it.',
   'fishery.reported': 'Report sent. Thank you.',
   'fisheryStats.catches': 'Catches',
   'register.fishery': 'Fishing spot',
@@ -1003,11 +1059,12 @@ const en: Messages = {
   'fishery.entryFrom': 'Entry {price}',
   'fishery.perKg': '{price}/kg',
   'fishery.locationDenied': 'No location access. Search by name or city.',
-  'fishery.locationUnavailable': 'Couldn\'t get your location right now.',
+  'fishery.locationUnavailable': "Couldn't get your location right now.",
   'fishery.useLocation': 'Use my location',
-  'fishery.loadError': 'Couldn\'t load fishing spots. Check your connection.',
+  'fishery.loadError': "Couldn't load fishing spots. Check your connection.",
   'fishery.emptyTitle': 'No fishing spots here yet',
-  'fishery.emptyMessage': 'Widen the radius or clear filters. Know a spot? Tell the owner about fishingdex.',
+  'fishery.emptyMessage':
+    'Widen the radius or clear filters. Know a spot? Tell the owner about fishingdex.',
   'fishery.registerCta': 'List my fishing spot',
   'fishery.ownerTitle': 'Own a fishing spot?',
   'fishery.ownerMessage': 'List it for free and get messages from anglers on WhatsApp.',
@@ -1016,10 +1073,11 @@ const en: Messages = {
   'fishery.status.pending': 'Under review',
   'fishery.status.approved': 'Published',
   'fishery.status.rejected': 'Not approved',
-  'fishery.statusHelp.pending': 'We\'re reviewing it. Once approved, it shows up in search.',
+  'fishery.statusHelp.pending': "We're reviewing it. Once approved, it shows up in search.",
   'fishery.statusHelp.approved': 'Shows up in search and in "near me".',
   'fishery.statusHelp.rejected': 'Fix the details and save to send it for review again.',
-  'fishery.basicNote': 'On the Basic plan, photos, prices, amenities and species aren\'t shown to anglers.',
+  'fishery.basicNote':
+    "On the Basic plan, photos, prices, amenities and species aren't shown to anglers.",
   'fishery.partnerLearnMore': 'About the Partner plan',
   'fishery.edit': 'Edit',
   'fishery.share': 'Share link',
@@ -1038,7 +1096,8 @@ const en: Messages = {
   'fishery.infoTitle': 'Info',
   'fishery.hours': 'Hours',
   'fishery.about': 'About',
-  'fishery.disclaimer': 'Prices and details come from the business. Confirm on WhatsApp before you go.',
+  'fishery.disclaimer':
+    'Prices and details come from the business. Confirm on WhatsApp before you go.',
 
   'amenity.restaurant': 'Restaurant',
   'amenity.snack_bar': 'Snack bar',
@@ -1062,11 +1121,13 @@ const en: Messages = {
   'myFisheries.view': 'View page',
   'myFisheries.add': 'List a fishing spot',
   'myFisheries.emptyTitle': 'List your fishing spot',
-  'myFisheries.emptyMessage': 'It\'s free. Local anglers find you and message you on WhatsApp.',
+  'myFisheries.emptyMessage': "It's free. Local anglers find you and message you on WhatsApp.",
   'myFisheries.howTitle': 'How it works',
-  'myFisheries.how1': 'Free listing: name, type, location, WhatsApp and camping are shown to everyone.',
+  'myFisheries.how1':
+    'Free listing: name, type, location, WhatsApp and camping are shown to everyone.',
   'myFisheries.how2': 'Every listing is reviewed before it shows up in search.',
-  'myFisheries.how3': 'The Partner plan puts your spot on top, with a badge, photos, prices, amenities and species.',
+  'myFisheries.how3':
+    'The Partner plan puts your spot on top, with a badge, photos, prices, amenities and species.',
 
   'fisheryEdit.titleNew': 'List a fishing spot',
   'fisheryEdit.titleEdit': 'Edit fishing spot',
@@ -1074,17 +1135,20 @@ const en: Messages = {
   'fisheryEdit.basicSection': 'Spot details',
   'fisheryEdit.basicSectionHelp': 'Shown to every angler.',
   'fisheryEdit.partnerSection': 'Partner plan',
-  'fisheryEdit.partnerSectionHelp': 'Fill these in now: they show up while the Partner plan is active.',
+  'fisheryEdit.partnerSectionHelp':
+    'Fill these in now: they show up while the Partner plan is active.',
   'fisheryEdit.name': 'Spot name',
-  'fisheryEdit.namePlaceholder': 'E.g.: Jorge\'s Pay Lake',
+  'fisheryEdit.namePlaceholder': "E.g.: Jorge's Pay Lake",
   'fisheryEdit.nameTooShort': 'Name is too short',
   'fisheryEdit.kind': 'Type of fishing',
-  'fisheryEdit.kindHelp': 'Catch & release: anglers let fish go. Pay lake: anglers keep the fish and pay per kg.',
+  'fisheryEdit.kindHelp':
+    'Catch & release: anglers let fish go. Pay lake: anglers keep the fish and pay per kg.',
   'fisheryEdit.city': 'City',
   'fisheryEdit.state': 'State',
   'fisheryEdit.location': 'Location on the map',
-  'fisheryEdit.locationHelp': 'In Google Maps, press and hold on the spot and paste the coordinates here.',
-  'fisheryEdit.useMyLocation': 'I\'m at the spot: use my location',
+  'fisheryEdit.locationHelp':
+    'In Google Maps, press and hold on the spot and paste the coordinates here.',
+  'fisheryEdit.useMyLocation': "I'm at the spot: use my location",
   'fisheryEdit.locationDenied': 'Allow location in your phone settings or paste the coordinates.',
   'fisheryEdit.coordinatesInvalid': 'Invalid coordinates. E.g.: 29.95110, -90.07150',
   'fisheryEdit.whatsapp': 'WhatsApp',
@@ -1095,7 +1159,7 @@ const en: Messages = {
   'fisheryEdit.campingHelp': 'Camping area at the spot.',
   'fisheryEdit.photos': 'Photos ({count} of {max})',
   'fisheryEdit.photoRemove': 'Remove photo',
-  'fisheryEdit.photoInvalid': 'Couldn\'t use one of the photos. Upload it again.',
+  'fisheryEdit.photoInvalid': "Couldn't use one of the photos. Upload it again.",
   'fisheryEdit.entryPrice': 'Entry / day',
   'fisheryEdit.pricePerKg': 'Fish per kg',
   'fisheryEdit.campingPrice': 'Camping',
@@ -1103,7 +1167,7 @@ const en: Messages = {
   'fisheryEdit.priceInvalid': 'Enter a valid amount',
   'fisheryEdit.species': 'Species at this spot',
   'fisheryEdit.speciesHelp': 'Anglers looking for a species find your spot.',
-  'fisheryEdit.speciesInvalid': 'One of the species isn\'t in the catalog.',
+  'fisheryEdit.speciesInvalid': "One of the species isn't in the catalog.",
   'fisheryEdit.hours': 'Opening hours',
   'fisheryEdit.hoursPlaceholder': 'E.g.: Sat and Sun, 6am to 6pm',
   'fisheryEdit.address': 'Address',
@@ -1117,7 +1181,8 @@ const en: Messages = {
   'fisheryEdit.submit': 'Send for review',
   'fisheryEdit.reviewNote': 'Once approved, your spot shows up in search.',
   'fisheryEdit.delete': 'Delete fishing spot',
-  'fisheryEdit.reviewOnChange': 'Changing the name, location, WhatsApp, Instagram, address, photos or description sends your spot back for review. Prices, hours, amenities and species update right away.',
+  'fisheryEdit.reviewOnChange':
+    'Changing the name, location, WhatsApp, Instagram, address, photos or description sends your spot back for review. Prices, hours, amenities and species update right away.',
   'fisheryEdit.deleteTitle': 'Delete this fishing spot?',
   'fisheryEdit.deleteMessage': 'The listing and photos will be deleted for good.',
 

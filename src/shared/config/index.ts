@@ -1,5 +1,5 @@
 export { env, isBackendConfigured } from './env';
-export { links } from './links';
+export { SITE_URL, links } from './links';
 export {
   CURRENCIES,
   LOCALE_CHOICES,

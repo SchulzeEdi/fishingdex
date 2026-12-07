@@ -144,3 +144,23 @@ export async function setLike(catchId: string, liked: boolean): Promise<void> {
     : await likes.delete().eq('catch_id', catchId);
   if (error) throw toAppError(error);
 }
+
+/** Capas escolhidas na Coleção (CHG-009): espécie → captura. Sem linha = foto da espécie. */
+export async function fetchDexCovers(): Promise<Record<string, string>> {
+  const { data, error } = await getSupabase()
+    .from('dex_unlocks')
+    .select('species_id, cover_catch_id')
+    .not('cover_catch_id', 'is', null)
+    .returns<{ species_id: string; cover_catch_id: string }[]>();
+  if (error) throw toAppError(error);
+  return Object.fromEntries(data.map((r) => [r.species_id, r.cover_catch_id]));
+}
+
+/** Troca a capa da espécie (null = foto da espécie). O servidor só aceita captura própria com foto. */
+export async function saveDexCover(speciesId: string, catchId: string | null): Promise<void> {
+  const { error } = await getSupabase().rpc('set_dex_cover', {
+    p_species_id: speciesId,
+    p_catch_id: catchId,
+  });
+  if (error) throw toAppError(error);
+}

@@ -2,11 +2,23 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { biggestCatch, useMyCatches } from '@/entities/catch';
-import { SPECIES_SEED, speciesForRegion, speciesName, type Habitat } from '@/entities/fish-species';
+import { coverPhotoUrl, useDexCovers, useMyCatches } from '@/entities/catch';
+import {
+  SPECIES_SEED,
+  speciesForRegion,
+  speciesName,
+  speciesPhotoUrl,
+  type Habitat,
+} from '@/entities/fish-species';
 import { usePlan, useProfile } from '@/entities/user';
 import { AdBanner, showsAds } from '@/features/ads';
-import { DexCell, DexProgressBar, buildDex, isNewUnlock, useSeenSpecies } from '@/features/dex-collection';
+import {
+  DexCell,
+  DexProgressBar,
+  buildDex,
+  isNewUnlock,
+  useSeenSpecies,
+} from '@/features/dex-collection';
 import { useI18n } from '@/shared/i18n';
 import { Screen, ScreenHeader, SegmentedControl, columnStyle, spacing } from '@/shared/ui';
 
@@ -18,11 +30,15 @@ export function DexScreen() {
   const profile = useProfile();
   const plan = usePlan();
   const catches = useMyCatches();
+  const covers = useDexCovers();
   const seen = useSeenSpecies();
   const { fontScale } = useWindowDimensions();
   const [habitat, setHabitat] = useState<Habitat>('freshwater');
 
-  const regional = useMemo(() => speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR'), [profile?.country]);
+  const regional = useMemo(
+    () => speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR'),
+    [profile?.country],
+  );
   const fresh = useMemo(() => buildDex(regional, catches, 'freshwater'), [regional, catches]);
   const salt = useMemo(() => buildDex(regional, catches, 'saltwater'), [regional, catches]);
   const dex = habitat === 'freshwater' ? fresh : salt;
@@ -70,7 +86,11 @@ export function DexScreen() {
         contentContainerStyle={[styles.list, columnStyle, { paddingBottom: TAB_BAR_SPACE }]}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => {
-          const best = item.unlocked ? biggestCatch(catches, item.species.id) : null;
+          const id = item.species.id;
+          // Capa: a captura escolhida pelo pescador ou, por padrão, a foto da espécie (CHG-009).
+          const cover = item.unlocked
+            ? (coverPhotoUrl(id, catches, covers) ?? speciesPhotoUrl(id))
+            : null;
           return (
             <View style={[styles.cellWrap, { maxWidth: `${100 / columns}%` }]}>
               <DexCell
@@ -78,9 +98,10 @@ export function DexScreen() {
                 name={speciesName(item.species, locale)}
                 rarity={item.species.rarity}
                 unlocked={item.unlocked}
-                isNew={isNewUnlock(item.unlocked, item.species.id, seen)}
-                photoUri={best?.photoUrl}
-                onPress={() => router.push(`/species/${item.species.id}`)}
+                isNew={isNewUnlock(item.unlocked, id, seen)}
+                photoUri={cover}
+                lockedPhotoUri={speciesPhotoUrl(id, 'gray')}
+                onPress={() => router.push(`/species/${id}`)}
               />
             </View>
           );

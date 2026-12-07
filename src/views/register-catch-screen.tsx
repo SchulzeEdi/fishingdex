@@ -3,7 +3,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { Alert, Animated, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 
 import { catchesThisMonth, useMyCatches, type Catch } from '@/entities/catch';
-import { SPECIES_SEED, speciesForRegion, speciesName, type FishSpecies } from '@/entities/fish-species';
+import {
+  SPECIES_SEED,
+  speciesForRegion,
+  speciesName,
+  speciesPhotoUrl,
+  type FishSpecies,
+} from '@/entities/fish-species';
 import { usePlan, useProfile } from '@/entities/user';
 import { buildDex, formatDexNumber, isFirstCatchOfSpecies } from '@/features/dex-collection';
 import {
@@ -17,7 +23,12 @@ import {
 } from '@/features/register-catch';
 import { RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
 import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
-import { PaywallCard, QuotaMeter, canRegisterCatch, freeCatchLimit } from '@/features/subscribe-pro';
+import {
+  PaywallCard,
+  QuotaMeter,
+  canRegisterCatch,
+  freeCatchLimit,
+} from '@/features/subscribe-pro';
 import { toAppError } from '@/shared/api';
 import { useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
@@ -39,8 +50,16 @@ import {
 
 type Saved = { entry: Catch; species: FishSpecies; unlocked: boolean };
 
-/** Momento de desbloqueio: a silhueta revela a foto (respeita "reduzir movimento"). */
-function UnlockMoment({ saved, onDex, onDone }: { saved: Saved; onDex: () => void; onDone: () => void }) {
+/** Momento de desbloqueio: a foto da espécie ganha cor (CHG-009; respeita "reduzir movimento"). */
+function UnlockMoment({
+  saved,
+  onDex,
+  onDone,
+}: {
+  saved: Saved;
+  onDex: () => void;
+  onDone: () => void;
+}) {
   const { colors } = useTheme();
   const { t, locale } = useI18n();
   const profile = useProfile();
@@ -53,13 +72,21 @@ function UnlockMoment({ saved, onDex, onDone }: { saved: Saved; onDex: () => voi
       reveal.setValue(1);
       return;
     }
-    Animated.timing(reveal, { toValue: 1, duration: 600, delay: 250, useNativeDriver: true }).start();
+    Animated.timing(reveal, {
+      toValue: 1,
+      duration: 600,
+      delay: 250,
+      useNativeDriver: true,
+    }).start();
   }, [reveal, reduceMotion]);
 
   const regional = speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR');
   const dex = buildDex(regional, catches, saved.species.habitat);
   const entry = buildDex(regional, catches).entries.find((e) => e.species.id === saved.species.id);
   const name = speciesName(saved.species, locale);
+  const grayPhoto = speciesPhotoUrl(saved.species.id, 'gray');
+  // Revela a foto da espécie (a capa padrão da Coleção); sem ela, a foto da captura.
+  const revealPhoto = speciesPhotoUrl(saved.species.id) ?? saved.entry.photoUrl;
 
   return (
     <Screen scroll edges={['top', 'bottom']}>
@@ -68,15 +95,47 @@ function UnlockMoment({ saved, onDex, onDone }: { saved: Saved; onDex: () => voi
           {saved.unlocked ? t('unlock.title') : t('register.savedTitle')}
         </AppText>
 
-        <View style={[styles.revealFrame, { backgroundColor: colors.surfaceMuted, borderColor: colors.accent }]}>
-          <Animated.View style={[StyleSheet.absoluteFill, styles.center, { opacity: Animated.subtract(1, reveal) }]}>
-            <Icon name="fish-silhouette" width="62%" height="40%" color={colors.silhouette} />
+        <View
+          style={[
+            styles.revealFrame,
+            { backgroundColor: colors.surfaceMuted, borderColor: colors.accent },
+          ]}
+        >
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFill,
+              styles.center,
+              { opacity: Animated.subtract(1, reveal) },
+            ]}
+          >
+            {grayPhoto ? (
+              <Photo
+                uri={grayPhoto}
+                aspectRatio={1}
+                rounded={radius.xl}
+                accessibilityLabel={name}
+                style={styles.fullWidth}
+              />
+            ) : (
+              <Icon name="fish-silhouette" width="62%" height="40%" color={colors.silhouette} />
+            )}
           </Animated.View>
           <Animated.View
-            style={[StyleSheet.absoluteFill, { opacity: reveal, transform: [{ scale: Animated.add(0.94, Animated.multiply(reveal, 0.06)) }] }]}
+            style={[
+              StyleSheet.absoluteFill,
+              {
+                opacity: reveal,
+                transform: [{ scale: Animated.add(0.94, Animated.multiply(reveal, 0.06)) }],
+              },
+            ]}
           >
-            {saved.entry.photoUrl ? (
-              <Photo uri={saved.entry.photoUrl} aspectRatio={1} rounded={radius.xl} accessibilityLabel={name} />
+            {revealPhoto ? (
+              <Photo
+                uri={revealPhoto}
+                aspectRatio={1}
+                rounded={radius.xl}
+                accessibilityLabel={name}
+              />
             ) : (
               <View style={[StyleSheet.absoluteFill, styles.center]} accessibilityLabel={name}>
                 <Icon name="fish-silhouette" width="62%" height="40%" color={colors.primary} />
@@ -98,7 +157,12 @@ function UnlockMoment({ saved, onDex, onDone }: { saved: Saved; onDex: () => voi
             <AppText variant="label" tone="textMuted" align="center">
               {t('dex.progress', { unlocked: dex.unlocked, total: dex.total })}
             </AppText>
-            <ProgressBar percent={dex.percent} now={dex.unlocked} max={dex.total} accessibilityLabel={t('dex.title')} />
+            <ProgressBar
+              percent={dex.percent}
+              now={dex.unlocked}
+              max={dex.total}
+              accessibilityLabel={t('dex.title')}
+            />
           </View>
         ) : (
           <AppText tone="textMuted" align="center">
@@ -129,7 +193,10 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
   const plan = usePlan();
   const mine = useMyCatches();
 
-  const regional = useMemo(() => speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR'), [profile?.country]);
+  const regional = useMemo(
+    () => speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR'),
+    [profile?.country],
+  );
   const [species, setSpecies] = useState<FishSpecies | null>(
     () => regional.find((s) => s.id === initialSpeciesId) ?? null,
   );
@@ -152,19 +219,16 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
   const extra = rewards.data ?? 0;
 
   if (saved) {
-    return (
-      <UnlockMoment
-        saved={saved}
-        onDex={() => router.dismissTo('/dex')}
-        onDone={close}
-      />
-    );
+    return <UnlockMoment saved={saved} onDex={() => router.dismissTo('/dex')} onDone={close} />;
   }
 
   if (limitReached || !canRegisterCatch(plan, usedThisMonth, extra)) {
     return (
       <Screen scroll edges={['top', 'bottom']}>
-        <ScreenHeader title={t('catch.register')} right={<Button label={t('register.cancel')} variant="ghost" onPress={close} />} />
+        <ScreenHeader
+          title={t('catch.register')}
+          right={<Button label={t('register.cancel')} variant="ghost" onPress={close} />}
+        />
         <View style={styles.gap}>
           <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} />
           <RewardButton
@@ -215,13 +279,23 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
       // O servidor é a autoridade: mesmas regras da tela, mais a cota do mês.
       const code = toAppError(e).code;
       if (code === 'size_exceeds_max') {
-        setErrors({ size: { key: 'register.sizeTooBig', params: { max: species.maxPlausibleSizeCm } } });
+        setErrors({
+          size: { key: 'register.sizeTooBig', params: { max: species.maxPlausibleSizeCm } },
+        });
       } else if (code === 'weight_exceeds_max') {
-        setErrors({ weight: { key: 'register.weightTooBig', params: { max: species.maxPlausibleWeightKg ?? 0 } } });
+        setErrors({
+          weight: {
+            key: 'register.weightTooBig',
+            params: { max: species.maxPlausibleWeightKg ?? 0 },
+          },
+        });
       } else if (code === 'free_limit_reached') {
         setLimitReached(true);
       } else {
-        Alert.alert(t('error.offlineTitle'), t(code === 'network' ? 'error.network' : 'error.unknown'));
+        Alert.alert(
+          t('error.offlineTitle'),
+          t(code === 'network' ? 'error.network' : 'error.unknown'),
+        );
       }
     } finally {
       setSaving(false);
@@ -239,7 +313,10 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
 
         <View style={styles.gap}>
           <View style={styles.photoBlock}>
-            <Photo uri={photoUri} accessibilityLabel={photoUri ? t('register.photoChange') : t('register.photoAdd')}>
+            <Photo
+              uri={photoUri}
+              accessibilityLabel={photoUri ? t('register.photoChange') : t('register.photoAdd')}
+            >
               {!photoUri ? (
                 <View style={[styles.photoHint, { backgroundColor: colors.surface }]}>
                   <Icon name="camera" size={18} color={colors.primary} />
@@ -340,9 +417,17 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
               if (v) setFishery(null);
             }}
           />
-          {!isPrivate ? <FisheryPicker value={fishery} onChange={setFishery} country={profile?.country ?? null} /> : null}
+          {!isPrivate ? (
+            <FisheryPicker
+              value={fishery}
+              onChange={setFishery}
+              country={profile?.country ?? null}
+            />
+          ) : null}
 
-          {plan === 'free' ? <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} /> : null}
+          {plan === 'free' ? (
+            <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} />
+          ) : null}
 
           <Button label={t('register.save')} block icon="check" loading={saving} onPress={save} />
         </View>
@@ -379,6 +464,7 @@ const styles = StyleSheet.create({
     marginVertical: spacing.lg,
   },
   center: { alignItems: 'center', justifyContent: 'center' },
+  fullWidth: { width: '100%' },
   progress: { gap: spacing.sm, marginTop: spacing.sm },
   momentActions: { gap: spacing.sm, marginTop: spacing.xl },
   centerSelf: { alignSelf: 'center' },

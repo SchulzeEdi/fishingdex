@@ -29,3 +29,14 @@ export function sortByRecent<T extends Catch>(catches: readonly T[]): T[] {
 export function toggleId(ids: readonly string[], id: string): string[] {
   return ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
 }
+
+/** Foto da captura escolhida como capa da espécie; null = usar a foto da espécie. */
+export function coverPhotoUrl(
+  speciesId: string,
+  mine: readonly Catch[],
+  covers: Readonly<Record<string, string>>,
+): string | null {
+  const catchId = covers[speciesId];
+  if (!catchId) return null;
+  return mine.find((c) => c.id === catchId && c.speciesId === speciesId)?.photoUrl ?? null;
+}

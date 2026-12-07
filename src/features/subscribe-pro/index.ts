@@ -8,7 +8,6 @@ export {
 } from './model/plan-limits';
 export type { PaymentProvider, SubscriptionEvent } from './api/payment-provider';
 export { currencyFor, proPriceLabels, resolveCurrency } from './model/prices';
-export { demoPurchase } from './api/purchase.client';
 export {
   PRO_ENTITLEMENT,
   connectBilling,

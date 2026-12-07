@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Catch } from './catch';
-import { biggestCatch, catchesThisMonth, sortByRecent, toggleId } from './catch-log';
+import { biggestCatch, catchesThisMonth, coverPhotoUrl, sortByRecent, toggleId } from './catch-log';
 
 const mk = (id: string, speciesId: string, sizeCm: number, caughtAt: string): Catch => ({
   id,
@@ -46,5 +46,22 @@ describe('toggleId', () => {
   it('adiciona e remove', () => {
     expect(toggleId(['x'], 'y')).toEqual(['x', 'y']);
     expect(toggleId(['x', 'y'], 'x')).toEqual(['y']);
+  });
+});
+
+describe('coverPhotoUrl', () => {
+  const mine = [
+    { ...mk('a', 'tilapia', 30, '2026-11-02T10:00:00Z'), photoUrl: 'https://x/a.jpg' },
+    { ...mk('b', 'traira', 40, '2026-11-03T10:00:00Z'), photoUrl: 'https://x/b.jpg' },
+  ];
+
+  it('devolve a foto da captura escolhida como capa', () => {
+    expect(coverPhotoUrl('tilapia', mine, { tilapia: 'a' })).toBe('https://x/a.jpg');
+  });
+
+  it('sem escolha, captura sumida ou de outra espécie: usa a foto da espécie (null)', () => {
+    expect(coverPhotoUrl('tilapia', mine, {})).toBeNull();
+    expect(coverPhotoUrl('tilapia', mine, { tilapia: 'zz' })).toBeNull();
+    expect(coverPhotoUrl('tilapia', mine, { tilapia: 'b' })).toBeNull();
   });
 });
