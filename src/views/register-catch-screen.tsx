@@ -14,8 +14,11 @@ import { usePlan, useProfile } from '@/entities/user';
 import { buildDex, formatDexNumber, isFirstCatchOfSpecies } from '@/features/dex-collection';
 import {
   SpeciesPicker,
+  decimalText,
+  editCatch,
   pickCatchPhoto,
   registerCatch,
+  resolvePhotoEdit,
   validateCatchForm,
   type CatchFormErrors,
   type FieldError,
@@ -185,10 +188,21 @@ function UnlockMoment({
   );
 }
 
-export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: string }) {
+/**
+ * Registrar captura; com `original`, edita uma captura já registrada (CHG-010): mesmo formulário
+ * preenchido, sem cota do mês, sem pesqueiro (a marcação fica) e sem momento de desbloqueio.
+ */
+export function RegisterCatchScreen({
+  initialSpeciesId,
+  original,
+}: {
+  initialSpeciesId?: string;
+  original?: Catch;
+}) {
   const router = useRouter();
   const { colors } = useTheme();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const editing = original !== undefined;
   const profile = useProfile();
   const plan = usePlan();
   const mine = useMyCatches();
@@ -197,15 +211,17 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
     () => speciesForRegion(SPECIES_SEED, profile?.country ?? 'BR'),
     [profile?.country],
   );
-  const [species, setSpecies] = useState<FishSpecies | null>(
-    () => regional.find((s) => s.id === initialSpeciesId) ?? null,
+  const [species, setSpecies] = useState<FishSpecies | null>(() =>
+    original
+      ? (SPECIES_SEED.find((s) => s.id === original.speciesId) ?? null)
+      : (regional.find((s) => s.id === initialSpeciesId) ?? null),
   );
-  const [photoUri, setPhotoUri] = useState<string | null>(null);
-  const [size, setSize] = useState('');
-  const [weight, setWeight] = useState('');
-  const [bait, setBait] = useState('');
-  const [place, setPlace] = useState('');
-  const [isPrivate, setIsPrivate] = useState(false);
+  const [photoUri, setPhotoUri] = useState<string | null>(original?.photoUrl ?? null);
+  const [size, setSize] = useState(() => decimalText(original?.sizeCm, locale));
+  const [weight, setWeight] = useState(() => decimalText(original?.weightKg, locale));
+  const [bait, setBait] = useState(original?.bait ?? '');
+  const [place, setPlace] = useState(original?.place ?? '');
+  const [isPrivate, setIsPrivate] = useState(original?.isPrivate ?? false);
   const [fishery, setFishery] = useState<PickedFishery | null>(null);
   const [errors, setErrors] = useState<CatchFormErrors>({});
   const [saved, setSaved] = useState<Saved | null>(null);
@@ -215,14 +231,18 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const msg = (e?: FieldError) => (e ? t(e.key, e.params) : undefined);
   const usedThisMonth = catchesThisMonth(mine);
-  const rewards = useAsync(fetchMonthAdRewards, `rewards:${profile?.id}`, showsAds(plan));
+  const rewards = useAsync(
+    fetchMonthAdRewards,
+    `rewards:${profile?.id}`,
+    showsAds(plan) && !editing,
+  );
   const extra = rewards.data ?? 0;
 
   if (saved) {
     return <UnlockMoment saved={saved} onDex={() => router.dismissTo('/dex')} onDone={close} />;
   }
 
-  if (limitReached || !canRegisterCatch(plan, usedThisMonth, extra)) {
+  if (!editing && (limitReached || !canRegisterCatch(plan, usedThisMonth, extra))) {
     return (
       <Screen scroll edges={['top', 'bottom']}>
         <ScreenHeader
@@ -264,6 +284,19 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
     const unlocked = isFirstCatchOfSpecies(mine, species.id);
     setSaving(true);
     try {
+      if (original) {
+        await editCatch(original, {
+          speciesId: species.id,
+          sizeCm: result.sizeCm,
+          weightKg: result.weightKg,
+          isPrivate,
+          bait: bait.trim() || undefined,
+          place: place.trim() || undefined,
+          photo: resolvePhotoEdit(original.photoUrl, photoUri),
+        });
+        close();
+        return;
+      }
       const entry = await registerCatch({
         speciesId: species.id,
         sizeCm: result.sizeCm,
@@ -306,8 +339,8 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
     <KeyboardAvoidingView behavior="padding" style={styles.fill}>
       <Screen scroll edges={['top', 'bottom']} keyboardShouldPersistTaps="handled">
         <ScreenHeader
-          title={t('catch.register')}
-          subtitle={t('register.subtitle')}
+          title={t(editing ? 'catch.edit' : 'catch.register')}
+          subtitle={t(editing ? 'register.editSubtitle' : 'register.subtitle')}
           right={<Button label={t('register.cancel')} variant="ghost" onPress={close} />}
         />
 
@@ -342,6 +375,14 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
                 style={styles.flexBtn}
               />
             </View>
+            {photoUri ? (
+              <Button
+                label={t('register.photoRemove')}
+                variant="ghost"
+                onPress={() => setPhotoUri(null)}
+                style={styles.centerSelf}
+              />
+            ) : null}
             <AppText variant="caption" tone="textMuted">
               {t('register.photoHelp')}
             </AppText>
@@ -417,7 +458,7 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
               if (v) setFishery(null);
             }}
           />
-          {!isPrivate ? (
+          {!isPrivate && !editing ? (
             <FisheryPicker
               value={fishery}
               onChange={setFishery}
@@ -425,11 +466,17 @@ export function RegisterCatchScreen({ initialSpeciesId }: { initialSpeciesId?: s
             />
           ) : null}
 
-          {plan === 'free' ? (
+          {plan === 'free' && !editing ? (
             <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} />
           ) : null}
 
-          <Button label={t('register.save')} block icon="check" loading={saving} onPress={save} />
+          <Button
+            label={t(editing ? 'register.saveEdit' : 'register.save')}
+            block
+            icon="check"
+            loading={saving}
+            onPress={save}
+          />
         </View>
       </Screen>
     </KeyboardAvoidingView>

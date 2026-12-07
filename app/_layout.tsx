@@ -7,13 +7,22 @@ import { useTheme } from '@/shared/ui';
 function RootStack() {
   const { colors } = useTheme();
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+    <Stack
+      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
+    >
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="register" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen
+        name="register"
+        options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+      />
       <Stack.Screen name="species/[id]" />
+      <Stack.Screen name="catch/[id]" />
       <Stack.Screen name="auth" />
       <Stack.Screen name="profile-edit" />
-      <Stack.Screen name="pro" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen
+        name="pro"
+        options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+      />
       <Stack.Screen name="fisheries/[id]" />
       <Stack.Screen name="my-fisheries" />
       <Stack.Screen name="fishery-edit" />

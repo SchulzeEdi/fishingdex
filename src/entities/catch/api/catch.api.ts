@@ -1,4 +1,4 @@
-import { getSupabase, toAppError } from '@/shared/api';
+import { AppError, getSupabase, toAppError } from '@/shared/api';
 
 import type { Catch, CommunityCatch } from '../model/catch';
 
@@ -163,4 +163,45 @@ export async function saveDexCover(speciesId: string, catchId: string | null): P
     p_catch_id: catchId,
   });
   if (error) throw toAppError(error);
+}
+
+/** O que o pescador pode mudar numa captura já registrada (CHG-010). Data e pesqueiro ficam. */
+export interface CatchPatch {
+  speciesId: string;
+  sizeCm: number;
+  weightKg?: number;
+  photoUrl: string | null;
+  isPrivate: boolean;
+  bait?: string;
+  place?: string;
+}
+
+/** Edita a própria captura. O banco repete as regras do registro (teto plausível etc.). */
+export async function updateCatch(id: string, patch: CatchPatch): Promise<Catch> {
+  const { data, error } = await getSupabase()
+    .from('catches')
+    .update({
+      species_id: patch.speciesId,
+      size_cm: patch.sizeCm,
+      weight_kg: patch.weightKg ?? null,
+      photo_url: patch.photoUrl,
+      is_private: patch.isPrivate,
+      bait: patch.bait ?? null,
+      place: patch.place ?? null,
+    })
+    .eq('id', id)
+    .select(CATCH_COLUMNS)
+    .single<CatchRow>();
+  if (error) throw toAppError(error);
+  return toCatch(data);
+}
+
+/** Exclui a própria captura (curtidas e denúncias vão junto no banco). */
+export async function deleteCatch(id: string): Promise<void> {
+  const { error, count } = await getSupabase()
+    .from('catches')
+    .delete({ count: 'exact' })
+    .eq('id', id);
+  if (error) throw toAppError(error);
+  if (count === 0) throw new AppError('unknown', 'captura não encontrada');
 }

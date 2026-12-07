@@ -167,7 +167,7 @@ export function ProfileScreen() {
                   sizeLabel={formatSize(locale, c.sizeCm)}
                   meta={!c.isPrivate && c.place ? `${when} · ${c.place}` : when}
                   photoUri={c.photoUrl}
-                  onPress={() => router.push(`/species/${c.speciesId}`)}
+                  onPress={() => router.push(`/catch/${c.id}`)}
                 />
               );
             })}

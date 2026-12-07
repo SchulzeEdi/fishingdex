@@ -38,6 +38,19 @@ export const catchActions = {
       mine: [entry, ...s.mine.filter((c) => c.id !== entry.id)],
     }));
   },
+  /** Troca pela versão editada; capa que deixou de valer (outra espécie ou sem foto) sai. */
+  update(entry: Catch) {
+    catchStore.setState((s) => ({
+      ...s,
+      mine: s.mine.map((c) => (c.id === entry.id ? entry : c)),
+      covers: Object.fromEntries(
+        Object.entries(s.covers ?? {}).filter(
+          ([speciesId, catchId]) =>
+            catchId !== entry.id || (speciesId === entry.speciesId && !!entry.photoUrl),
+        ),
+      ),
+    }));
+  },
   remove(id: string) {
     catchStore.setState((s) => ({
       ...s,
