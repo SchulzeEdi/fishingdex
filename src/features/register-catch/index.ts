@@ -9,4 +9,6 @@ export {
 } from './model/catch-form';
 export { pickCatchPhoto, type PhotoResult, type PhotoSource } from './lib/catch-photo';
 export { registerCatch, uploadCatchPhoto } from './api/register.api';
+export { deleteMyCatch, editCatch } from './api/edit.api';
+export { decimalText, resolvePhotoEdit, type PhotoEdit } from './model/catch-edit';
 export { SpeciesPicker } from './ui/species-picker';

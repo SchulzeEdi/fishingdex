@@ -41,6 +41,8 @@ interface CatchCardProps {
   liked: boolean;
   onToggleLike?: () => void;
   onOpenSpecies?: () => void;
+  /** Rótulo da seta (padrão "Ver espécie"; na própria captura, "Ver sua captura"). */
+  openLabel?: string;
   /** Denunciar (capturas de outros pescadores — moderação). */
   onReport?: () => void;
   /** Selo sobre a foto (ex.: "2º no ranking"). */
@@ -61,6 +63,7 @@ export function CatchCard({
   liked,
   onToggleLike,
   onOpenSpecies,
+  openLabel,
   onReport,
   rankTag,
 }: CatchCardProps) {
@@ -96,7 +99,11 @@ export function CatchCard({
         </View>
       </View>
 
-      <Photo uri={photoUri} rounded={0} accessibilityLabel={t('feed.photoOf', { species: speciesName })}>
+      <Photo
+        uri={photoUri}
+        rounded={0}
+        accessibilityLabel={t('feed.photoOf', { species: speciesName })}
+      >
         {rankTag ? (
           <View style={[styles.tag, { backgroundColor: colors.scrim }]}>
             <Icon name="trophy" size={14} color="#ffffff" />
@@ -141,7 +148,11 @@ export function CatchCard({
             <IconButton icon="alert" accessibilityLabel={t('feed.report')} onPress={onReport} />
           ) : null}
           {onOpenSpecies ? (
-            <IconButton icon="chevron-right" accessibilityLabel={t('feed.viewSpecies')} onPress={onOpenSpecies} />
+            <IconButton
+              icon="chevron-right"
+              accessibilityLabel={openLabel ?? t('feed.viewSpecies')}
+              onPress={onOpenSpecies}
+            />
           ) : null}
         </View>
       </View>
@@ -191,7 +202,11 @@ export function CatchRow({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      style={({ pressed }) => [styles.row, { borderBottomColor: colors.border }, pressed && { opacity: 0.85 }]}
+      style={({ pressed }) => [
+        styles.row,
+        { borderBottomColor: colors.border },
+        pressed && { opacity: 0.85 },
+      ]}
     >
       <Photo
         uri={photoUri}
@@ -235,7 +250,12 @@ const styles = StyleSheet.create({
   },
   tagText: { color: '#ffffff', fontFamily: textStyles.bodyStrong.fontFamily },
   body: { padding: spacing.md, gap: spacing.sm },
-  title: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: spacing.md },
+  title: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+  },
   species: { flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   foot: {

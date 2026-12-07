@@ -49,4 +49,22 @@ describe('catchActions', () => {
     catchActions.remove('a');
     expect(catchStore.getState().covers).toEqual({});
   });
+
+  it('edição troca a captura e solta a capa que deixou de valer', () => {
+    const withPhoto = { ...entry('a'), photoUrl: 'https://x/a.jpg' };
+    catchActions.loaded([withPhoto, entry('b')]);
+    catchActions.coversLoaded({ tilapia: 'a' });
+    // mesma espécie, com foto: a capa continua
+    catchActions.update({ ...withPhoto, sizeCm: 45 });
+    expect(catchStore.getState().mine.find((c) => c.id === 'a')?.sizeCm).toBe(45);
+    expect(catchStore.getState().covers).toEqual({ tilapia: 'a' });
+    // tirou a foto: volta para a foto da espécie
+    catchActions.update({ ...withPhoto, photoUrl: null });
+    expect(catchStore.getState().covers).toEqual({});
+    // trocou a espécie: a capa da antiga sai
+    catchActions.coversLoaded({ tilapia: 'a' });
+    catchActions.update({ ...withPhoto, speciesId: 'traira' });
+    expect(catchStore.getState().covers).toEqual({});
+    expect(catchStore.getState().mine.map((c) => c.id)).toEqual(['a', 'b']);
+  });
 });

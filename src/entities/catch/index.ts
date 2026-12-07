@@ -15,6 +15,7 @@ export {
   type CatchesStatus,
 } from './model/catch-store';
 export {
+  deleteCatch,
   fetchDexCovers,
   fetchFeed,
   fetchMyCatches,
@@ -22,6 +23,8 @@ export {
   reportCatch,
   saveDexCover,
   setLike,
+  updateCatch,
+  type CatchPatch,
   type FeedItem,
   type NewCatch,
 } from './api/catch.api';

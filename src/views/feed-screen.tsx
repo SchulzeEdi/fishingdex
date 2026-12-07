@@ -16,7 +16,14 @@ import { usePlan, useProfile } from '@/entities/user';
 import { fetchRanking } from '@/features/ranking';
 import { NativeAdCard, showsAds, withAdSlots, type Slotted } from '@/features/ads';
 import { canViewSocial } from '@/features/subscribe-pro';
-import { useI18n, formatRelativeTime, formatSize, formatWeight, type Locale, type Translate } from '@/shared/i18n';
+import {
+  useI18n,
+  formatRelativeTime,
+  formatSize,
+  formatWeight,
+  type Locale,
+  type Translate,
+} from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import { EmptyState, Screen, ScreenHeader, columnStyle, spacing, useTheme } from '@/shared/ui';
 
@@ -27,7 +34,8 @@ const SPECIES = new Map(SPECIES_SEED.map((s) => [s.id, s]));
 function chipsOf(item: FeedItem, t: Translate, locale: Locale): CatchCardChip[] {
   const chips: CatchCardChip[] = [];
   if (item.bait) chips.push({ label: t('catch.bait'), value: item.bait });
-  if (item.weightKg) chips.push({ label: t('register.weight'), value: formatWeight(locale, item.weightKg) });
+  if (item.weightKg)
+    chips.push({ label: t('register.weight'), value: formatWeight(locale, item.weightKg) });
   if (item.isPrivate) chips.push({ icon: 'lock', label: t('feed.privatePlace') });
   return chips;
 }
@@ -63,13 +71,18 @@ export function FeedScreen() {
   }, [refreshFeed, refreshTop]);
   useRefreshOnFocus(refreshAll);
 
-  const podium = useMemo(() => new Map((top.data ?? []).map((r) => [r.id, r.position])), [top.data]);
+  const podium = useMemo(
+    () => new Map((top.data ?? []).map((r) => [r.id, r.position])),
+    [top.data],
+  );
 
   const toggleLike = (item: FeedItem) => {
     const liked = !item.liked;
     const apply = (value: boolean) =>
       feed.mutate((list) =>
-        list.map((c) => (c.id === item.id ? { ...c, liked: value, likes: c.likes + (value ? 1 : -1) } : c)),
+        list.map((c) =>
+          c.id === item.id ? { ...c, liked: value, likes: c.likes + (value ? 1 : -1) } : c,
+        ),
       );
     apply(liked);
     setLike(item.id, liked).catch(() => apply(!liked));
@@ -108,7 +121,12 @@ export function FeedScreen() {
         liked={item.liked}
         rankTag={position ? t('feed.rankTag', { position }) : undefined}
         onToggleLike={() => toggleLike(item)}
-        onOpenSpecies={() => router.push(`/species/${item.speciesId}`)}
+        onOpenSpecies={() =>
+          router.push(
+            item.userId === profile?.id ? `/catch/${item.id}` : `/species/${item.speciesId}`,
+          )
+        }
+        openLabel={item.userId === profile?.id ? t('catch.open') : undefined}
         onReport={item.userId === profile?.id ? undefined : () => report(item)}
       />
     );
@@ -117,7 +135,11 @@ export function FeedScreen() {
   const header = <ScreenHeader title={t('feed.title')} subtitle={t('feed.subtitle')} />;
 
   // Free vê anúncio nativo no meio do feed (modelo híbrido); Pro não.
-  const items = withAdSlots(feed.data ?? [], (i) => i.id, { every: 6, firstAt: 3, enabled: showsAds(plan) });
+  const items = withAdSlots(feed.data ?? [], (i) => i.id, {
+    every: 6,
+    firstAt: 3,
+    enabled: showsAds(plan),
+  });
   const firstLoad = feed.status === 'loading' && feed.data === null;
 
   return (
@@ -126,7 +148,11 @@ export function FeedScreen() {
         data={items}
         keyExtractor={(slot: Slotted<FeedItem>) => slot.key}
         renderItem={({ item: slot }) =>
-          slot.kind === 'ad' ? <NativeAdCard onRemoveAds={() => router.push('/pro')} /> : renderCard(slot.item)
+          slot.kind === 'ad' ? (
+            <NativeAdCard onRemoveAds={() => router.push('/pro')} />
+          ) : (
+            renderCard(slot.item)
+          )
         }
         ListHeaderComponent={header}
         refreshControl={
@@ -162,7 +188,12 @@ export function FeedScreen() {
             />
           )
         }
-        contentContainerStyle={[styles.padded, styles.list, columnStyle, { paddingBottom: TAB_BAR_SPACE }]}
+        contentContainerStyle={[
+          styles.padded,
+          styles.list,
+          columnStyle,
+          { paddingBottom: TAB_BAR_SPACE },
+        ]}
         showsVerticalScrollIndicator={false}
       />
     </Screen>

@@ -1,4 +1,5 @@
 export { AuthScreen } from './auth-screen';
+export { CatchScreen, EditCatchScreen } from './catch-screen';
 export { DexScreen } from './dex-screen';
 export { FeedScreen } from './feed-screen';
 export { ProfileEditScreen } from './profile-edit-screen';

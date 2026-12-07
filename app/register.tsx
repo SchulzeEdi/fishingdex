@@ -1,8 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 
-import { RegisterCatchScreen } from '@/views';
+import { EditCatchScreen, RegisterCatchScreen } from '@/views';
 
 export default function RegisterRoute() {
-  const { species } = useLocalSearchParams<{ species?: string }>();
+  const { species, edit } = useLocalSearchParams<{ species?: string; edit?: string }>();
+  if (edit) return <EditCatchScreen catchId={edit} />;
   return <RegisterCatchScreen initialSpeciesId={species} />;
 }
