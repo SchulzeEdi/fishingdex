@@ -17,6 +17,8 @@ export type AppErrorCode =
   | 'rate_limited'
   | 'not_authenticated'
   | 'banned'
+  | 'invalid_code'
+  | 'same_password'
   | 'network'
   | 'unknown';
 
@@ -68,6 +70,15 @@ export function toAppError(error: unknown): AppError {
     /already registered/i.test(message)
   ) {
     return new AppError('email_taken', message);
+  }
+  if (
+    code === 'otp_expired' ||
+    /token has expired or is invalid|otp.*(expired|invalid)/i.test(message)
+  ) {
+    return new AppError('invalid_code', message);
+  }
+  if (code === 'same_password' || /should be different from the old/i.test(message)) {
+    return new AppError('same_password', message);
   }
   if (code === 'weak_password' || /password should be/i.test(message)) {
     return new AppError('weak_password', message);

@@ -20,6 +20,7 @@ function RootStack() {
       <Stack.Screen name="u/[id]" />
       <Stack.Screen name="admin-catches" />
       <Stack.Screen name="auth" />
+      <Stack.Screen name="reset-password" />
       <Stack.Screen name="profile-edit" />
       <Stack.Screen
         name="pro"

@@ -11,10 +11,18 @@ export interface AuthStorage {
 
 let client: SupabaseClient | null = null;
 let storage: AuthStorage | undefined;
+let detectSessionInUrl = false;
 
-/** Chamado uma vez na inicialização, antes do primeiro uso. */
-export function configureSupabase(authStorage: AuthStorage): void {
+/**
+ * Chamado uma vez na inicialização, antes do primeiro uso. No site, `detectSessionInUrl` lê a
+ * volta do login com Google (?code=...) e troca pela sessão (PKCE).
+ */
+export function configureSupabase(
+  authStorage: AuthStorage,
+  options: { detectSessionInUrl?: boolean } = {},
+): void {
   storage = authStorage;
+  detectSessionInUrl = options.detectSessionInUrl ?? false;
   client = null;
 }
 
@@ -26,7 +34,8 @@ export function getSupabase(): SupabaseClient {
         storage,
         autoRefreshToken: true,
         persistSession: true,
-        detectSessionInUrl: false,
+        detectSessionInUrl,
+        flowType: 'pkce',
       },
     });
   }

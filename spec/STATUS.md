@@ -102,7 +102,7 @@
 | DT-08 | ✅ Feed/ranking reais (sem exemplos locais) — SPRINT-007 | SPRINT-006 | — |
 | DT-09 | SMTP próprio (confirmação de cadastro, esqueci a senha) | SPRINT-007 | alta |
 | DT-10 | ✅ Seguir pescadores — feito no CHG-011 (perfil público + aba Seguindo) | SPRINT-007 | — |
-| DT-11 | Login com Google/Apple (D-5) | SPRINT-007 | media |
+| DT-11 | Login com Google ✅ no código (CHG-012; falta configurar OAuth); Apple quando houver app iOS | SPRINT-007 | media |
 | DT-12 | Checkout automático do plano Parceiro (Stripe/Pix, ADR-0004); hoje ativação manual pelo admin | CHG-006 | baixa |
 | DT-13 | ✅ Ranking por pesqueiro (captura marcada no pesqueiro) — feito no CHG-007 | CHG-006 | — |
 
@@ -126,6 +126,7 @@
 | CHG-009 | design system (Coleção) + dex_unlocks + ADR-0010 | Coleção com nome e foto real (cinza bloqueada, colorida desbloqueada) e capa à escolha (foto da espécie ou captura própria) | migration `dex_cover` + RPC `set_dex_cover`, `public/species-photos`, build 1.1.0. Ver `spec/changes/CHG-009-*.md` |
 | CHG-010 | PRD (diário) + design system + catches | Editar e excluir a própria captura (tela "Sua captura"; edição com as mesmas regras do registro; exclusão leva a foto) | migration `catch_edit` (grant update por coluna + triggers), rota `catch/[id]`, build novo. Ver `spec/changes/CHG-010-*.md` |
 | CHG-011 | PRD (social) + design system + users/user_blocks | Perfil público, seguir (aba Seguindo), bloquear e moderação de capturas (apagar, liberar, banir) | migration `social_moderation`, rotas `u/[id]` e `admin-catches`, build novo. Ver `spec/changes/CHG-011-*.md` |
+| CHG-012 | PRD (conta) + ADR-0003 | Esqueci minha senha (código de 6 dígitos) e Continuar com Google (Android nativo, site OAuth) | dependência @react-native-google-signin, SMTP próprio + OAuth do Google (docs/release/auth-setup.md), build novo. Ver `spec/changes/CHG-012-*.md` |
 | CHG-007 | PRD-V1-01 (RF-6, D-6) + CHG-006 | Ranking por pesqueiro (captura marcada no pesqueiro, benefício do Parceiro) + denúncia de pesqueiro (UGC) + links legais em fishingdex.app | Migration `fishery_ranking_reports`; seletor de pesqueiro no registro. Ver `spec/changes/CHG-007-*.md` |
 | CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |
