@@ -14,6 +14,10 @@ export const env = {
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
   /** DSN do Sentry (relatório de travamentos, CHG-013). Vazio = desligado. */
   sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN ?? '',
+  /** Links de pagamento do plano Parceiro no Stripe (CHG-015) e portal do cliente. Vazios = sem botão. */
+  partnerMonthlyUrl: process.env.EXPO_PUBLIC_PARTNER_MONTHLY_URL ?? '',
+  partnerYearlyUrl: process.env.EXPO_PUBLIC_PARTNER_YEARLY_URL ?? '',
+  partnerPortalUrl: process.env.EXPO_PUBLIC_PARTNER_PORTAL_URL ?? '',
 };
 
 export function isBackendConfigured(): boolean {
