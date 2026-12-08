@@ -193,6 +193,8 @@ const pt = {
   'partner.activationNote':
     'Pagamento seguro pelo Stripe. O plano ativa sozinho em instantes e renova automaticamente; cancele quando quiser.',
   'partner.manage': 'Gerenciar assinatura do Parceiro',
+  'auth.apple': ' Continuar com a Apple',
+  'error.appleFailed': 'Não deu para entrar com a Apple. Tente de novo ou use e-mail e senha.',
   'catch.title': 'Sua captura',
   'catch.open': 'Ver sua captura',
   'catch.edit': 'Editar captura',
@@ -675,6 +677,8 @@ const es: Messages = {
   'partner.activationNote':
     'Pago seguro con Stripe. El plan se activa solo en instantes y se renueva automáticamente; cancela cuando quieras.',
   'partner.manage': 'Administrar suscripción de Socio',
+  'auth.apple': ' Continuar con Apple',
+  'error.appleFailed': 'No se pudo entrar con Apple. Inténtalo de nuevo o usa correo y contraseña.',
   'catch.title': 'Tu captura',
   'catch.open': 'Ver tu captura',
   'catch.edit': 'Editar captura',
@@ -1155,6 +1159,8 @@ const en: Messages = {
   'partner.activationNote':
     'Secure payment by Stripe. The plan turns on by itself in moments and renews automatically; cancel anytime.',
   'partner.manage': 'Manage Partner subscription',
+  'auth.apple': ' Continue with Apple',
+  'error.appleFailed': "Couldn't sign in with Apple. Try again or use email and password.",
   'catch.title': 'Your catch',
   'catch.open': 'View your catch',
   'catch.edit': 'Edit catch',

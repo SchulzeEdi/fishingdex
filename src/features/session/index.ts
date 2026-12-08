@@ -14,3 +14,4 @@ export {
   startSession,
 } from './api/session.api';
 export { isGoogleSignInEnabled, signInWithGoogle } from './api/google';
+export { isAppleSignInAvailable, signInWithApple } from './api/apple';

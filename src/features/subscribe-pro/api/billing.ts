@@ -26,14 +26,21 @@ let connectedUser: string | null = null;
  * pública configurada no build. Sem ela, o app segue com a compra de demonstração.
  */
 export function isRealBillingEnabled(): boolean {
-  return Platform.OS === 'android' && env.revenueCatAndroidKey.length > 0;
+  return storeKey().length > 0;
+}
+
+/** Chave do RevenueCat da loja do aparelho (Google Play no Android, App Store no iPhone). */
+function storeKey(): string {
+  if (Platform.OS === 'android') return env.revenueCatAndroidKey;
+  if (Platform.OS === 'ios') return env.revenueCatIosKey;
+  return '';
 }
 
 /** Liga o RevenueCat ao usuário logado (appUserID = id do Supabase, usado pelo webhook). */
 export async function connectBilling(userId: string): Promise<void> {
   if (!isRealBillingEnabled() || connectedUser === userId) return;
   if (connectedUser === null && !(await Purchases.isConfigured())) {
-    Purchases.configure({ apiKey: env.revenueCatAndroidKey, appUserID: userId });
+    Purchases.configure({ apiKey: storeKey(), appUserID: userId });
   } else {
     await Purchases.logIn(userId);
   }
@@ -53,9 +60,18 @@ export async function fetchProOffers(): Promise<ProOffer[]> {
   const offers: ProOffer[] = [];
   for (const pkg of packages) {
     const period: ProPeriod | null =
-      pkg.packageType === PACKAGE_TYPE.MONTHLY ? 'monthly' : pkg.packageType === PACKAGE_TYPE.ANNUAL ? 'yearly' : null;
+      pkg.packageType === PACKAGE_TYPE.MONTHLY
+        ? 'monthly'
+        : pkg.packageType === PACKAGE_TYPE.ANNUAL
+          ? 'yearly'
+          : null;
     if (period) {
-      offers.push({ period, priceLabel: pkg.product.priceString, productId: pkg.product.identifier, pkg });
+      offers.push({
+        period,
+        priceLabel: pkg.product.priceString,
+        productId: pkg.product.identifier,
+        pkg,
+      });
     }
   }
   return offers.sort((a, b) => (a.period === 'monthly' ? -1 : b.period === 'monthly' ? 1 : 0));
@@ -66,9 +82,12 @@ export async function fetchProOffers(): Promise<ProOffer[]> {
  * troca o próprio plano). Devolve o plano atualizado.
  */
 export async function syncSubscription(): Promise<Plan> {
-  const { data, error } = await getSupabase().functions.invoke<{ plan: Plan }>('sync-subscription', {
-    method: 'POST',
-  });
+  const { data, error } = await getSupabase().functions.invoke<{ plan: Plan }>(
+    'sync-subscription',
+    {
+      method: 'POST',
+    },
+  );
   if (error || !data) throw toAppError(error ?? new Error('sync_failed'));
   sessionActions.patchProfile({ plan: data.plan });
   return data.plan;
@@ -78,7 +97,8 @@ export async function syncSubscription(): Promise<Plan> {
 export async function purchaseProOffer(offer: ProOffer): Promise<'purchased' | 'cancelled'> {
   try {
     const { customerInfo } = await Purchases.purchasePackage(offer.pkg);
-    if (customerInfo.entitlements.active[PRO_ENTITLEMENT]) sessionActions.patchProfile({ plan: 'pro' });
+    if (customerInfo.entitlements.active[PRO_ENTITLEMENT])
+      sessionActions.patchProfile({ plan: 'pro' });
   } catch (e) {
     const err = e as { userCancelled?: boolean | null; code?: string };
     if (err.userCancelled || err.code === Purchases.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) {
@@ -111,6 +131,10 @@ export async function reconcileSubscription(currentPlan: Plan): Promise<void> {
 
 /** Gerenciar/cancelar na Google Play (exigência da política de assinaturas). */
 export async function openManageSubscriptions(productId?: string): Promise<void> {
+  if (Platform.OS === 'ios') {
+    await Linking.openURL('https://apps.apple.com/account/subscriptions');
+    return;
+  }
   const sku = productId ? `sku=${encodeURIComponent(productId)}&` : '';
   const url = `https://play.google.com/store/account/subscriptions?${sku}package=${PACKAGE_NAME}`;
   if (!(await Linking.canOpenURL(url))) throw new AppError('unknown', 'play_unavailable');

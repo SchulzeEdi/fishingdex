@@ -9,7 +9,14 @@
     "icon": "./assets/images/icon.png",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.schulzeedi.fishingdex"
+      "bundleIdentifier": "com.schulzeedi.fishingdex",
+      "usesAppleSignIn": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSUserTrackingUsageDescription": "O fishingdex usa esse identificador só para mostrar anúncios mais relevantes no plano grátis."
+      }
     },
     "android": {
       "package": "com.schulzeedi.fishingdex",
@@ -80,7 +87,8 @@
           "icon": "./assets/images/adaptive-icon-monochrome.png",
           "color": "#0e4d5c"
         }
-      ]
+      ],
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true
