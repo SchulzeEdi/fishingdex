@@ -1,1 +1,2 @@
-export { AppProviders, deviceLocale } from './providers';
+export { withMonitoring } from './monitoring';
+export { AppProviders, deviceLocale, useNotificationNavigation } from './providers';

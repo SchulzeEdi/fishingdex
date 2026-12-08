@@ -181,6 +181,9 @@ const pt = {
   'error.invalid_code': 'Código errado ou vencido. Peça um novo.',
   'error.same_password': 'A nova senha precisa ser diferente da anterior.',
   'error.googleFailed': 'Não deu para entrar com o Google. Tente de novo ou use e-mail e senha.',
+  'prefs.notifications': 'Notificações',
+  'prefs.notificationsHelp':
+    'Curtidas, novos seguidores, quando passarem você no ranking e pesqueiro aprovado.',
   'catch.title': 'Sua captura',
   'catch.open': 'Ver sua captura',
   'catch.edit': 'Editar captura',
@@ -651,6 +654,9 @@ const es: Messages = {
   'error.same_password': 'La nueva contraseña debe ser distinta de la anterior.',
   'error.googleFailed':
     'No se pudo entrar con Google. Inténtalo de nuevo o usa correo y contraseña.',
+  'prefs.notifications': 'Notificaciones',
+  'prefs.notificationsHelp':
+    'Me gusta, nuevos seguidores, cuando te superen en el ranking y pesquero aprobado.',
   'catch.title': 'Tu captura',
   'catch.open': 'Ver tu captura',
   'catch.edit': 'Editar captura',
@@ -1119,6 +1125,9 @@ const en: Messages = {
   'error.invalid_code': 'Wrong or expired code. Request a new one.',
   'error.same_password': 'The new password must be different from the old one.',
   'error.googleFailed': "Couldn't sign in with Google. Try again or use email and password.",
+  'prefs.notifications': 'Notifications',
+  'prefs.notificationsHelp':
+    'Likes, new followers, when someone passes you in the ranking and approved fishing spot.',
   'catch.title': 'Your catch',
   'catch.open': 'View your catch',
   'catch.edit': 'Edit catch',

@@ -14,6 +14,8 @@ export interface Profile {
   name: string;
   country: Country | null;
   plan: Plan;
+  /** Notificações ligadas (CHG-014); ausente = ligadas. */
+  notify?: boolean;
 }
 
 export type SessionStatus = 'loading' | 'signedOut' | 'signedIn';
