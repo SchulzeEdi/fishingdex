@@ -5,6 +5,7 @@ import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { getSupabase } from '@/shared/api';
+import { env } from '@/shared/config';
 
 let registeredToken: string | null = null;
 
@@ -20,12 +21,17 @@ Notifications.setNotificationHandler({
 
 export type PushResult = 'ok' | 'denied' | 'unavailable';
 
+/** Push ligado neste build (Firebase configurado). Desligado = sem permissão e sem chave no Perfil. */
+export function isPushEnabled(): boolean {
+  return env.pushEnabled;
+}
+
 /**
  * Pede a permissão (Android 13+), pega o token do Expo Push e liga o aparelho à conta (CHG-014).
  * "unavailable" = emulador ou build sem Firebase configurado (o resto do app segue normal).
  */
 export async function registerForPush(): Promise<PushResult> {
-  if (!Device.isDevice) return 'unavailable';
+  if (!env.pushEnabled || !Device.isDevice) return 'unavailable';
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'fishingdex',

@@ -30,6 +30,7 @@ import {
 } from '@/features/ads';
 import { fetchIsAdmin } from '@/features/fishery-admin';
 import {
+  isPushEnabled,
   registerForPush,
   setNotificationsEnabled,
   unregisterPush,
@@ -149,19 +150,21 @@ export function ProfileScreen() {
         <AppText variant="heading">{t('prefs.title')}</AppText>
         <LanguagePicker />
         <CurrencyPicker />
-        <ToggleRow
-          label={t('prefs.notifications')}
-          description={t('prefs.notificationsHelp')}
-          icon="message"
-          value={profile?.notify !== false}
-          onValueChange={(enabled) => {
-            if (!profile) return;
-            sessionActions.patchProfile({ notify: enabled });
-            setNotificationsEnabled(profile.id, enabled)
-              .then(() => (enabled ? registerForPush() : undefined))
-              .catch(() => sessionActions.patchProfile({ notify: !enabled }));
-          }}
-        />
+        {isPushEnabled() ? (
+          <ToggleRow
+            label={t('prefs.notifications')}
+            description={t('prefs.notificationsHelp')}
+            icon="message"
+            value={profile?.notify !== false}
+            onValueChange={(enabled) => {
+              if (!profile) return;
+              sessionActions.patchProfile({ notify: enabled });
+              setNotificationsEnabled(profile.id, enabled)
+                .then(() => (enabled ? registerForPush() : undefined))
+                .catch(() => sessionActions.patchProfile({ notify: !enabled }));
+            }}
+          />
+        ) : null}
       </View>
 
       <View style={styles.section}>
