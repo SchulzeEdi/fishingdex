@@ -14,6 +14,11 @@ export const env = {
   admobRewardedId: process.env.EXPO_PUBLIC_ADMOB_REWARDED_ID ?? '',
   /** Client ID "Web" do OAuth do Google (CHG-012). Vazio = botão "Continuar com Google" escondido. */
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
+  /**
+   * Push no aparelho (CHG-014). Só "true" depois do Firebase configurado (google-services.json no
+   * app + chave FCM no EAS); senão o app nem pede a permissão nem mostra a chave no Perfil.
+   */
+  pushEnabled: process.env.EXPO_PUBLIC_PUSH_ENABLED === 'true',
   /** DSN do Sentry (relatório de travamentos, CHG-013). Vazio = desligado. */
   sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN ?? '',
   /** Links de pagamento do plano Parceiro no Stripe (CHG-015) e portal do cliente. Vazios = sem botão. */
