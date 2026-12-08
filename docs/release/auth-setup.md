@@ -1,5 +1,10 @@
 # Autenticação: e-mail de recuperação e login com Google (CHG-012)
 
+> **Estado (2026-12-11):** e-mail de recuperação **configurado e testado** — domínio verificado no
+> Resend (região São Paulo, registros `send`, `rsend`, `resend._domainkey` e `_dmarc` na Vercel),
+> SMTP no Supabase, modelo "Reset password" com o código e **Email OTP length = 6** (o app aceita 6
+> dígitos; o padrão do Supabase estava 8). Login com Google: pendente.
+
 ## 1. SMTP próprio (Resend) — obrigatório para "Esqueci minha senha"
 
 O envio padrão do Supabase só entrega para os e-mails da equipe do projeto e tem limite baixo.
