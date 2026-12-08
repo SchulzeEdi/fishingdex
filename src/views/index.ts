@@ -8,6 +8,7 @@ export { ProfileScreen } from './profile-screen';
 export { ProScreen } from './pro-screen';
 export { RankingScreen } from './ranking-screen';
 export { RegisterCatchScreen } from './register-catch-screen';
+export { ResetPasswordScreen } from './reset-password-screen';
 export { SpeciesScreen } from './species-screen';
 export { UserScreen } from './user-screen';
 export { AdminFisheriesScreen } from './admin-fisheries-screen';

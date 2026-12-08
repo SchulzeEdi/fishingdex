@@ -14,14 +14,14 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState, type ReactNode } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { seenStore } from '@/features/dex-collection';
 import { startSession } from '@/features/session';
 import { connectBilling, disconnectBilling, reconcileSubscription } from '@/features/subscribe-pro';
 import { initAds } from '@/features/ads';
-import { sessionStore } from '@/entities/user';
+import { COUNTRIES, sessionActions, sessionStore, updateProfile } from '@/entities/user';
 import { configureSupabase, getSupabase } from '@/shared/api';
 import {
   isBackendConfigured,
@@ -35,7 +35,8 @@ import { useTheme } from '@/shared/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 configureStorage(AsyncStorage);
-configureSupabase(AsyncStorage);
+// No site, a volta do login com Google chega na URL (?code=...).
+configureSupabase(AsyncStorage, { detectSessionInUrl: Platform.OS === 'web' });
 
 // Preferências do aparelho (selo "Nova" da Dex) + login salvo no Supabase Auth.
 const hydration = Promise.all([preferencesStore.hydrate(), seenStore.hydrate(), startSession()]);
@@ -49,6 +50,14 @@ sessionStore.subscribe(() => {
   if (uid === billingUser) return;
   billingUser = uid;
   if (uid && profile) {
+    // Conta criada pelo Google chega sem país: usa a região do aparelho (dá para trocar no Perfil).
+    if (!profile.country) {
+      const region = getLocales()[0]?.regionCode;
+      const country = COUNTRIES.find((c) => c === region) ?? 'BR';
+      updateProfile(uid, { name: profile.name, country })
+        .then((updated) => sessionActions.patchProfile({ country: updated.country }))
+        .catch(() => undefined);
+    }
     // Anúncios só para quem é Free (consentimento + SDK sob demanda).
     if (profile.plan === 'free') initAds().catch(() => undefined);
     connectBilling(uid)

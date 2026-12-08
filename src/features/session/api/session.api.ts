@@ -5,8 +5,10 @@ import { fetchProfile, sessionActions, type Country } from '@/entities/user';
 import { AppError, getSupabase, toAppError } from '@/shared/api';
 import { isBackendConfigured } from '@/shared/config';
 
+import { signOutGoogle } from './google';
+
 /** Carrega perfil e capturas do usuário logado nos stores. */
-async function loadUserData(session: Session): Promise<void> {
+export async function loadUserData(session: Session): Promise<void> {
   const profile = await fetchProfile(session.user.id);
   sessionActions.signedIn(profile);
   catchActions.loading();
@@ -98,7 +100,35 @@ export async function signUp(input: {
   await loadUserData(data.session);
 }
 
+/**
+ * Esqueci a senha (CHG-012): o Supabase manda um e-mail com um código de 6 dígitos (modelo
+ * "Reset Password" com {{ .Token }}). Sem revelar se o e-mail existe.
+ */
+export async function requestPasswordReset(email: string): Promise<void> {
+  const { error } = await getSupabase().auth.resetPasswordForEmail(email.trim());
+  if (error) throw toAppError(error);
+}
+
+/** Confere o código, troca a senha e já entra na conta. */
+export async function confirmPasswordReset(
+  email: string,
+  code: string,
+  newPassword: string,
+): Promise<void> {
+  const supabase = getSupabase();
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: email.trim(),
+    token: code.trim(),
+    type: 'recovery',
+  });
+  if (error) throw toAppError(error);
+  const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+  if (updateError) throw toAppError(updateError);
+  if (data.session) await loadUserData(data.session);
+}
+
 export async function signOut(): Promise<void> {
+  await signOutGoogle();
   await getSupabase().auth.signOut();
   sessionActions.signedOut();
   catchActions.clear();
