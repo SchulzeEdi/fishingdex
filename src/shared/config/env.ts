@@ -12,6 +12,8 @@ export const env = {
   admobRewardedId: process.env.EXPO_PUBLIC_ADMOB_REWARDED_ID ?? '',
   /** Client ID "Web" do OAuth do Google (CHG-012). Vazio = botão "Continuar com Google" escondido. */
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
+  /** DSN do Sentry (relatório de travamentos, CHG-013). Vazio = desligado. */
+  sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN ?? '',
 };
 
 export function isBackendConfigured(): boolean {

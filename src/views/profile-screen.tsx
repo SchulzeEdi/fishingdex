@@ -10,7 +10,7 @@ import {
   useMyCatches,
 } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
-import { usePlan, useProfile } from '@/entities/user';
+import { sessionActions, usePlan, useProfile } from '@/entities/user';
 import { unlockedSpeciesIds } from '@/features/dex-collection';
 import {
   PlanBadge,
@@ -29,6 +29,11 @@ import {
   usePrivacyOptionsRequired,
 } from '@/features/ads';
 import { fetchIsAdmin } from '@/features/fishery-admin';
+import {
+  registerForPush,
+  setNotificationsEnabled,
+  unregisterPush,
+} from '@/features/push-notifications';
 import { deleteAccount, signOut } from '@/features/session';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
@@ -40,6 +45,7 @@ import {
   EmptyState,
   Flag,
   Screen,
+  ToggleRow,
   radius,
   spacing,
   useTheme,
@@ -143,6 +149,19 @@ export function ProfileScreen() {
         <AppText variant="heading">{t('prefs.title')}</AppText>
         <LanguagePicker />
         <CurrencyPicker />
+        <ToggleRow
+          label={t('prefs.notifications')}
+          description={t('prefs.notificationsHelp')}
+          icon="message"
+          value={profile?.notify !== false}
+          onValueChange={(enabled) => {
+            if (!profile) return;
+            sessionActions.patchProfile({ notify: enabled });
+            setNotificationsEnabled(profile.id, enabled)
+              .then(() => (enabled ? registerForPush() : undefined))
+              .catch(() => sessionActions.patchProfile({ notify: !enabled }));
+          }}
+        />
       </View>
 
       <View style={styles.section}>
@@ -218,7 +237,12 @@ export function ProfileScreen() {
           variant="secondary"
           block
           loading={busy === 'signOut'}
-          onPress={() => run('signOut', signOut)}
+          onPress={() =>
+            run('signOut', async () => {
+              await unregisterPush().catch(() => undefined);
+              await signOut();
+            })
+          }
         />
         {isPro && isRealBillingEnabled() ? (
           <Button

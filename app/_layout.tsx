@@ -1,11 +1,12 @@
 import { Stack } from 'expo-router';
 
-import { AppProviders } from '@/app-init';
+import { AppProviders, useNotificationNavigation, withMonitoring } from '@/app-init';
 import { useTheme } from '@/shared/ui';
 
 // Roteamento fino (Expo Router). Inicialização em src/app-init; telas em src/views (FSD).
 function RootStack() {
   const { colors } = useTheme();
+  useNotificationNavigation();
   return (
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
@@ -34,10 +35,12 @@ function RootStack() {
   );
 }
 
-export default function RootLayout() {
+function RootLayout() {
   return (
     <AppProviders>
       <RootStack />
     </AppProviders>
   );
 }
+
+export default withMonitoring(RootLayout);

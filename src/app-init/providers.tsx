@@ -9,6 +9,7 @@ import { Sora_600SemiBold } from '@expo-google-fonts/sora/600SemiBold';
 import { Sora_700Bold } from '@expo-google-fonts/sora/700Bold';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts } from 'expo-font';
+import { useRouter, type Href } from 'expo-router';
 import { getLocales } from 'expo-localization';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -21,7 +22,18 @@ import { seenStore } from '@/features/dex-collection';
 import { startSession } from '@/features/session';
 import { connectBilling, disconnectBilling, reconcileSubscription } from '@/features/subscribe-pro';
 import { initAds } from '@/features/ads';
-import { COUNTRIES, sessionActions, sessionStore, updateProfile } from '@/entities/user';
+import {
+  onNotificationOpen,
+  registerForPush,
+  syncNotificationLocale,
+} from '@/features/push-notifications';
+import {
+  COUNTRIES,
+  sessionActions,
+  sessionStore,
+  updateProfile,
+  useProfile,
+} from '@/entities/user';
 import { configureSupabase, getSupabase } from '@/shared/api';
 import {
   isBackendConfigured,
@@ -58,6 +70,8 @@ sessionStore.subscribe(() => {
         .then((updated) => sessionActions.patchProfile({ country: updated.country }))
         .catch(() => undefined);
     }
+    // Notificações (CHG-014): pede a permissão e liga o aparelho à conta.
+    if (profile.notify !== false) registerForPush().catch(() => undefined);
     // Anúncios só para quem é Free (consentimento + SDK sob demanda).
     if (profile.plan === 'free') initAds().catch(() => undefined);
     connectBilling(uid)
@@ -107,6 +121,12 @@ export function AppProviders({ children }: { children: ReactNode }) {
     hydration.finally(() => setHydrated(true));
   }, []);
 
+  // Idioma das notificações acompanha o do app.
+  const profileId = useProfile()?.id;
+  useEffect(() => {
+    if (profileId) syncNotificationLocale(profileId, locale).catch(() => undefined);
+  }, [profileId, locale]);
+
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(colors.background).catch(() => undefined);
   }, [colors.background]);
@@ -125,4 +145,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
       </I18nProvider>
     </SafeAreaProvider>
   );
+}
+
+/** Notificação tocada abre a tela dela (captura curtida, perfil de quem seguiu, ranking...). */
+export function useNotificationNavigation(): void {
+  const router = useRouter();
+  useEffect(() => onNotificationOpen((url) => router.push(url as Href)), [router]);
 }
