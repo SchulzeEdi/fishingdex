@@ -17,6 +17,8 @@ function RootStack() {
       />
       <Stack.Screen name="species/[id]" />
       <Stack.Screen name="catch/[id]" />
+      <Stack.Screen name="u/[id]" />
+      <Stack.Screen name="admin-catches" />
       <Stack.Screen name="auth" />
       <Stack.Screen name="profile-edit" />
       <Stack.Screen

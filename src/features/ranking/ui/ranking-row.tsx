@@ -1,7 +1,17 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n';
-import { AppText, Flag, Photo, Skeleton, fonts, radius, spacing, textStyles, useTheme } from '@/shared/ui';
+import {
+  AppText,
+  Flag,
+  Photo,
+  Skeleton,
+  fonts,
+  radius,
+  spacing,
+  textStyles,
+  useTheme,
+} from '@/shared/ui';
 
 interface RankingRowProps {
   position: number;
@@ -12,15 +22,29 @@ interface RankingRowProps {
   photoUri?: string | null;
   /** Posição do usuário, fixa no fim da lista (contorno primary). */
   isMe?: boolean;
+  /** Toque abre o perfil do pescador. */
+  onPress?: () => void;
 }
 
 /** Linha do ranking a partir do 4º. Tamanho em highlight-ink (highlight como texto dá 2,4:1). */
-export function RankingRow({ position, name, country, speciesName, sizeLabel, photoUri, isMe }: RankingRowProps) {
+export function RankingRow({
+  position,
+  name,
+  country,
+  speciesName,
+  sizeLabel,
+  photoUri,
+  isMe,
+  onPress,
+}: RankingRowProps) {
   const { colors } = useTheme();
   const { t } = useI18n();
   return (
-    <View
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
       accessible
+      accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={`${t('ranking.position', { n: position })}: ${name}, ${speciesName}, ${sizeLabel}`}
       style={[
         styles.row,
@@ -53,7 +77,7 @@ export function RankingRow({ position, name, country, speciesName, sizeLabel, ph
       <AppText tabular style={[styles.size, { color: colors.highlightInk }]}>
         {sizeLabel}
       </AppText>
-    </View>
+    </Pressable>
   );
 }
 
@@ -87,10 +111,21 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: spacing.sm,
   },
-  pos: { width: 28, textAlign: 'center', fontFamily: fonts.display700, fontSize: 20, lineHeight: 24 },
+  pos: {
+    width: 28,
+    textAlign: 'center',
+    fontFamily: fonts.display700,
+    fontSize: 20,
+    lineHeight: 24,
+  },
   thumb: { width: 44, height: 44 },
   who: { flex: 1, minWidth: 0 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  name: { fontFamily: textStyles.bodyStrong.fontFamily, fontSize: 15, lineHeight: 20, flexShrink: 1 },
+  name: {
+    fontFamily: textStyles.bodyStrong.fontFamily,
+    fontSize: 15,
+    lineHeight: 20,
+    flexShrink: 1,
+  },
   size: { fontFamily: fonts.display700, fontSize: 18, lineHeight: 24 },
 });

@@ -324,6 +324,8 @@ export function RegisterCatchScreen({
         });
       } else if (code === 'free_limit_reached') {
         setLimitReached(true);
+      } else if (code === 'banned') {
+        Alert.alert(t('catch.register'), t('register.banned'));
       } else {
         Alert.alert(
           t('error.offlineTitle'),

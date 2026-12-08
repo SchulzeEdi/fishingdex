@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import {
@@ -25,7 +25,15 @@ import {
   type Translate,
 } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
-import { EmptyState, Screen, ScreenHeader, columnStyle, spacing, useTheme } from '@/shared/ui';
+import {
+  EmptyState,
+  Screen,
+  ScreenHeader,
+  SegmentedControl,
+  columnStyle,
+  spacing,
+  useTheme,
+} from '@/shared/ui';
 
 import { TAB_BAR_SPACE } from './layout';
 
@@ -61,7 +69,12 @@ export function FeedScreen() {
   const plan = usePlan();
   const profile = useProfile();
   const canSee = canViewSocial(plan);
-  const feed = useAsync(() => fetchFeed(), `feed:${profile?.id}`, canSee);
+  const [scope, setScope] = useState<'all' | 'following'>('all');
+  const feed = useAsync(
+    () => fetchFeed({ following: scope === 'following' }),
+    `feed:${profile?.id}:${scope}`,
+    canSee,
+  );
   const top = useAsync(() => fetchRanking({ period: 'month' }, 3), `top:${profile?.id}`, canSee);
   const { refresh: refreshFeed } = feed;
   const { refresh: refreshTop } = top;
@@ -127,12 +140,30 @@ export function FeedScreen() {
           )
         }
         openLabel={item.userId === profile?.id ? t('catch.open') : undefined}
+        onOpenAuthor={() => router.push(`/u/${item.userId}`)}
+        authorLabel={t('user.openProfile', { name: item.authorName })}
         onReport={item.userId === profile?.id ? undefined : () => report(item)}
       />
     );
   };
 
-  const header = <ScreenHeader title={t('feed.title')} subtitle={t('feed.subtitle')} />;
+  const header = (
+    <View style={styles.header}>
+      <ScreenHeader title={t('feed.title')} subtitle={t('feed.subtitle')} />
+      {canSee ? (
+        <SegmentedControl
+          accessibilityLabel={t('feed.title')}
+          stretch
+          value={scope}
+          onChange={setScope}
+          options={[
+            { value: 'all', label: t('feed.community') },
+            { value: 'following', label: t('feed.followingTab') },
+          ]}
+        />
+      ) : null}
+    </View>
+  );
 
   // Free vê anúncio nativo no meio do feed (modelo híbrido); Pro não.
   const items = withAdSlots(feed.data ?? [], (i) => i.id, {
@@ -178,6 +209,12 @@ export function FeedScreen() {
               actionVariant="secondary"
               onAction={feed.refresh}
             />
+          ) : scope === 'following' ? (
+            <EmptyState
+              icon="user"
+              title={t('feed.followingEmptyTitle')}
+              message={t('feed.followingEmptyMessage')}
+            />
           ) : (
             <EmptyState
               icon="camera"
@@ -204,4 +241,5 @@ const styles = StyleSheet.create({
   padded: { paddingHorizontal: spacing.lg },
   fill: { flex: 1 },
   list: { gap: spacing.md },
+  header: { gap: spacing.md },
 });

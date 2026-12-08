@@ -189,13 +189,29 @@ export function ProfileScreen() {
           block
           onPress={() => router.push('/my-fisheries')}
         />
-        {admin.data ? (
+        {profile?.id ? (
           <Button
-            label={t('admin.title')}
+            label={t('user.myPublic')}
             variant="secondary"
             block
-            onPress={() => router.push('/admin-fisheries')}
+            onPress={() => router.push(`/u/${profile.id}`)}
           />
+        ) : null}
+        {admin.data ? (
+          <>
+            <Button
+              label={t('admin.title')}
+              variant="secondary"
+              block
+              onPress={() => router.push('/admin-fisheries')}
+            />
+            <Button
+              label={t('moderation.title')}
+              variant="secondary"
+              block
+              onPress={() => router.push('/admin-catches')}
+            />
+          </>
         ) : null}
         <Button
           label={t('auth.signOut')}

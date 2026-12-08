@@ -43,6 +43,10 @@ interface CatchCardProps {
   onOpenSpecies?: () => void;
   /** Rótulo da seta (padrão "Ver espécie"; na própria captura, "Ver sua captura"). */
   openLabel?: string;
+  /** Tocar no autor (avatar/nome) abre o perfil público. */
+  onOpenAuthor?: () => void;
+  /** Rótulo de acessibilidade do toque no autor. */
+  authorLabel?: string;
   /** Denunciar (capturas de outros pescadores — moderação). */
   onReport?: () => void;
   /** Selo sobre a foto (ex.: "2º no ranking"). */
@@ -64,6 +68,8 @@ export function CatchCard({
   onToggleLike,
   onOpenSpecies,
   openLabel,
+  onOpenAuthor,
+  authorLabel,
   onReport,
   rankTag,
 }: CatchCardProps) {
@@ -84,7 +90,13 @@ export function CatchCard({
 
   return (
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <View style={styles.head}>
+      <Pressable
+        style={styles.head}
+        onPress={onOpenAuthor}
+        disabled={!onOpenAuthor}
+        accessibilityRole={onOpenAuthor ? 'link' : undefined}
+        accessibilityLabel={onOpenAuthor ? authorLabel : undefined}
+      >
         <Avatar name={avatarName ?? authorName} />
         <View style={styles.who}>
           <View style={styles.nameRow}>
@@ -97,7 +109,7 @@ export function CatchCard({
             {meta}
           </AppText>
         </View>
-      </View>
+      </Pressable>
 
       <Photo
         uri={photoUri}
