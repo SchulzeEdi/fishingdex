@@ -1,12 +1,14 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Linking, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { COUNTRIES, type Country } from '@/entities/user';
 import {
+  isAppleSignInAvailable,
   isGoogleSignInEnabled,
   signIn,
+  signInWithApple,
   signInWithGoogle,
   signUp,
   validateCredentials,
@@ -76,6 +78,22 @@ export function AuthScreen({ deviceRegion }: { deviceRegion?: string | null }) {
   const [googleBusy, setGoogleBusy] = useState(false);
   const configured = isBackendConfigured();
   const google = configured && isGoogleSignInEnabled();
+  const [apple, setApple] = useState(false);
+  useEffect(() => {
+    if (configured) isAppleSignInAvailable().then(setApple, () => setApple(false));
+  }, [configured]);
+
+  const continueWithApple = async () => {
+    setGoogleBusy(true);
+    setFormError(null);
+    try {
+      await signInWithApple();
+    } catch (e) {
+      setFormError(t(toAppError(e).code === 'network' ? 'error.network' : 'error.appleFailed'));
+    } finally {
+      setGoogleBusy(false);
+    }
+  };
 
   const continueWithGoogle = async () => {
     setGoogleBusy(true);
@@ -147,6 +165,23 @@ export function AuthScreen({ deviceRegion }: { deviceRegion?: string | null }) {
             {mode === 'signUp' ? t('auth.signUpTitle') : t('auth.signInTitle')}
           </AppText>
 
+          {apple ? (
+            <Pressable
+              onPress={() => void continueWithApple()}
+              disabled={googleBusy}
+              accessibilityRole="button"
+              accessibilityLabel={t('auth.apple')}
+              style={({ pressed }) => [
+                styles.google,
+                styles.apple,
+                (pressed || googleBusy) && styles.pressed,
+              ]}
+            >
+              <AppText variant="bodyStrong" style={styles.appleText}>
+                {t('auth.apple')}
+              </AppText>
+            </Pressable>
+          ) : null}
           {google ? (
             <>
               <Pressable
@@ -328,6 +363,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   pressed: { opacity: 0.7 },
+  apple: { backgroundColor: '#000000', borderColor: '#000000' },
+  appleText: { color: '#ffffff' },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   orLine: { flex: 1, height: 1 },
   forgot: { alignSelf: 'flex-end', marginTop: -spacing.sm },
