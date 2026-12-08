@@ -16,6 +16,7 @@ export type AppErrorCode =
   | 'invalid_email'
   | 'rate_limited'
   | 'not_authenticated'
+  | 'banned'
   | 'network'
   | 'unknown';
 
@@ -28,6 +29,7 @@ const KNOWN: readonly AppErrorCode[] = [
   'free_limit_reached',
   'pro_required',
   'not_authenticated',
+  'banned',
 ];
 
 export class AppError extends Error {

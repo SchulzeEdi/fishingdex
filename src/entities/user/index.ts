@@ -13,3 +13,9 @@ export {
   type SessionStatus,
 } from './model/session-store';
 export { fetchProfile, updateProfile } from './api/profile.api';
+export {
+  fetchPublicProfile,
+  setBlocked,
+  setFollowing,
+  type PublicProfile,
+} from './api/public-profile.api';

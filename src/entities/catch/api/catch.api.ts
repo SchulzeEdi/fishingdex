@@ -100,13 +100,18 @@ export interface FeedItem extends CommunityCatch {
   liked: boolean;
 }
 
-/** Feed da comunidade (Pro). O servidor já esconde quem é Free e o lugar dos privados. */
+/**
+ * Feed da comunidade. O servidor já esconde quem é Free, banidos, bloqueados e o lugar dos
+ * privados. `following` = só de quem você segue (e as suas); `authorId` = capturas de um pescador.
+ */
 export async function fetchFeed(
-  opts: { before?: string; limit?: number } = {},
+  opts: { before?: string; limit?: number; following?: boolean; authorId?: string } = {},
 ): Promise<FeedItem[]> {
   const { data, error } = await getSupabase().rpc('get_feed', {
     p_limit: opts.limit ?? 30,
     p_before: opts.before ?? null,
+    p_following: opts.following ?? false,
+    p_author: opts.authorId ?? null,
   });
   if (error) throw toAppError(error);
   return ((data ?? []) as FeedRow[]).map((r) => ({

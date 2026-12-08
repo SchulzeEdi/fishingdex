@@ -73,7 +73,11 @@ export function RankingScreen() {
     sizeLabel: formatSize(locale, r.sizeCm),
   }));
   // Free: um anúncio nativo depois do 5º colocado e depois a cada 10 (Pro sem anúncios).
-  const rest = withAdSlots(rows.slice(3), (r) => r.id, { every: 10, firstAt: 2, enabled: showsAds(plan) });
+  const rest = withAdSlots(rows.slice(3), (r) => r.id, {
+    every: 10,
+    firstAt: 2,
+    enabled: showsAds(plan),
+  });
 
   const renderRow = (r: LeaderboardRow) => (
     <RankingRow
@@ -84,6 +88,7 @@ export function RankingScreen() {
       sizeLabel={formatSize(locale, r.sizeCm)}
       photoUri={r.photoUrl}
       isMe={r.userId === profile?.id}
+      onPress={() => router.push(`/u/${r.userId}`)}
     />
   );
 
@@ -102,10 +107,23 @@ export function RankingScreen() {
             { value: 'all', label: t('ranking.periodAll') },
           ]}
         />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-          <FilterChip label={t('ranking.global')} selected={!country} onPress={() => setCountry(undefined)} />
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.chips}
+        >
+          <FilterChip
+            label={t('ranking.global')}
+            selected={!country}
+            onPress={() => setCountry(undefined)}
+          />
           {COUNTRIES.map((c) => (
-            <FilterChip key={c} label={t(`country.${c}`)} selected={country === c} onPress={() => setCountry(c)} />
+            <FilterChip
+              key={c}
+              label={t(`country.${c}`)}
+              selected={country === c}
+              onPress={() => setCountry(c)}
+            />
           ))}
         </ScrollView>
       </View>
