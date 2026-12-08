@@ -103,7 +103,7 @@
 | DT-09 | SMTP próprio (confirmação de cadastro, esqueci a senha) | SPRINT-007 | alta |
 | DT-10 | ✅ Seguir pescadores — feito no CHG-011 (perfil público + aba Seguindo) | SPRINT-007 | — |
 | DT-11 | Login com Google ✅ no código (CHG-012; falta configurar OAuth); Apple quando houver app iOS | SPRINT-007 | media |
-| DT-12 | Checkout automático do plano Parceiro (Stripe/Pix, ADR-0004); hoje ativação manual pelo admin | CHG-006 | baixa |
+| DT-12 | ✅ Checkout automático do Parceiro (Stripe) — feito no CHG-015; falta configurar a conta | CHG-006 | — |
 | DT-13 | ✅ Ranking por pesqueiro (captura marcada no pesqueiro) — feito no CHG-007 | CHG-006 | — |
 
 ## Deploys
@@ -129,6 +129,7 @@
 | CHG-012 | PRD (conta) + ADR-0003 | Esqueci minha senha (código de 6 dígitos) e Continuar com Google (Android nativo, site OAuth) | dependência @react-native-google-signin, SMTP próprio + OAuth do Google (docs/release/auth-setup.md), build novo. Ver `spec/changes/CHG-012-*.md` |
 | CHG-013 | constitution (observabilidade) + Privacidade | Relatório de travamentos (Sentry), ligado só com DSN no build | @sentry/react-native, build novo. Ver `spec/changes/CHG-013-*.md` |
 | CHG-014 | PRD (engajamento) + modelo de dados + Privacidade | Notificações push: curtida, seguidor, passou no ranking, pesqueiro aprovado; liga/desliga no Perfil | migration `push_notifications` (pg_net → Expo Push), expo-notifications, FCM (docs/release/push-e-travamentos.md), build novo. Ver `spec/changes/CHG-014-*.md` |
+| CHG-015 | CHG-006 + monetização B2B + ADR-0004 | Plano Parceiro assinado pelo site (Stripe) e ativado/renovado sozinho pelo webhook | migration `partner_billing`, função `stripe-webhook`, links públicos (docs/release/parceiro-stripe.md). Ver `spec/changes/CHG-015-*.md` |
 | CHG-007 | PRD-V1-01 (RF-6, D-6) + CHG-006 | Ranking por pesqueiro (captura marcada no pesqueiro, benefício do Parceiro) + denúncia de pesqueiro (UGC) + links legais em fishingdex.app | Migration `fishery_ranking_reports`; seletor de pesqueiro no registro. Ver `spec/changes/CHG-007-*.md` |
 | CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |

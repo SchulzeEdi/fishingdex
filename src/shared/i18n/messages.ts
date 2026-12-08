@@ -184,6 +184,15 @@ const pt = {
   'prefs.notifications': 'Notificações',
   'prefs.notificationsHelp':
     'Curtidas, novos seguidores, quando passarem você no ranking e pesqueiro aprovado.',
+  'partner.subscribeOnWeb':
+    'Para virar Parceiro, entre em fishingdex.app pelo navegador com esta conta e abra Meu pesqueiro.',
+  'partner.offer':
+    'Plano Parceiro: topo da busca, selo, preços, estrutura, mais fotos e ranking do pesqueiro.',
+  'partner.monthly': 'Assinar mensal',
+  'partner.yearly': 'Assinar anual',
+  'partner.activationNote':
+    'Pagamento seguro pelo Stripe. O plano ativa sozinho em instantes e renova automaticamente; cancele quando quiser.',
+  'partner.manage': 'Gerenciar assinatura do Parceiro',
   'catch.title': 'Sua captura',
   'catch.open': 'Ver sua captura',
   'catch.edit': 'Editar captura',
@@ -657,6 +666,15 @@ const es: Messages = {
   'prefs.notifications': 'Notificaciones',
   'prefs.notificationsHelp':
     'Me gusta, nuevos seguidores, cuando te superen en el ranking y pesquero aprobado.',
+  'partner.subscribeOnWeb':
+    'Para ser Socio, entra en fishingdex.app desde el navegador con esta cuenta y abre Mi pesquero.',
+  'partner.offer':
+    'Plan Socio: arriba en la búsqueda, sello, precios, estructura, más fotos y ranking del pesquero.',
+  'partner.monthly': 'Suscribir mensual',
+  'partner.yearly': 'Suscribir anual',
+  'partner.activationNote':
+    'Pago seguro con Stripe. El plan se activa solo en instantes y se renueva automáticamente; cancela cuando quieras.',
+  'partner.manage': 'Administrar suscripción de Socio',
   'catch.title': 'Tu captura',
   'catch.open': 'Ver tu captura',
   'catch.edit': 'Editar captura',
@@ -1128,6 +1146,15 @@ const en: Messages = {
   'prefs.notifications': 'Notifications',
   'prefs.notificationsHelp':
     'Likes, new followers, when someone passes you in the ranking and approved fishing spot.',
+  'partner.subscribeOnWeb':
+    'To become a Partner, open fishingdex.app in a browser with this account and go to My fishing spot.',
+  'partner.offer':
+    'Partner plan: top of search, badge, prices, amenities, more photos and the spot ranking.',
+  'partner.monthly': 'Subscribe monthly',
+  'partner.yearly': 'Subscribe yearly',
+  'partner.activationNote':
+    'Secure payment by Stripe. The plan turns on by itself in moments and renews automatically; cancel anytime.',
+  'partner.manage': 'Manage Partner subscription',
   'catch.title': 'Your catch',
   'catch.open': 'View your catch',
   'catch.edit': 'Edit catch',
