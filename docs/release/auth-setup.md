@@ -3,7 +3,11 @@
 > **Estado (2026-12-11):** e-mail de recuperação **configurado e testado** — domínio verificado no
 > Resend (região São Paulo, registros `send`, `rsend`, `resend._domainkey` e `_dmarc` na Vercel),
 > SMTP no Supabase, modelo "Reset password" com o código e **Email OTP length = 6** (o app aceita 6
-> dígitos; o padrão do Supabase estava 8). Login com Google: pendente.
+> dígitos; o padrão do Supabase estava 8). **Login com Google configurado (2026-12-08):** tela de
+> consentimento publicada (em produção), 3 clientes OAuth (Web + Android com o SHA-1 da Play e o do
+> upload do EAS), provedor Google ligado no Supabase, ID da Web no `eas.json` e na Vercel. O botão
+> aparece no app a partir do build 15. O JSON do cliente fica fora do repo em
+> `C:/Users/edibo/.secrets/fishingdex/`.
 
 ## 1. SMTP próprio (Resend) — obrigatório para "Esqueci minha senha"
 
@@ -49,8 +53,8 @@ Assunto: `Seu código do fishingdex: {{ .Token }}`
 
 - Enable; Client ID = o da Web; Client Secret = o da Web (colado pelo dono da conta);
 - **Authorized Client IDs**: o ID da Web (o app Android usa o ID da Web como audiência do token).
-- Authentication › URL Configuration: Site URL `https://fishingdex.app`; Redirect URLs
-  `https://fishingdex.app/auth` e `https://fishingdex.app/**`.
+- Authentication › URL Configuration: Site URL continua `fishingdex://` (o app); Redirect URLs
+  `fishingdex://**` e `https://fishingdex.app/**` (cobre o `/auth` do site).
 
 ### App e site
 

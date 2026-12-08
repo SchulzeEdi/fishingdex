@@ -13,7 +13,8 @@
         "EXPO_PUBLIC_SUPABASE_URL": "https://mfikwhzvkwdthfraghad.supabase.co",
         "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_UTpgC3w-TOQd4rTbW0MYNw_wS92kGMg",
         "ADMOB_ANDROID_APP_ID": "ca-app-pub-3513684454002325~4538027606",
-        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "35808648924-ae6o28usdpt5rmgtobsitqqn71pg540i.apps.googleusercontent.com"
       }
     },
     "production": {
@@ -29,7 +30,8 @@
         "EXPO_PUBLIC_ADMOB_BANNER_ID": "ca-app-pub-3513684454002325/6055957551",
         "EXPO_PUBLIC_ADMOB_REWARDED_ID": "ca-app-pub-3513684454002325/3990186515",
         "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_CIcmNqRqsXllnDCeOTcanLmCeWj",
-        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "35808648924-ae6o28usdpt5rmgtobsitqqn71pg540i.apps.googleusercontent.com"
       }
     }
   },
