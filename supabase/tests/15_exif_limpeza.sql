@@ -14,6 +14,18 @@ do $$ begin
   ), 'gatilho objects_strip_exif existe';
   assert not has_function_privilege('authenticated', 'public.request_exif_strip()', 'execute'),
     'o app não chama a função do gatilho direto';
+  assert not has_function_privilege('anon', 'public.request_exif_strip()', 'execute');
+  -- security definer (lê o Vault e chama o pg_net como dono) com search_path vazio (sem sequestro
+  -- de nomes por objetos criados em outro schema)
+  assert (select p.prosecdef from pg_proc p where p.oid = 'public.request_exif_strip()'::regprocedure),
+    'função do gatilho é security definer';
+  assert (select p.proconfig @> array['search_path=""']
+          from pg_proc p where p.oid = 'public.request_exif_strip()'::regprocedure),
+    'função do gatilho fixa search_path vazio: ' || coalesce((select p.proconfig::text from pg_proc p
+      where p.oid = 'public.request_exif_strip()'::regprocedure), 'null');
+  assert (select pg_get_triggerdef(t.oid) from pg_trigger t
+          where t.tgrelid = 'storage.objects'::regclass and t.tgname = 'objects_strip_exif')
+         like '%AFTER INSERT ON storage.objects%', 'gatilho só de AFTER INSERT';
 end $$;
 
 -- ===================== Sem pg_net nem Vault: a foto é gravada normalmente =====================
@@ -96,10 +108,23 @@ do $$ begin
   assert (select count(*) from net.calls) = 2, 'outro bucket não passa pela limpeza';
 end $$;
 
--- ===================== Regravação da limpeza (upsert = UPDATE): não chama de novo (sem loop) =====================
-update storage.objects set name = name where name like '%/p-captura.jpg';
+-- ===================== Regravação da limpeza pelo caminho do storage-api: não chama de novo (sem loop) =====================
+-- O storage-api regrava (upload com upsert) com INSERT ... ON CONFLICT (bucket_id, name) DO UPDATE
+-- sobre o índice único de (bucket_id, name). O shim não tem esse índice: criado aqui, desfeito no rollback.
+create unique index objects_bucket_name_teste on storage.objects (bucket_id, name);
+insert into storage.objects (bucket_id, name) values ('catch-photos', :'u' || '/p-captura.jpg')
+on conflict (bucket_id, name) do update set name = excluded.name;
 do $$ begin
-  assert (select count(*) from net.calls) = 2, 'a regravação não dispara outra limpeza';
+  assert (select count(*) from storage.objects where name like '%/p-captura.jpg') = 1, 'regravou a mesma linha';
+  assert (select count(*) from net.calls) = 2, 'o upsert da regravação não dispara outra limpeza';
+end $$;
+
+-- ===================== O mesmo upsert num caminho novo (foto nova) chama =====================
+insert into storage.objects (bucket_id, name) values ('catch-photos', :'u' || '/p-upsert-nova.jpg')
+on conflict (bucket_id, name) do update set name = excluded.name;
+do $$ begin
+  assert (select count(*) from net.calls) = 3, 'upsert que insere de verdade passa pela limpeza';
+  assert exists (select 1 from net.calls where body ->> 'name' like '%/p-upsert-nova.jpg');
 end $$;
 
 -- ===================== pg_net com erro: a foto é gravada mesmo assim =====================
@@ -111,7 +136,7 @@ insert into storage.objects (bucket_id, name) values ('catch-photos', :'u' || '/
 reset role;
 do $$ begin
   assert exists (select 1 from storage.objects where name like '%/p-com-erro.jpg'), 'erro no pg_net não barra o envio';
-  assert (select count(*) from net.calls) = 2;
+  assert (select count(*) from net.calls) = 3;
 end $$;
 
 rollback;

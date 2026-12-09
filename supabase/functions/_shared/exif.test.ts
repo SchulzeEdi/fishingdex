@@ -22,7 +22,7 @@ import {
 
 type Part = Uint8Array | number[];
 const concat = (...parts: Part[]): Uint8Array =>
-  Uint8Array.from(parts.flatMap((part) => Array.from(part)));
+  Uint8Array.from(Buffer.concat(parts.map((part) => Uint8Array.from(part))));
 const ascii = (text: string) => Uint8Array.from(text, (c) => c.charCodeAt(0));
 const b64 = (text: string) => new Uint8Array(Buffer.from(text, 'base64'));
 const hex = (b: Uint8Array) => Buffer.from(b).toString('hex');
@@ -561,6 +561,101 @@ describe('stripImageMetadata: HEIC', () => {
       format: 'heic',
       reason: 'heic_item_reference',
     });
+  });
+});
+
+// ------------------------------------------------------------------------------------------------
+// HEIC hostil: a limpeza tem custo linear e termina rápido (a função roda a cada foto enviada)
+// ------------------------------------------------------------------------------------------------
+
+const HEIC_FTYP = box('ftyp', ascii('heic'), u32(0), ascii('mif1'), ascii('heic'));
+const exifInfe = (id: number) => fullBox('infe', 2, u16(id), u16(0), ascii('Exif'), [0]);
+const MB4 = 4 * 1024 * 1024;
+
+/** Mede o tempo só da limpeza (a montagem do arquivo fica de fora). */
+function timed(file: Uint8Array): { result: StripResult; ms: number } {
+  const t0 = performance.now();
+  const result = stripImageMetadata(file);
+  return { result, ms: performance.now() - t0 };
+}
+
+describe('stripImageMetadata: HEIC hostil termina rápido', () => {
+  it('iloc com tamanhos 0 e 300 mil itens de 65535 trechos vazios (3 MB) não prende a CPU', () => {
+    const n = 300_000;
+    const items = new Uint8Array(n * 10); // iloc v2: item_ID(4) método(2) data_ref(2) trechos(2)
+    const dv = new DataView(items.buffer);
+    for (let k = 0; k < n; k++) {
+      dv.setUint32(k * 10, 1000 + k);
+      dv.setUint16(k * 10 + 8, 0xffff);
+    }
+    const iloc = fullBox('iloc', 2, [0x00, 0x00], u32(n), items);
+    const file = concat(HEIC_FTYP, fullBox('meta', 0, fullBox('iinf', 0, u16(1), exifInfe(2)), iloc));
+    expect(file.length).toBeGreaterThan(3_000_000);
+
+    const { result, ms } = timed(file);
+
+    // o Exif declarado não tem bytes no iloc: nada a zerar
+    expect(result).toEqual({ status: 'clean', format: 'heic' });
+    expect(ms).toBeLessThan(200);
+  });
+
+  it('tamanho de campo do iloc fora de 0/4/8 é recusado', () => {
+    const iloc = fullBox('iloc', 1, [0x22, 0x00], u16(1), u16(2), u16(0), u16(0), u16(0));
+    const file = concat(HEIC_FTYP, fullBox('meta', 0, fullBox('iinf', 0, u16(1), exifInfe(2)), iloc));
+    expect(stripImageMetadata(file)).toMatchObject({ status: 'unsupported', reason: 'heic_iloc_size' });
+  });
+
+  /** N itens Exif, cada um com 1 trecho cobrindo os 4 MB do mdat. */
+  function manyExifItems(count: number, extentsPerItem = 1, length = MB4): Uint8Array {
+    const payload = new Uint8Array(MB4).fill(0xab);
+    const infes = Array.from({ length: count }, (_, k) => exifInfe(k + 2));
+    const meta = (offset: number) => {
+      const extent = concat(u32(offset), u32(length));
+      const locs = Array.from({ length: count }, (_, k) =>
+        concat(u16(k + 2), u16(0), u16(0), u16(extentsPerItem), ...Array.from({ length: extentsPerItem }, () => extent)),
+      );
+      return fullBox(
+        'meta',
+        0,
+        fullBox('iinf', 0, u16(count), ...infes),
+        fullBox('iloc', 1, [0x44, 0x00], u16(count), ...locs),
+      );
+    };
+    const at = HEIC_FTYP.length + meta(0).length + 8;
+    return concat(HEIC_FTYP, meta(at), box('mdat', payload));
+  }
+
+  it('2000 itens Exif apontando para os mesmos 4 MB: recusa sem reler o arquivo', () => {
+    const { result, ms } = timed(manyExifItems(2000));
+    expect(result).toMatchObject({ status: 'unsupported', reason: 'heic_extents_too_large' });
+    expect(ms).toBeLessThan(200);
+  });
+
+  it('2000 itens Exif com trechos pequenos: recusa no 65º trecho', () => {
+    const { result, ms } = timed(manyExifItems(2000, 1, 16));
+    expect(result).toMatchObject({ status: 'unsupported', reason: 'heic_too_many_extents' });
+    expect(ms).toBeLessThan(200);
+  });
+
+  it('um item Exif com mais de 64 trechos é recusado', () => {
+    const { result, ms } = timed(manyExifItems(1, 65, 16));
+    expect(result).toMatchObject({ status: 'unsupported', reason: 'heic_too_many_extents' });
+    expect(ms).toBeLessThan(200);
+  });
+
+  it('trechos que somados passam do tamanho do arquivo são recusados', () => {
+    const { result, ms } = timed(manyExifItems(2));
+    expect(result).toMatchObject({ status: 'unsupported', reason: 'heic_extents_too_large' });
+    expect(ms).toBeLessThan(200);
+  });
+
+  it('Exif legítimo de 4 MB é zerado numa passada', () => {
+    const file = manyExifItems(1);
+    const { result, ms } = timed(file);
+    const out = stripped(result);
+    expect(out.length).toBe(file.length);
+    expect(out.subarray(file.length - MB4).every((v) => v === 0)).toBe(true);
+    expect(ms).toBeLessThan(200);
   });
 });
 

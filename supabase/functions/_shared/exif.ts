@@ -490,7 +490,15 @@ interface Extent {
   length: number;
 }
 
-/** Onde estão os bytes de cada item pedido (iloc). Lança se não der para saber com segurança. */
+/** Arquivo legítimo tem 1 ou 2 trechos de metadados; acima disto é arquivo hostil. */
+const MAX_METADATA_EXTENTS = 64;
+const ILOC_FIELD_SIZES = new Set([0, 4, 8]);
+
+/**
+ * Onde estão os bytes de cada item pedido (iloc). Lança se não der para saber com segurança.
+ * Custo linear no tamanho do iloc: item que não é metadado é pulado sem ler os trechos, e os
+ * trechos dos metadados são limitados em quantidade e em bytes (somados, no máximo o arquivo).
+ */
 function heifExtents(
   b: Uint8Array,
   iloc: Box,
@@ -507,56 +515,67 @@ function heifExtents(
   const lengthSize = sizes & 0x0f;
   const baseOffsetSize = more >> 4;
   const indexSize = version === 0 ? 0 : more & 0x0f;
+  if (![offsetSize, lengthSize, baseOffsetSize, indexSize].every((n) => ILOC_FIELD_SIZES.has(n))) {
+    fail('heic_iloc_size');
+  }
+  const extentSize = indexSize + offsetSize + lengthSize;
   const readN = (n: number): number => {
     const at = x;
     x += n;
     if (n === 0) return 0;
-    if (n === 4) return u32be(b, at);
-    if (n === 8) return u64be(b, at);
-    return fail('heic_iloc_size');
+    return n === 4 ? u32be(b, at) : u64be(b, at);
   };
-  const readId = (): number => {
-    const at = x;
-    x += version < 2 ? 2 : 4;
-    return version < 2 ? u16be(b, at) : u32be(b, at);
-  };
-  const count = readId();
+  const wide = version === 2;
+  const idSize = wide ? 4 : 2;
+  const methodSize = version >= 1 ? 2 : 0;
+  // item_ID, construction_method, data_reference_index, base_offset, extent_count
+  const headSize = idSize + methodSize + 2 + baseOffsetSize + 2;
+  const count = wide ? u32be(b, x) : u16be(b, x);
+  x += idSize;
+  // O iloc está dentro do arquivo (readBoxes); com o cabeçalho do item inteiro antes do fim do
+  // iloc, as leituras abaixo não precisam de checagem byte a byte.
+  const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
   const result = new Map<number, Extent[]>();
+  let totalExtents = 0;
+  let totalBytes = 0;
   for (let k = 0; k < count; k++) {
-    const id = readId();
-    let method = 0;
-    if (version >= 1) {
-      method = u16be(b, x) & 0x0f;
-      x += 2;
-    }
-    const dataRef = u16be(b, x);
+    // cada item ocupa pelo menos 6 bytes: o laço não passa do fim do iloc
+    if (x + headSize > iloc.end) fail('truncated');
+    const id = wide ? view.getUint32(x) : view.getUint16(x);
+    x += idSize;
+    const method = methodSize ? view.getUint16(x) & 0x0f : 0;
+    x += methodSize;
+    const dataRef = view.getUint16(x);
     x += 2;
     const base = readN(baseOffsetSize);
-    const extentCount = u16be(b, x);
+    const extentCount = view.getUint16(x);
     x += 2;
-    const extents: Extent[] = [];
-    for (let e = 0; e < extentCount; e++) {
-      if (indexSize > 0) readN(indexSize);
-      const offset = readN(offsetSize);
-      const length = readN(lengthSize);
-      extents.push({ start: base + offset, length });
+    if (!wanted.has(id)) {
+      x += extentCount * extentSize; // não é metadado: pula os trechos sem ler
+      continue;
     }
-    if (!wanted.has(id)) continue;
+    totalExtents += extentCount;
+    if (totalExtents > MAX_METADATA_EXTENTS) fail('heic_too_many_extents');
     if (dataRef !== 0) fail('heic_external_data');
     if (method === 2) fail('heic_item_reference');
     if (method === 1 && !idat) fail('heic_missing_idat');
     const origin = method === 1 && idat ? idat.dataStart : 0;
     const limit = method === 1 && idat ? idat.end : b.length;
-    result.set(
-      id,
-      extents.map(({ start, length }) => {
-        if (length === 0) fail('heic_open_extent');
-        const abs = origin + start;
-        if (abs + length > limit) fail('truncated');
-        return { start: abs, length };
-      }),
-    );
+    const extents = result.get(id) ?? [];
+    for (let e = 0; e < extentCount; e++) {
+      x += indexSize;
+      const offset = readN(offsetSize);
+      const length = readN(lengthSize);
+      if (length === 0) fail('heic_open_extent');
+      const start = origin + base + offset;
+      if (start + length > limit) fail('truncated');
+      totalBytes += length;
+      if (totalBytes > b.length) fail('heic_extents_too_large');
+      extents.push({ start, length });
+    }
+    result.set(id, extents);
   }
+  if (x > iloc.end) fail('truncated');
   return result;
 }
 
@@ -574,13 +593,15 @@ function stripHeif(b: Uint8Array): Stripped {
   const extents = heifExtents(b, iloc, findBox(inner, 'idat'), items);
   const out = b.slice();
   const removed: string[] = [];
+  // Uma passada por byte dos trechos (no total, no máximo o tamanho do arquivo).
   for (const [id, list] of extents) {
     let changed = false;
     for (const { start, length } of list) {
-      const range = out.subarray(start, start + length);
-      if (range.some((v) => v !== 0)) {
-        range.fill(0);
-        changed = true;
+      for (let k = start; k < start + length; k++) {
+        if (out[k] !== 0) {
+          out[k] = 0;
+          changed = true;
+        }
       }
     }
     const label = items.get(id);

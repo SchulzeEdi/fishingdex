@@ -7,6 +7,9 @@
 //
 // Sem loop: a regravação é um upsert sobre a linha que já existe (UPDATE em storage.objects), e o
 // gatilho é só de INSERT. E se fosse chamada de novo, a segunda passada dá `clean` e não regrava.
+//
+// Troca de segredo sem janela de 401: EXIF_STRIP_SECRET_PREVIOUS (opcional) também vale enquanto
+// o Vault ainda manda o segredo antigo (passo a passo em docs/release/exif-limpeza.md).
 import { adminClient, json } from '../_shared/admin.ts';
 import { contentTypeFor, parseStripRequest, stripImageMetadata } from '../_shared/exif.ts';
 
@@ -17,11 +20,14 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+function authorized(header: string): boolean {
+  const secrets = [Deno.env.get('EXIF_STRIP_SECRET'), Deno.env.get('EXIF_STRIP_SECRET_PREVIOUS')];
+  return secrets.some((secret) => !!secret && timingSafeEqual(header, `Bearer ${secret}`));
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  const secret = Deno.env.get('EXIF_STRIP_SECRET');
-  const auth = req.headers.get('Authorization') ?? '';
-  if (!secret || !timingSafeEqual(auth, `Bearer ${secret}`)) {
+  if (!authorized(req.headers.get('Authorization') ?? '')) {
     return json({ error: 'unauthorized' }, 401);
   }
 
