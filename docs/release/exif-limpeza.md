@@ -110,7 +110,14 @@ enviadas nesse intervalo ficariam sem limpeza (o `pg_net` não tenta de novo).
 4. Repassar o script só no que entrou desde o passo 4.2:
    `... scripts/storage/strip-exif-existing.mjs --since=<hora anotada no 4.2> --apply`.
 
-## Mitigação de reserva (se a janela da CDN for real) — não implementada
+## Mitigação de reserva (se a janela da CDN for real) — implementada no PR #64
+
+> **Situação (2026-12-09, DEPLOY-001):** a janela foi medida e é real (a CDN serviu a cópia com
+> EXIF até em download autenticado sem anti-cache). Adotada no **PR #64** (D-27): só o `get_feed`
+> precisou mudar (rankings já excluem capturas privadas; o perfil público usa o `get_feed`), e a
+> hora conta pela **criação do objeto** no Storage (65 min), não pelo `caught_at` — migration
+> `20261212120900_foto_privada_primeira_hora.sql`, teste `supabase/tests/16_*`. O texto abaixo é a
+> proposta original.
 
 Esconder dos **outros** usuários o `photo_url` de capturas com "Local privado" na primeira hora
 depois do registro (`caught_at`, carimbado no servidor), tempo maior que o `max-age` da CDN. Nas RPCs
