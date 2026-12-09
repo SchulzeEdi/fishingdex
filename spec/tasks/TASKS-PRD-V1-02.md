@@ -107,7 +107,7 @@ PRD-V1-01). Nenhuma task nova.
 - estimativa: P
 - depende_de: []
 - branch: docs/termos-free-visivel
-- pr: (a preencher)
+- pr: #50 (https://github.com/SchulzeEdi/fishingdex/pull/50)
 - decisões: D-15, D-16, D-20 · RF-10
 - criterios_de_aceite:
   - [x] CA-1: `public/privacy.html`, `public/terms.html` e `docs/legal/*` dizem, nos 3 idiomas, que
