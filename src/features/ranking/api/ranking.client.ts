@@ -12,11 +12,14 @@ interface RankingRow {
   size_cm: number;
   photo_url: string | null;
   caught_at: string;
+  /** Plano do autor (T-12, no fim). Ausente em servidor sem a migration = Free. */
+  user_plan?: string | null;
 }
 
 /**
- * Ranking do servidor (Pro) — mesma regra de buildLeaderboard/getRanking: pública, com foto,
- * sem denúncias acima do limite, recortes de período/país/espécie.
+ * Ranking do servidor (Free e Pro, CHG-017) — mesma regra de buildLeaderboard/getRanking:
+ * pública, com foto, sem denúncias acima do limite, recortes de período/país/espécie. Traz o
+ * plano do autor para o selo Pro (T-22).
  */
 export async function fetchRanking(scope: LeaderboardScope, limit = 50): Promise<LeaderboardRow[]> {
   const { data, error } = await getSupabase().rpc('get_ranking', {
@@ -36,5 +39,7 @@ export async function fetchRanking(scope: LeaderboardScope, limit = 50): Promise
     sizeCm: Number(r.size_cm),
     caughtAt: r.caught_at,
     photoUrl: r.photo_url,
+    // Só 'pro' vira selo; coluna ausente ou outro valor = Free (sem selo, sem quebrar).
+    authorPlan: r.user_plan === 'pro' ? 'pro' : 'free',
   }));
 }

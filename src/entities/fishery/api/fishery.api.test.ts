@@ -49,6 +49,7 @@ describe('fetchFisheryRanking', () => {
         sizeCm: 59,
         photoUrl: 'https://x/1.jpg',
         caughtAt: thisMonth,
+        userPlan: 'free',
       },
     ]);
   });
@@ -87,5 +88,30 @@ describe('fetchFisheryRanking', () => {
     mocks.rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202', message: 'x' } });
     await expect(fetchFisheryRanking('f1', { period: 'all' })).rejects.toBeInstanceOf(AppError);
     expect(mocks.rpc).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('fetchFisheryRanking — selo Pro (T-22)', () => {
+  it('CA-1: mapeia user_plan das linhas do ranking do pesqueiro', async () => {
+    mocks.rpc.mockResolvedValue({
+      data: [
+        { ...rpcRow(1, thisMonth), user_plan: 'pro' },
+        { ...rpcRow(2, thisMonth), user_plan: 'free' },
+        { ...rpcRow(3, thisMonth), user_plan: null },
+      ],
+      error: null,
+    });
+    const rows = await fetchFisheryRanking('f1', { period: 'month' });
+    expect(rows.map((r) => [r.catchId, r.userPlan])).toEqual([
+      ['c1', 'pro'],
+      ['c2', 'free'],
+      ['c3', 'free'],
+    ]);
+  });
+
+  it('CA-1: sem a coluna user_plan (servidor antes da release) = Free, sem quebrar', async () => {
+    mocks.rpc.mockResolvedValue({ data: [rpcRow(1, thisMonth)], error: null });
+    const [row] = await fetchFisheryRanking('f1');
+    expect(row).toMatchObject({ catchId: 'c1', userName: 'Pescador 1', userPlan: 'free' });
   });
 });

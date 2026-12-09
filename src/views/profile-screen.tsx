@@ -128,7 +128,7 @@ export function ProfileScreen() {
             {profile.email}
           </AppText>
         ) : null}
-        <PlanBadge plan={plan} />
+        <PlanBadge plan={plan} showFree />
       </View>
 
       <View style={styles.stats}>

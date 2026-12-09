@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n';
@@ -9,6 +10,10 @@ export interface PodiumSpot {
   name: string;
   /** Nome real para as iniciais do avatar (padrão: name). */
   avatarName?: string;
+  /** Nome para o leitor de tela (padrão: name), ex.: com o selo ("Paulo, assinante Pro"). */
+  accessibilityName?: string;
+  /** Selo abaixo do nome (ex.: PlanBadge do Pro, montado pela tela). */
+  badge?: ReactNode;
   country?: string | null;
   speciesName: string;
   sizeLabel: string;
@@ -38,7 +43,7 @@ function Spot({ spot }: { spot: PodiumSpot }) {
     <View
       style={[styles.spotCol, first && styles.firstCol]}
       accessible
-      accessibilityLabel={`${t('ranking.position', { n: spot.position })}: ${spot.name}, ${spot.speciesName}, ${spot.sizeLabel}`}
+      accessibilityLabel={`${t('ranking.position', { n: spot.position })}: ${spot.accessibilityName ?? spot.name}, ${spot.speciesName}, ${spot.sizeLabel}`}
     >
       <Avatar name={spot.avatarName ?? spot.name} size={first ? 'podium' : 'md'} />
       <View style={styles.nameRow}>
@@ -47,6 +52,7 @@ function Spot({ spot }: { spot: PodiumSpot }) {
         </AppText>
         {spot.country ? <Flag code={spot.country} /> : null}
       </View>
+      {spot.badge ? <View style={styles.badge}>{spot.badge}</View> : null}
       <AppText variant="caption" tone="textMuted" numberOfLines={1} align="center">
         {spot.speciesName}
       </AppText>
@@ -77,6 +83,8 @@ const styles = StyleSheet.create({
   podium: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
   spotCol: { flex: 1, alignItems: 'center', gap: spacing.xs },
   firstCol: { flex: 1.15 },
+  // O Badge se alinha ao início; o invólucro do tamanho do selo o centraliza na coluna.
+  badge: { alignItems: 'center' },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: '100%' },
   name: { fontFamily: textStyles.bodyStrong.fontFamily, fontSize: 14, lineHeight: 18, flexShrink: 1 },
   size: { fontFamily: fonts.display700, fontSize: 18, lineHeight: 24 },

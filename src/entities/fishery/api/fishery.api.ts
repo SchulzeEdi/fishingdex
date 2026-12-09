@@ -130,6 +130,8 @@ export interface FisheryRankingRow {
   sizeCm: number;
   photoUrl: string | null;
   caughtAt: string;
+  /** Plano do pescador, para o selo Pro (T-22). */
+  userPlan: 'free' | 'pro';
 }
 
 interface RankingRpcRow {
@@ -142,6 +144,8 @@ interface RankingRpcRow {
   size_cm: number;
   photo_url: string | null;
   caught_at: string;
+  /** Plano do autor (T-12, no fim). Ausente em servidor sem a migration = Free. */
+  user_plan?: string | null;
 }
 
 const toRankingRow = (r: RankingRpcRow): FisheryRankingRow => ({
@@ -154,6 +158,8 @@ const toRankingRow = (r: RankingRpcRow): FisheryRankingRow => ({
   sizeCm: Number(r.size_cm),
   photoUrl: r.photo_url,
   caughtAt: r.caught_at,
+  // Só 'pro' vira selo; coluna ausente ou outro valor = Free (sem selo, sem quebrar).
+  userPlan: r.user_plan === 'pro' ? 'pro' : 'free',
 });
 
 /** PostgREST sem função para esses parâmetros: o servidor ainda não tem `p_period` (T-18). */

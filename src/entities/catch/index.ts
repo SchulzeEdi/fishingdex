@@ -1,4 +1,4 @@
-export type { Catch, CommunityCatch } from './model/catch';
+export { toAuthorPlan, type AuthorPlan, type Catch, type CommunityCatch } from './model/catch';
 export {
   biggestCatch,
   catchesThisMonth,
