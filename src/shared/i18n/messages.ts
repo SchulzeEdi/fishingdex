@@ -419,6 +419,26 @@ const pt = {
   'myFisheries.how3':
     'O plano Parceiro coloca o pesqueiro no topo, com selo, fotos, preços, estrutura e espécies.',
 
+  'myMap.entry': 'Mapa dos meus pontos',
+  'myMap.title': 'Meus pontos',
+  'myMap.subtitle': 'Onde você pescou cada peixe. Só você vê este mapa.',
+  'myMap.mapLabel': 'Mapa das suas capturas',
+  'myMap.pin': '{place}: {n} captura(s)',
+  'myMap.pinNoPlace': 'Ponto sem nome',
+  'myMap.spotCount': '{n} captura(s) aqui',
+  'myMap.allSpecies': 'Todas as espécies',
+  'myMap.allBaits': 'Todas as iscas',
+  'myMap.option': '{label} ({n})',
+  'myMap.filteredEmpty': 'Nenhum ponto com esses filtros',
+  'myMap.clearFilters': 'Limpar filtros',
+  'myMap.emptyTitle': 'Seu mapa ainda está vazio',
+  'myMap.emptyMessage':
+    'Ao registrar, marque o pesqueiro onde pescou: a captura aparece aqui no seu mapa.',
+  'myMap.loadError': 'Não deu pra carregar seus pontos. Confira a internet.',
+  'myMap.lockedTitle': 'Seus pontos no mapa com o Pro',
+  'myMap.lockedMessage':
+    'Veja no mapa onde pegou cada peixe e filtre por espécie e isca. Só você vê os seus pontos.',
+
   'fisheryEdit.titleNew': 'Cadastrar pesqueiro',
   'fisheryEdit.titleEdit': 'Editar pesqueiro',
   'fisheryEdit.subtitle': 'Pesque-pague, pesca esportiva ou camping',
@@ -915,6 +935,26 @@ const es: Messages = {
   'myFisheries.how3':
     'El plan Socio pone el pesquero arriba, con sello, fotos, precios, servicios y especies.',
 
+  'myMap.entry': 'Mapa de mis puntos',
+  'myMap.title': 'Mis puntos',
+  'myMap.subtitle': 'Dónde pescaste cada pez. Solo tú ves este mapa.',
+  'myMap.mapLabel': 'Mapa de tus capturas',
+  'myMap.pin': '{place}: {n} captura(s)',
+  'myMap.pinNoPlace': 'Punto sin nombre',
+  'myMap.spotCount': '{n} captura(s) aquí',
+  'myMap.allSpecies': 'Todas las especies',
+  'myMap.allBaits': 'Todos los señuelos',
+  'myMap.option': '{label} ({n})',
+  'myMap.filteredEmpty': 'Ningún punto con estos filtros',
+  'myMap.clearFilters': 'Quitar filtros',
+  'myMap.emptyTitle': 'Tu mapa aún está vacío',
+  'myMap.emptyMessage':
+    'Al registrar, marca el pesquero donde pescaste: la captura aparece aquí en tu mapa.',
+  'myMap.loadError': 'No pudimos cargar tus puntos. Revisa la conexión.',
+  'myMap.lockedTitle': 'Tus puntos en el mapa con Pro',
+  'myMap.lockedMessage':
+    'Mira en el mapa dónde sacaste cada pez y filtra por especie y señuelo. Solo tú ves tus puntos.',
+
   'fisheryEdit.titleNew': 'Registrar pesquero',
   'fisheryEdit.titleEdit': 'Editar pesquero',
   'fisheryEdit.subtitle': 'Pesca y pague, pesca deportiva o camping',
@@ -1403,6 +1443,25 @@ const en: Messages = {
   'myFisheries.how2': 'Every listing is reviewed before it shows up in search.',
   'myFisheries.how3':
     'The Partner plan puts your spot on top, with a badge, photos, prices, amenities and species.',
+
+  'myMap.entry': 'My catch map',
+  'myMap.title': 'My catch map',
+  'myMap.subtitle': 'Where you caught each fish. Only you can see this map.',
+  'myMap.mapLabel': 'Map of your catches',
+  'myMap.pin': '{place}: {n} catch(es)',
+  'myMap.pinNoPlace': 'Unnamed spot',
+  'myMap.spotCount': '{n} catch(es) here',
+  'myMap.allSpecies': 'All species',
+  'myMap.allBaits': 'All lures',
+  'myMap.option': '{label} ({n})',
+  'myMap.filteredEmpty': 'No spots match these filters',
+  'myMap.clearFilters': 'Clear filters',
+  'myMap.emptyTitle': 'Your map is still empty',
+  'myMap.emptyMessage': 'When you log a catch, tag the fishing spot: it shows up here on your map.',
+  'myMap.loadError': "Couldn't load your spots. Check your connection.",
+  'myMap.lockedTitle': 'Your catch map with Pro',
+  'myMap.lockedMessage':
+    'See on a map where you caught each fish and filter by species and lure. Only you can see your spots.',
 
   'fisheryEdit.titleNew': 'List a fishing spot',
   'fisheryEdit.titleEdit': 'Edit fishing spot',
