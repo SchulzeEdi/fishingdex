@@ -244,7 +244,7 @@ PRD-V1-01). Nenhuma task nova.
 - estimativa: P
 - depende_de: []
 - branch: feature/pro-novo-valor
-- pr: (a preencher)
+- pr: #53 (https://github.com/SchulzeEdi/fishingdex/pull/53)
 - decisões: D-19, D-23 · RF-8
 - criterios_de_aceite:
   - [x] CA-1: `/pro` lista sem anúncios, estatísticas, mapa dos meus pontos e selo (pt/es/en); saem
