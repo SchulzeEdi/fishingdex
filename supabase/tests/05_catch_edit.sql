@@ -1,5 +1,5 @@
 -- Testes de editar e excluir a própria captura (CHG-010). Roda depois do shim + migrations.
--- E = quem edita (Free, no limite do mês), O = outro pescador.
+-- E = quem edita (Free), O = outro pescador.
 \set ON_ERROR_STOP 1
 \set e 'e0e0e0e0-0000-0000-0000-000000000001'
 \set o 'e0e0e0e0-0000-0000-0000-000000000002'
@@ -11,7 +11,7 @@ insert into auth.users (id, email, raw_user_meta_data) values
 insert into public.fisheries (id, owner_id, name, lat, lng, status) values
   ('e0e0e0e0-2222-0000-0000-000000000001', :'o', 'Lagoa da Edição', -27.0, -49.0, 'approved');
 
--- 3 capturas no mês: E está no limite do Free
+-- 3 capturas de E (editar não passa pelas regras de registro, como o teto diário)
 insert into public.catches (id, user_id, species_id, size_cm, photo_url, fishery_id) values
   ('e0e0e0e0-1111-0000-0000-000000000001', :'e', 'tilapia', 40, 'https://x/e1.jpg', 'e0e0e0e0-2222-0000-0000-000000000001'),
   ('e0e0e0e0-1111-0000-0000-000000000002', :'e', 'tilapia', 30, 'https://x/e2.jpg', null),
@@ -22,7 +22,7 @@ begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'e')::text, true);
 do $$ begin
-  -- edita os campos do formulário (a cota do mês não vale para editar)
+  -- edita os campos do formulário (o teto diário de registro não vale para editar)
   update public.catches set size_cm = 45, weight_kg = 2, bait = 'minhoca', place = 'Represa'
   where id = 'e0e0e0e0-1111-0000-0000-000000000001';
   assert (select size_cm from public.catches where id = 'e0e0e0e0-1111-0000-0000-000000000001') = 45;
