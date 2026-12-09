@@ -234,11 +234,12 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-22] Selo Pro no feed, no ranking e no perfil
-- estado: todo
+- estado: doing
 - camada: Front
 - estimativa: P
 - depende_de: [T-12]
-- branch: feature/selo-pro
+- branch: feature/selo-pro · PR: #63 — empilhado sobre o T-18 (#58, selo nas linhas e no destaque
+  do ranking do pesqueiro): mergear o #58 antes; merge só depois da release da Fase A (T-16)
 - decisões: D-19 · RF-7
 - criterios_de_aceite:
   - [ ] CA-1: `PlanBadge` ao lado do nome no card do feed, nas linhas do ranking geral e do pesqueiro
