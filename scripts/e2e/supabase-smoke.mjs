@@ -53,16 +53,15 @@ check(dex.data?.length === 1 && dex.data[0].species_id === 'tilapia', 'desbloque
 await a.sb.from('catches').insert({ species_id: 'dourado', size_cm: 50 });
 await a.sb.from('catches').insert({ species_id: 'traira', size_cm: 30 });
 const fourth = await a.sb.from('catches').insert({ species_id: 'pacu', size_cm: 40 });
-check(errMsg(fourth.error).includes('free_limit_reached'), 'cota Free: 4ª captura do mês barrada');
+check(!fourth.error, `sem cota mensal: 4ª captura do mês aceita (CHG-017) (${errMsg(fourth.error) || 'ok'})`);
 
 const planHack = await a.sb.from('users').update({ plan: 'pro' }).eq('id', a.uid);
 check(!!planHack.error, 'app não consegue se dar Pro direto');
 const feedFree = await a.sb.rpc('get_feed');
 check(!feedFree.error, 'Free vê o feed (modelo híbrido, com anúncios no app)');
+// Vídeo: só para os apps 11/16, que contam os vídeos para a cota no aparelho (sem efeito no servidor).
 const reward = await a.sb.rpc('claim_ad_reward');
-check(reward.data === 1, `vídeo recompensado dá +1 captura (${errMsg(reward.error) || 'ok'})`);
-const fifth = await a.sb.from('catches').insert({ species_id: 'pacu', size_cm: 40 });
-check(!fifth.error, 'a captura extra do vídeo é aceita');
+check(reward.data === 1, `vídeo recompensado segue dando +1 ao app antigo (${errMsg(reward.error) || 'ok'})`);
 const tooSoon = await a.sb.rpc('claim_ad_reward');
 check(errMsg(tooSoon.error).includes('ad_reward_too_soon'), 'vídeos com intervalo mínimo no servidor');
 
@@ -80,7 +79,7 @@ await a.sb.rpc('set_demo_plan', { p_plan: 'pro' });
 const feedB2 = await b.sb.rpc('get_feed');
 check(feedB2.data?.some((c) => c.user_id === a.uid && c.user_plan === 'pro'), 'Pro aparece no feed dos outros, com o plano');
 // O servidor pode ter capturas reais: olha só as das contas de teste.
-const rank = await b.sb.rpc('get_ranking', { p_period: 'all' });
+const rank = await b.sb.rpc('get_ranking', { p_period: 'all', p_limit: 100 });
 const ours = (rank.data ?? []).filter((r) => r.user_id === a.uid || r.user_id === b.uid);
 check(
   !rank.error && ours.length === 2 && ours[0].size_cm === 61 && ours[0].rank_position < ours[1].rank_position,

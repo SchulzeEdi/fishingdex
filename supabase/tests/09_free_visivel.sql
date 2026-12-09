@@ -243,4 +243,96 @@ begin
     'CA-6: quem passou não recebe aviso';
 end $$;
 
+-- CA-4: bloqueio no sentido "o autor me bloqueou" — F (autor) bloqueia V (quem olha)
+insert into public.user_blocks (blocker_id, blocked_id) values (:'f', :'v');
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'v')::text, true);
+do $$ begin
+  assert not exists (select 1 from public.get_public_profile('d9d9d9d9-0000-0000-0000-000000000001')),
+    'CA-4: o autor me bloqueou — perfil público indisponível';
+  assert not exists (select 1 from public.get_feed(50) where user_id = 'd9d9d9d9-0000-0000-0000-000000000001'),
+    'CA-4: o autor me bloqueou — fora do feed';
+  assert not exists (select 1 from public.get_feed(50, null, false, 'd9d9d9d9-0000-0000-0000-000000000001')),
+    'CA-4: o autor me bloqueou — lista de capturas do perfil vazia';
+  assert not exists (select 1 from public.get_ranking('all', null, null, 100)
+                     where user_id = 'd9d9d9d9-0000-0000-0000-000000000001'),
+    'CA-4: o autor me bloqueou — fora do ranking geral';
+  assert not exists (select 1 from public.get_ranking('month', 'AR', 'dourado')
+                     where user_id = 'd9d9d9d9-0000-0000-0000-000000000001'),
+    'CA-4: o autor me bloqueou — fora do recorte país + espécie';
+  assert not exists (select 1 from public.get_fishery_ranking('d9d9d9d9-2222-0000-0000-000000000001')
+                     where user_id = 'd9d9d9d9-0000-0000-0000-000000000001'),
+    'CA-4: o autor me bloqueou — fora do ranking do pesqueiro';
+  assert exists (select 1 from public.get_fishery_ranking('d9d9d9d9-2222-0000-0000-000000000001')
+                 where catch_id = 'd9d9d9d9-1111-0000-0000-000000000030'),
+    'CA-4: o resto do ranking do pesqueiro continua aparecendo';
+end $$;
+commit;
+
+-- O bloqueio vale só entre os dois: P continua vendo F, e F continua se vendo
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'p')::text, true);
+do $$ begin
+  assert (select count(*) from public.get_public_profile('d9d9d9d9-0000-0000-0000-000000000001')) = 1,
+    'CA-4: quem não foi bloqueado continua vendo o perfil';
+  assert exists (select 1 from public.get_ranking('all', null, null, 100)
+                 where catch_id = 'd9d9d9d9-1111-0000-0000-000000000001'),
+    'CA-4: quem não foi bloqueado continua vendo no ranking';
+  assert exists (select 1 from public.get_fishery_ranking('d9d9d9d9-2222-0000-0000-000000000001')
+                 where catch_id = 'd9d9d9d9-1111-0000-0000-000000000001'),
+    'CA-4: quem não foi bloqueado continua vendo no ranking do pesqueiro';
+end $$;
+commit;
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'f')::text, true);
+do $$ begin
+  assert (select is_me from public.get_public_profile(auth.uid())), 'CA-4: quem bloqueou continua vendo o próprio perfil';
+  assert exists (select 1 from public.get_ranking('all', null, null, 100)
+                 where catch_id = 'd9d9d9d9-1111-0000-0000-000000000001'),
+    'CA-4: quem bloqueou continua se vendo no ranking';
+end $$;
+commit;
+
+-- RNF-2: os índices do feed, do ranking e dos seguidores existem e servem às consultas
+analyze public.catches;
+analyze public.follows;
+do $$
+declare
+  v_line text;
+  v_plan text;
+begin
+  assert to_regclass('public.catches_caught_at_idx') is not null, 'RNF-2: índice do feed (caught_at)';
+  assert to_regclass('public.catches_ranking_idx') is not null, 'RNF-2: índice parcial do ranking';
+  assert to_regclass('public.follows_followee_idx') is not null, 'RNF-2: índice dos seguidores';
+  -- sem varredura sequencial, o planejador tem de conseguir usar cada índice na forma da consulta
+  perform set_config('enable_seqscan', 'off', true);
+
+  v_plan := '';
+  for v_line in execute 'explain (costs off) select c.id from public.catches c
+                         order by c.caught_at desc limit 20' loop
+    v_plan := v_plan || v_line || ' ';
+  end loop;
+  assert v_plan like '%catches_caught_at_idx%', 'RNF-2: feed usa catches_caught_at_idx: ' || v_plan;
+
+  v_plan := '';
+  for v_line in execute 'explain (costs off) select c.id from public.catches c
+                         where c.is_private = false and c.photo_url is not null
+                         order by c.size_cm desc, c.caught_at asc limit 50' loop
+    v_plan := v_plan || v_line || ' ';
+  end loop;
+  assert v_plan like '%catches_ranking_idx%', 'RNF-2: ranking usa o índice parcial: ' || v_plan;
+
+  v_plan := '';
+  for v_line in execute 'explain (costs off) select count(*) from public.follows f
+                         where f.followee_id = ''d9d9d9d9-0000-0000-0000-000000000001''' loop
+    v_plan := v_plan || v_line || ' ';
+  end loop;
+  assert v_plan like '%follows_followee_idx%', 'RNF-2: contagem de seguidores usa follows_followee_idx: ' || v_plan;
+end $$;
+
 \echo 'OK: Free visível no feed, rankings e perfil (CHG-017)'
