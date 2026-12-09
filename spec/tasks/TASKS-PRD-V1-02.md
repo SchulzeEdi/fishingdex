@@ -160,11 +160,13 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-18] Ranking do mês na ficha de todo pesqueiro aprovado
-- estado: todo
+- estado: doing
 - camada: Full
 - estimativa: M
 - depende_de: [T-12]
-- branch: feature/ranking-pesqueiro-aberto
+- branch: feature/ranking-pesqueiro-aberto · PR: #58 — migration
+  `20261212120700_ranking_pesqueiro_periodo.sql` (`p_period` opcional, default sempre); merge só
+  depois da release da Fase A (T-16)
 - decisões: D-17 · RF-3
 - criterios_de_aceite:
   - [ ] CA-1: Ficha de qualquer pesqueiro aprovado (Básico ou Parceiro) mostra o ranking para
