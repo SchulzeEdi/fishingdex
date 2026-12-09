@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Alert, Linking, Platform, StyleSheet, View } from 'react-native';
+import { Linking, Platform, StyleSheet, View } from 'react-native';
 
 import { links, useCurrencyPreference } from '@/shared/config';
+import { showAlert } from '@/shared/device';
 import { useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
@@ -75,7 +76,7 @@ function StoreProCta() {
     try {
       await purchaseProOffer(selected);
     } catch {
-      Alert.alert(t('paywall.cta'), t('paywall.purchaseFailed'));
+      showAlert(t('paywall.cta'), t('paywall.purchaseFailed'));
     } finally {
       setBusy(null);
     }
@@ -85,12 +86,12 @@ function StoreProCta() {
     setBusy('restore');
     try {
       const result = await restoreProPurchase();
-      Alert.alert(
+      showAlert(
         t('paywall.restore'),
         t(result === 'restored' ? 'paywall.restored' : 'paywall.restoreNone'),
       );
     } catch {
-      Alert.alert(t('paywall.restore'), t('error.unknown'));
+      showAlert(t('paywall.restore'), t('error.unknown'));
     } finally {
       setBusy(null);
     }
