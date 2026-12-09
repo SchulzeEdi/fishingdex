@@ -4,7 +4,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { useMyCatches } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
+import { useProfile } from '@/entities/user';
 import { deleteMyCatch } from '@/features/register-catch';
+import { ShareCatchButton } from '@/features/share-catch';
 import { toAppError } from '@/shared/api';
 import { confirmAction, showAlert } from '@/shared/device';
 import { formatRelativeTime, formatSize, formatWeight, useI18n } from '@/shared/i18n';
@@ -49,11 +51,12 @@ function CatchNotFound({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** Sua captura (CHG-010): os dados, "Editar" e "Excluir" (com a foto). */
+/** Sua captura (CHG-010): os dados, "Compartilhar" (T-19), "Editar" e "Excluir" (com a foto). */
 export function CatchScreen({ catchId }: { catchId: string }) {
   const router = useRouter();
   const { t, locale } = useI18n();
   const entry = useMyCatches().find((c) => c.id === catchId);
+  const anglerName = useProfile()?.name;
   const [deleting, setDeleting] = useState(false);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/profile'));
@@ -114,6 +117,13 @@ export function CatchScreen({ catchId }: { catchId: string }) {
       </View>
 
       <View style={styles.actions}>
+        <ShareCatchButton
+          entry={entry}
+          speciesName={name}
+          anglerName={anglerName}
+          variant="primary"
+          disabled={deleting}
+        />
         <Button
           label={t('catch.edit')}
           variant="secondary"

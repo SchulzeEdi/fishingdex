@@ -182,11 +182,14 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-19] Compartilhar captura como imagem (WhatsApp/Instagram)
-- estado: todo
+- estado: doing
 - camada: Full
 - estimativa: G
 - depende_de: [T-14]
 - branch: feature/compartilhar-captura
+- pr: #62 (https://github.com/SchulzeEdi/fishingdex/pull/62) — deps nativas novas
+  (`react-native-view-shot`, `expo-sharing`) → build 1.2.0; merge só depois da release da Fase A
+  (T-16). Posição do mês via `get_ranking` existente (sem migration)
 - decisões: D-20 · RF-4 · RNF-3 · RNF-4
 - criterios_de_aceite:
   - [ ] CA-1: Botão "Compartilhar" na tela da captura e na confirmação logo depois de registrar.

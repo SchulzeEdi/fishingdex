@@ -69,6 +69,7 @@ export const ICONS = {
     p('M12 20v.01', 2.4),
   ]),
   message: stroke([p('M4 20l1.5-4A8 8 0 1 1 9 19.5z')]),
+  share: stroke([p('M12 3.5v11'), p('m8 7.5 4-4 4 4'), p('M8.5 10.5H6v9.5h12v-9.5h-2.5')]),
   'fish-silhouette': {
     viewBox: '0 0 64 40',
     paint: 'fill',
