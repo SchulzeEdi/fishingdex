@@ -31,9 +31,17 @@ insert into public.catches (id, user_id, species_id, size_cm) values
 -- a5: marcada em F2, que deixa de ser aprovado
 insert into public.catches (id, user_id, species_id, size_cm, fishery_id) values
   ('13131313-aaaa-0000-0000-000000000005', :'a', 'tilapia', 25, '13131313-2222-0000-0000-000000000002');
--- a6: coordenada fora do globo (o mapa recusaria)
-insert into public.catches (id, user_id, species_id, size_cm, lat, lng) values
-  ('13131313-aaaa-0000-0000-000000000006', :'a', 'tilapia', 22, 120, -47);
+-- a6: coordenada fora do globo (o mapa recusaria). Desde a T-28 o banco recusa no registro
+-- (constraint catches_lat_range, teste 17); o filtro da RPC continua como defesa (ex.: posição
+-- antiga de pesqueiro).
+do $$ begin
+  begin
+    insert into public.catches (id, user_id, species_id, size_cm, lat, lng) values
+      ('13131313-aaaa-0000-0000-000000000006', '13131313-0000-0000-0000-000000000001', 'tilapia', 22, 120, -47);
+    raise exception 'esperava recusa da coordenada fora do globo';
+  exception when check_violation then null;
+  end;
+end $$;
 update public.fisheries set status = 'rejected' where id = '13131313-2222-0000-0000-000000000002';
 
 -- Capturas de B: uma privada com posição e uma no pesqueiro F1

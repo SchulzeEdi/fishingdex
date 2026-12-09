@@ -18,6 +18,16 @@ export interface Catch {
   place?: string;
   /** Pesqueiro marcado (ranking do local). O servidor tira de captura com local privado. */
   fisheryId?: string;
+  /**
+   * Ponto da captura (T-28, opcional, "Usar minha localização"). Só o dono recebe: vai para o mapa
+   * dos meus pontos e nunca sai nas RPCs da comunidade nem no card de compartilhar.
+   */
+  lat?: number;
+  lng?: number;
+  /** Equipamento (T-28, opcional): vara, molinete/carretilha e linha. Só o dono vê. */
+  rod?: string;
+  reel?: string;
+  line?: string;
 }
 
 /** Plano do autor para o selo Pro (T-22); o mesmo 'free' | 'pro' de `entities/user`. */

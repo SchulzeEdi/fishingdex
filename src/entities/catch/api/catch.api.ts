@@ -14,12 +14,40 @@ interface CatchRow {
   bait: string | null;
   place: string | null;
   fishery_id: string | null;
+  /** T-28: colunas só do dono (a leitura da tabela é só das próprias capturas, RLS). */
+  lat?: number | string | null;
+  lng?: number | string | null;
+  rod?: string | null;
+  reel?: string | null;
+  line?: string | null;
 }
 
 const CATCH_COLUMNS =
-  'id, user_id, species_id, size_cm, weight_kg, caught_at, is_private, photo_url, bait, place, fishery_id';
+  'id, user_id, species_id, size_cm, weight_kg, caught_at, is_private, photo_url, bait, place, fishery_id, lat, lng, rod, reel, line';
+
+const optionalText = (value: string | null | undefined): string | undefined => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+};
+
+/** Ponto só com os dois números válidos (lat em ±90, lng em ±180); senão, sem ponto. */
+function toPoint(row: CatchRow): { lat: number; lng: number } | undefined {
+  if (row.lat === null || row.lat === undefined || row.lng === null || row.lng === undefined) {
+    return undefined;
+  }
+  const lat = Number(row.lat);
+  const lng = Number(row.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    return undefined;
+  }
+  return { lat, lng };
+}
 
 export function toCatch(row: CatchRow): Catch {
+  const point = toPoint(row);
+  const rod = optionalText(row.rod);
+  const reel = optionalText(row.reel);
+  const line = optionalText(row.line);
   return {
     id: row.id,
     userId: row.user_id,
@@ -32,6 +60,10 @@ export function toCatch(row: CatchRow): Catch {
     bait: row.bait ?? undefined,
     place: row.place ?? undefined,
     fisheryId: row.fishery_id ?? undefined,
+    ...(point ?? {}),
+    ...(rod ? { rod } : {}),
+    ...(reel ? { reel } : {}),
+    ...(line ? { line } : {}),
   };
 }
 
@@ -56,11 +88,18 @@ export interface NewCatch {
   place?: string;
   /** Pesqueiro onde pescou (entra no ranking do local; o servidor tira se for privada). */
   fisheryId?: string;
+  /** Ponto da captura (T-28): os dois juntos ou nenhum. Só o dono vê. */
+  lat?: number;
+  lng?: number;
+  /** Equipamento (T-28): até 60 caracteres cada (o banco confere). */
+  rod?: string;
+  reel?: string;
+  line?: string;
 }
 
 /**
- * Registra a captura. O banco valida (teto plausível, cota Free), carimba a data e
- * desbloqueia a espécie na Dex; erros voltam como AppError (size_exceeds_max...).
+ * Registra a captura. O banco valida (teto plausível, anti-spam, limites de texto e do ponto),
+ * carimba a data e desbloqueia a espécie na Dex; erros voltam como AppError (size_exceeds_max...).
  */
 export async function insertCatch(input: NewCatch): Promise<Catch> {
   const { data, error } = await getSupabase()
@@ -74,6 +113,11 @@ export async function insertCatch(input: NewCatch): Promise<Catch> {
       bait: input.bait ?? null,
       place: input.place ?? null,
       fishery_id: input.fisheryId ?? null,
+      lat: input.lat ?? null,
+      lng: input.lng ?? null,
+      rod: input.rod ?? null,
+      reel: input.reel ?? null,
+      line: input.line ?? null,
     })
     .select(CATCH_COLUMNS)
     .single<CatchRow>();
@@ -185,7 +229,21 @@ export interface CatchPatch {
   isPrivate: boolean;
   bait?: string;
   place?: string;
+  /** T-28: ponto e equipamento — só o que mudou (ver `CatchExtrasPatch`). */
+  extras?: CatchExtrasPatch;
 }
+
+/**
+ * Ponto e equipamento na edição (T-28). Só vão para o banco as chaves presentes (o que mudou);
+ * `null` apaga. Os nomes são os das colunas (lat, lng, rod, reel, line).
+ */
+export type CatchExtrasPatch = Partial<{
+  lat: number | null;
+  lng: number | null;
+  rod: string | null;
+  reel: string | null;
+  line: string | null;
+}>;
 
 /** Edita a própria captura. O banco repete as regras do registro (teto plausível etc.). */
 export async function updateCatch(id: string, patch: CatchPatch): Promise<Catch> {
@@ -199,6 +257,7 @@ export async function updateCatch(id: string, patch: CatchPatch): Promise<Catch>
       is_private: patch.isPrivate,
       bait: patch.bait ?? null,
       place: patch.place ?? null,
+      ...patch.extras,
     })
     .eq('id', id)
     .select(CATCH_COLUMNS)

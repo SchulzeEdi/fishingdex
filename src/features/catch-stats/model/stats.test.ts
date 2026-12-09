@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { AppError } from '@/shared/api';
+import { translate } from '@/shared/i18n';
 
 import { SAMPLE_TOTAL, lastTwelveMonths, sampleStats } from './sample';
 import {
@@ -24,6 +25,7 @@ import {
   normalizeTimeZone,
   parseCatchStats,
   speciesLabel,
+  statSections,
   statsGate,
   summarize,
   withAllHourBands,
@@ -405,5 +407,80 @@ describe('fuso do aparelho', () => {
   it('lê o fuso do motor JS (ou null)', () => {
     const tz = deviceTimeZone();
     expect(tz === null || normalizeTimeZone(tz) === tz).toBe(true);
+  });
+});
+
+// T-28: com a vara, o molinete e a linha anotados no registro, os cards de equipamento aparecem.
+describe('T-28 — cards de equipamento nas estatísticas (CA-5)', () => {
+  const withGear = {
+    ...rpcResponse,
+    by_rod: [
+      {
+        key: 'vara 1,80 m',
+        label: 'Vara 1,80 m',
+        count: 2,
+        best_cm: 45,
+        best_kg: 1.8,
+        best_species: 'tilapia',
+        best_catch_id: 'c1',
+      },
+    ],
+    by_reel: [
+      {
+        key: 'molinete 2000',
+        label: 'Molinete 2000',
+        count: 2,
+        best_cm: 45,
+        best_kg: null,
+        best_species: 'tilapia',
+        best_catch_id: 'c1',
+      },
+    ],
+    by_line: [
+      {
+        key: '0,30 mm',
+        label: '0,30 mm',
+        count: 1,
+        best_cm: 45,
+        best_kg: null,
+        best_species: 'tilapia',
+        best_catch_id: 'c1',
+      },
+    ],
+  };
+
+  it('CA-5: com dados de equipamento, mostra os cards de vara, molinete/carretilha e linha', () => {
+    const stats = parseCatchStats(withGear)!;
+    const sections = statSections(stats);
+    expect(sections.map((s) => s.dimension)).toEqual([
+      'species',
+      'bait',
+      'hour',
+      'fishery',
+      'rod',
+      'reel',
+      'line',
+    ]);
+    const rod = sections.find((s) => s.dimension === 'rod')!;
+    expect(rod.title).toBe('stats.byRod');
+    expect(itemLabel('rod', rod.items[0]!, 'pt')).toBe('Vara 1,80 m');
+    expect(sections.find((s) => s.dimension === 'reel')!.title).toBe('stats.byReel');
+    expect(sections.find((s) => s.dimension === 'line')!.title).toBe('stats.byLine');
+  });
+
+  it('CA-5: sem equipamento anotado, os cards de equipamento não aparecem (nem vazios)', () => {
+    const sections = statSections(parseCatchStats(rpcResponse)!);
+    expect(sections.map((s) => s.dimension)).toEqual(['species', 'bait', 'hour', 'fishery']);
+  });
+
+  it('CA-5: a prévia do Free continua curta (isca e horário)', () => {
+    const sections = statSections(parseCatchStats(withGear)!, true);
+    expect(sections.map((s) => s.dimension)).toEqual(['bait', 'hour']);
+  });
+
+  it('CA-5: o convite do Pro volta a citar equipamento, nos 3 idiomas', () => {
+    expect(translate('pt', 'stats.lockedMessage')).toMatch(/equipamento/);
+    expect(translate('es', 'stats.lockedMessage')).toMatch(/equipo/);
+    expect(translate('en', 'stats.lockedMessage')).toMatch(/gear/);
   });
 });

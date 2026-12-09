@@ -113,6 +113,13 @@ export function CatchScreen({ catchId }: { catchId: string }) {
         ) : null}
         {entry.bait ? <Detail label={t('catch.bait')} value={entry.bait} /> : null}
         {entry.place ? <Detail label={t('register.place')} value={entry.place} /> : null}
+        {/* T-28: só o dono chega aqui; o ponto em si fica no mapa dos meus pontos. */}
+        {entry.lat !== undefined && entry.lng !== undefined ? (
+          <Detail label={t('register.location')} value={t('catch.pointSaved')} />
+        ) : null}
+        {entry.rod ? <Detail label={t('register.rod')} value={entry.rod} /> : null}
+        {entry.reel ? <Detail label={t('register.reel')} value={entry.reel} /> : null}
+        {entry.line ? <Detail label={t('register.line')} value={entry.line} /> : null}
         <Detail label={t('catch.registered')} value={formatRelativeTime(locale, entry.caughtAt)} />
       </View>
 

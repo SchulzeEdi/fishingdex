@@ -199,6 +199,37 @@ export function withAllHourBands(items: readonly StatItem[]): StatItem[] {
   return HOUR_BANDS.map((band) => byKey.get(band) ?? emptyItem(band));
 }
 
+/** Um card de grupo na tela (espécie, isca, horário, pesqueiro, vara, molinete, linha). */
+export interface StatSection {
+  dimension: StatDimension;
+  title: `stats.by${'Species' | 'Bait' | 'Hour' | 'Fishery' | 'Rod' | 'Reel' | 'Line'}`;
+  items: StatItem[];
+}
+
+/**
+ * Cards da tela, na ordem, só os que têm dados. Os de vara, molinete/carretilha e linha aparecem
+ * quando o pescador anotou o equipamento no registro (T-28). A prévia do Free fica mais curta
+ * (isca e horário) para o convite do Pro aparecer sem rolar muito.
+ */
+export function statSections(stats: CatchStats, preview = false): StatSection[] {
+  const hours = stats.byHour.length > 0 ? withAllHourBands(stats.byHour) : [];
+  const sections: StatSection[] = preview
+    ? [
+        { dimension: 'bait', title: 'stats.byBait', items: stats.byBait },
+        { dimension: 'hour', title: 'stats.byHour', items: hours },
+      ]
+    : [
+        { dimension: 'species', title: 'stats.bySpecies', items: stats.bySpecies },
+        { dimension: 'bait', title: 'stats.byBait', items: stats.byBait },
+        { dimension: 'hour', title: 'stats.byHour', items: hours },
+        { dimension: 'fishery', title: 'stats.byFishery', items: stats.byFishery },
+        { dimension: 'rod', title: 'stats.byRod', items: stats.byRod },
+        { dimension: 'reel', title: 'stats.byReel', items: stats.byReel },
+        { dimension: 'line', title: 'stats.byLine', items: stats.byLine },
+      ];
+  return sections.filter((s) => s.items.length > 0);
+}
+
 /** Maior contagem da lista (escala das barras). */
 export function maxCount(values: readonly { count: number }[]): number {
   return values.reduce((max, v) => Math.max(max, v.count), 0);
