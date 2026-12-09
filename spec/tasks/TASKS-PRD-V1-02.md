@@ -265,7 +265,8 @@ PRD-V1-01). Nenhuma task nova.
 - estimativa: M
 - depende_de: [T-14]
 - branch: feature/painel-tracao
-- pr: (a abrir)
+- pr: #59 (https://github.com/SchulzeEdi/fishingdex/pull/59) — rota `/admin-traction`; merge só
+  depois da release da Fase A (T-16)
 - decisões: D-22 · RF-9
 - criterios_de_aceite:
   - [ ] CA-1: Rota só para admin (mesmo padrão de `admin-catches`/`admin-fisheries`), consumindo
