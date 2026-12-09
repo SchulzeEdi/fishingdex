@@ -34,6 +34,10 @@ Sem UTM, o botão manda `utm_source=site&utm_medium=landing`. Teste o QR no celu
 ## Cuidados
 
 - O botão da Google Play só abre a ficha para o público depois que a versão de produção for aprovada.
-- Preços e limites citados (Free 3 capturas/mês + 3 por vídeo; Pro R$ 19,90/mês ou R$ 149/ano;
-  US$ 6,99 / 49,99) seguem `spec/monetization.md` — mudou lá, mude aqui.
+- Planos citados seguem o PRD-V1-02 (CHG-017) e `spec/monetization.md` — mudou lá, mude aqui:
+  Free registra sem limite, com anúncios, e aparece no feed e nos rankings (D-15, D-16); Pro = sem
+  anúncios + estatísticas + mapa dos meus pontos + selo (D-19), R$ 19,90/mês ou R$ 149/ano;
+  US$ 6,99 / 49,99 (D-23). A lista do Pro na landing usa os mesmos textos da tela `/pro`
+  (`paywall.perk*` em `src/shared/i18n/messages.ts`); o teste `scripts/release/release-texts.test.ts`
+  confere os 3 idiomas, os preços e que IA por foto, comentários e notificações não aparecem.
 - Nada de "avalie com 5 estrelas" ou prêmio por avaliação na página (política da Play).

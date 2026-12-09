@@ -1,87 +1,141 @@
 # Ficha da loja (Google Play) — textos
 
 Pronto para colar no Play Console › Presença na loja › Ficha principal. Idioma padrão:
-**português (Brasil)**; adicionar traduções **es-419** e **en-US**.
+**português (Brasil)**; adicionar traduções **es-419** e **en-US**. Cole o conteúdo de cada bloco
+como está (cada parágrafo numa linha só).
 
 Limites da Play: título ≤ 30 caracteres · descrição curta ≤ 80 · descrição completa ≤ 4000.
+O teste `scripts/release/release-texts.test.ts` confere os limites e o conteúdo.
+
+**Versão 1.2.0 (PRD-V1-02 / CHG-017, T-25):** o Free registra sem limite e aparece no feed e nos
+rankings; o ranking do mês vale em todo pesqueiro aprovado; a captura sai como imagem para
+compartilhar; o Pro passa a ser sem anúncios + estatísticas + mapa dos meus pontos + selo, com os
+mesmos preços. Atualize a ficha **junto com o envio da 1.2.0** (T-26): antes disso o app publicado
+ainda mostra a cota de capturas. Notas da versão em [`notas-da-versao.md`](./notas-da-versao.md).
+Se a T-28 (local e equipamento opcionais no registro) não entrar na 1.2.0, tire "equipamento (vara,
+molinete e linha)" do primeiro item da lista.
+
+Sem preço na ficha: a Play mostra a faixa de preço das compras no app, na moeda de quem vê.
 
 ## pt-BR
 
-**Título:** fishingdex: diário de pesca
+**Título:**
 
-**Descrição curta:** Registre capturas, colecione espécies e dispute o ranking do maior peixe.
+```text
+fishingdex: diário de pesca
+```
+
+**Descrição curta:**
+
+```text
+Registre capturas sem limite, colecione espécies e dispute o ranking do mês.
+```
 
 **Descrição completa:**
 
+```text
 O fishingdex é a Pokédex do pescador esportivo.
 
-Registre cada captura com foto, espécie e tamanho e monte o seu diário de pesca. Cada espécie
-nova que você pega é desbloqueada na sua Coleção — com número, raridade e progresso. As que
-faltam aparecem como silhueta misteriosa, esperando a próxima pescaria.
+Registre cada captura com foto, espécie e tamanho e monte o seu diário de pesca, de graça e sem limite. Cada espécie nova que você pega é desbloqueada na sua Coleção, com número, raridade e progresso. As que faltam aparecem como silhueta misteriosa, esperando a próxima pescaria.
 
-• Diário de capturas: foto, espécie, tamanho, peso, isca e local
+Suas capturas aparecem no feed da comunidade e disputam o ranking, no plano grátis também. Pescou num pesqueiro? Marque na captura e dispute o maior peixe do mês com quem pesca lá. Depois, compartilhe a captura no grupo do WhatsApp.
+
+• Diário de capturas: foto, espécie, tamanho, peso, isca e, se quiser, local e equipamento (vara, molinete e linha)
 • Coleção de espécies (Dex) de água doce e salgada, com o catálogo da sua região
 • Raridade: comum, incomum, rara e lendária
-• Ranking do maior peixe por mês, ano ou de todos os tempos, por país
-• Feed das capturas da comunidade
+• Ranking do maior peixe por mês, ano ou de todos os tempos, por país e por espécie
+• Ranking do mês em todo pesqueiro aprovado, com o maior do mês em destaque
+• Compartilhar: imagem da captura pronta para o WhatsApp e o Instagram
+• Feed das capturas da comunidade: curta e siga outros pescadores
+• Pesqueiros perto de você: pesque-pague, pesca esportiva e camping no mapa, com WhatsApp e rota
 • Local privado: ninguém vê onde foi a pescaria
 • Anti "mentira de pescador": tamanhos acima do plausível para a espécie não passam
 • Em português, espanhol e inglês, com tema claro e escuro
 
-Plano Free (com anúncios): feed, ranking e 3 capturas por mês — assista a um vídeo e ganhe
-capturas extras. Plano Pro: sem anúncios, capturas ilimitadas e suas capturas no feed e no ranking.
+Plano Free (com anúncios): capturas sem limite, que aparecem no feed e disputam os rankings.
+
+Plano Pro: sem anúncios, estatísticas do pescador (a espécie, a isca, o horário e o pesqueiro que mais deram peixe), mapa dos seus pontos de pesca (só você vê) e selo Pro ao lado do seu nome.
+```
 
 ## es-419
 
-**Título:** fishingdex: diario de pesca
+**Título:**
 
-**Descripción breve:** Registra capturas, colecciona especies y pelea el ranking del pez más grande.
+```text
+fishingdex: diario de pesca
+```
+
+**Descripción breve:**
+
+```text
+Registra capturas sin límite, colecciona especies y pelea el ranking del mes.
+```
 
 **Descripción completa:**
 
+```text
 fishingdex es la Pokédex del pescador deportivo.
 
-Registra cada captura con foto, especie y tamaño y arma tu diario de pesca. Cada especie nueva
-que pescas se desbloquea en tu Colección, con número, rareza y progreso. Las que faltan
-aparecen como silueta misteriosa, esperando la próxima salida.
+Registra cada captura con foto, especie y medida y arma tu diario de pesca, gratis y sin límite. Cada especie nueva que pescas se desbloquea en tu Colección, con número, rareza y progreso. Las que faltan aparecen como silueta misteriosa, esperando la próxima salida.
 
-• Diario de capturas: foto, especie, tamaño, peso, señuelo y lugar
+Tus capturas aparecen en el feed de la comunidad y compiten en el ranking, también en el plan gratis. ¿Pescaste en un pesquero? Márcalo en la captura y compite por el pez más grande del mes con quienes pescan ahí. Después, comparte la captura en el grupo de WhatsApp.
+
+• Diario de capturas: foto, especie, medida, peso, señuelo y, si quieres, lugar y equipo (caña, reel y línea)
 • Colección de especies (Dex) de agua dulce y salada, con el catálogo de tu región
 • Rareza: común, poco común, rara y legendaria
-• Ranking del pez más grande por mes, año o de siempre, por país
-• Feed con las capturas de la comunidad
+• Ranking del pez más grande por mes, año o de siempre, por país y por especie
+• Ranking del mes en todo pesquero aprobado, con el más grande del mes destacado
+• Compartir: imagen de la captura lista para WhatsApp e Instagram
+• Feed con las capturas de la comunidad: da me gusta y sigue a otros pescadores
+• Pesqueros cerca de ti: pesca y pague, pesca deportiva y camping en el mapa, con WhatsApp y cómo llegar
 • Lugar privado: nadie ve dónde fue la pesca
-• Sin "mentiras de pescador": tamaños por encima de lo plausible para la especie no pasan
+• Sin "mentiras de pescador": medidas por encima de lo plausible para la especie no pasan
 • En español, portugués e inglés, con tema claro y oscuro
 
-Plan Free (con anuncios): feed, ranking y 3 capturas por mes — mira un video y gana capturas
-extra. Plan Pro: sin anuncios, capturas ilimitadas y tus capturas en el feed y el ranking.
+Plan Free (con anuncios): capturas sin límite, que aparecen en el feed y compiten en los rankings.
+
+Plan Pro: sin anuncios, estadísticas del pescador (la especie, el señuelo, el horario y el pesquero que más peces te dieron), mapa de tus puntos de pesca (solo tú lo ves) e insignia Pro junto a tu nombre.
+```
 
 ## en-US
 
-**Title:** fishingdex: fishing log
+**Title:**
 
-**Short description:** Log catches, collect species and compete for the biggest fish ranking.
+```text
+fishingdex: fishing log
+```
+
+**Short description:**
+
+```text
+Log unlimited catches, collect species and compete in the monthly ranking.
+```
 
 **Full description:**
 
+```text
 fishingdex is the Pokédex for sport anglers.
 
-Log every catch with a photo, species and size to build your fishing log. Every new species
-you land unlocks in your Collection — with a number, rarity and progress. The ones you're
-missing show up as a mystery silhouette, waiting for your next trip.
+Log every catch with a photo, species and size to build your fishing log, free and with no limits. Every new species you land unlocks in your Collection, with a number, rarity and progress. The ones you're missing show up as a mystery silhouette, waiting for your next trip.
 
-• Catch log: photo, species, size, weight, lure and spot
+Your catches show in the community feed and compete in the ranking, on the free plan too. Fished at a fishing spot? Tag it on your catch and compete for the biggest fish of the month with everyone who fishes there. Then share your catch with your group chat.
+
+• Catch log: photo, species, size, weight, lure and, if you want, location and gear (rod, reel and line)
 • Species collection (Dex) for freshwater and saltwater, using your region's catalog
 • Rarity: common, uncommon, rare and legendary
-• Biggest-fish ranking by month, year or all time, by country
-• Community catch feed
+• Biggest-fish ranking by month, year or all time, by country and by species
+• Monthly ranking at every approved fishing spot, with the month's biggest fish on top
+• Share: an image of your catch ready for WhatsApp and Instagram
+• Community catch feed: like catches and follow other anglers
+• Fishing spots near you: pay lakes, catch-and-release spots and camping on a map, with WhatsApp and directions
 • Private spot: no one sees where you fished
 • No "fish tales": sizes above what's plausible for the species are rejected
 • In English, Portuguese and Spanish, with light and dark themes
 
-Free plan (with ads): feed, ranking and 3 catches a month — watch a video for extra catches.
-Pro plan: no ads, unlimited catches and your catches in the feed and ranking.
+Free plan (with ads): unlimited catches that show in the feed and compete in the rankings.
+
+Pro plan: no ads, angler stats (the species, lure, time of day and fishing spot that landed the most fish), a map of your catch spots (only you see it) and a Pro badge next to your name.
+```
 
 ## Classificação e categoria
 
@@ -116,6 +170,12 @@ Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicaçã
 | Identificadores do dispositivo ou outros | ID de publicidade | Coletado e **compartilhado** (AdMob) — finalidade: publicidade e marketing, prevenção de fraudes |
 | Atividade no app | Interações no app | Coletado e compartilhado (AdMob) — publicidade, análise |
 | Informações e desempenho do app | Registros de falhas, diagnósticos | Coletado e compartilhado (AdMob) — análise |
+
+> **Conferir no envio da 1.2.0 (T-26):** a localização do aparelho já é declarada desde os
+> pesqueiros (Localização aproximada e precisa: coletadas, opcionais, Funcionalidade do app, não
+> compartilhadas; ver `pesqueiros.md`, item 2). Com a T-28 a captura pode guardar o ponto onde foi
+> pescada (opcional): confirme que a declaração cobre esse uso e atualize a linha "Local" acima,
+> que ainda fala em "texto livre (sem GPS)".
 
 ## Recursos gráficos
 
