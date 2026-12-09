@@ -191,11 +191,12 @@ PRD-V1-01). Nenhuma task nova.
   entra no build 1.2.0)
 
 ### [T-20] Estatísticas do pescador (Pro)  ← valor novo do Pro (@receita: leva ao /pro)
-- estado: todo
+- estado: doing
 - camada: Full
 - estimativa: G
 - depende_de: []
 - branch: feature/estatisticas-pro
+- pr: #56 (https://github.com/SchulzeEdi/fishingdex/pull/56)
 - decisões: D-19 · RF-5 · RNF-4
 - criterios_de_aceite:
   - [ ] CA-1: RPC `my_catch_stats()` só com as capturas de `auth.uid()`: por espécie, isca, vara,
