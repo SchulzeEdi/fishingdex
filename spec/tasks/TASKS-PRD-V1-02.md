@@ -109,19 +109,21 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA-1..CA-4 com teste passando + PR merge na main (sem aplicar em produção)
 
 ### [T-15] Termos e Privacidade: captura do Free passa a ser pública (pt/es/en)
-- estado: todo
+- estado: doing (PR aberto; merge só junto da release da Fase A — T-16)
 - camada: Site
 - estimativa: P
 - depende_de: []
 - branch: docs/termos-free-visivel
+- pr: #50 (https://github.com/SchulzeEdi/fishingdex/pull/50)
 - decisões: D-15, D-16, D-20 · RF-10
 - criterios_de_aceite:
-  - [ ] CA-1: `public/privacy.html`, `public/terms.html` e `docs/legal/*` dizem, nos 3 idiomas, que
+  - [x] CA-1: `public/privacy.html`, `public/terms.html` e `docs/legal/*` dizem, nos 3 idiomas, que
     toda captura com foto (Free ou Pro) aparece no feed, nos rankings e no perfil público; local
     privado continua oculto; compartilhar gera imagem no aparelho e conta o toque.
-  - [ ] CA-2: Some a menção a "3 capturas por mês"/vídeo recompensado nesses textos; data de
+  - [x] CA-2: Some a menção a "3 capturas por mês"/vídeo recompensado nesses textos; data de
     atualização nova.
-- teste: teste de conteúdo (Vitest lendo os HTML) verificando CA-1/CA-2 nos 3 idiomas.
+- teste: teste de conteúdo (Vitest lendo os HTML) verificando CA-1/CA-2 nos 3 idiomas —
+  `scripts/legal/legal-pages.test.ts` (HTML + Markdown, pt/en/es).
 - DoD: build verde + testes + PR merge na main — **publicar só junto com a release da Fase A (T-16)**
 
 ### [T-16] Release da Fase A (banco em produção + site)
