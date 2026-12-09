@@ -29,9 +29,11 @@
 ## PRDs
 | PRD | Titulo | Status |
 |-----|--------|--------|
-| PRD-V1-01 | fishingdex MVP (diario + ranking + marketplace) | aprovado |
+| PRD-V1-01 | fishingdex MVP (diario + ranking + marketplace) | aprovado (emendado por CHG-017) |
+| PRD-V1-02 | Tração — abrir o app para a comunidade (Free visível e sem limite, ranking do mês no pesqueiro, compartilhar captura, Pro com estatísticas/mapa/selo, meta de 60 dias) | aprovado (CHG-017) — tasks em `spec/tasks/TASKS-PRD-V1-02.md` |
 
 ## Sprint atual
+- **SPRINT-008 (tracao)** — PRD-V1-02 / CHG-017: Free visível e sem cota (Fase A, banco + Termos), app 1.2.0 com ranking do mês em todo pesqueiro, compartilhar captura e Pro com estatísticas/mapa/selo (Fase B). Tasks T-12..T-26. Ver `spec/sprints/SPRINT-008-tracao.md`.
 - **SPRINT-007 (online-supabase)** — contas reais, regras no banco (RLS/triggers/RPC), feed e ranking entre usuários, exclusão de conta, denúncia, termos, preferências de idioma/moeda. Ver `spec/sprints/SPRINT-007-online-supabase.md`.
 - **SPRINT-006 (ui-design-system-android)** — design system v2 em todas as telas, fluxos do MVP no app com dados locais, Expo SDK 58 (targetSdk 36) e Android pronto para a Play (EAS apk/aab, ícones, ficha da loja, política de privacidade). Ver `spec/sprints/SPRINT-006-ui-design-system-android.md`.
 
@@ -75,12 +77,22 @@
 | D-6 | Ranking por tamanho (foto obrigatoria); recortes global/especie/periodo/pais | PRD-V1-01 | vigente |
 | D-7 | Social = seguir + curtir, sem comentarios | PRD-V1-01 | vigente |
 | D-8 | Marketplace so contato WhatsApp, sem agendamento interno na V1 | PRD-V1-01 | vigente |
-| D-9 | ~~Free = 3 capturas/mes isolado~~ → **Free vê feed/ranking com anúncios + até 3 capturas extras por vídeo; Pro = sem anúncios, ilimitado e visível** (CHG-005); ~~listagem de pesqueiro paga~~ → **pesqueiro Básico grátis (moderado) + Parceiro pago R$ 79 / US$ 29 por mês, vendido fora do app** (CHG-006) | PRD-V1-01 / CHG-005 / CHG-006 | vigente |
+| D-9 | ~~Free = 3 capturas/mes isolado~~ → **Free vê feed/ranking com anúncios + até 3 capturas extras por vídeo; Pro = sem anúncios, ilimitado e visível** (CHG-005) → **Free visível e sem cota (anti-spam 20/dia), sem vídeo recompensado; Pro = sem anúncios + estatísticas + mapa dos pontos + selo** (CHG-017, D-15/D-16/D-19); ~~listagem de pesqueiro paga~~ → **pesqueiro Básico grátis (moderado) + Parceiro pago R$ 79 / US$ 29 por mês, vendido fora do app** (CHG-006) | PRD-V1-01 / CHG-005 / CHG-006 / CHG-017 | vigente |
 | D-10 | Online-only na V1 (sem offline/sync) | PRD-V1-01 | vigente |
 | D-11 | Catalogo de especies por curadoria posterior | PRD-V1-01 | vigente |
 | D-12 | Colecao de especies (Dex/Pokedex) | PRD-V1-01 / CHG-002 | vigente |
 | D-13 | Integridade do ranking: tetos por especie + denuncia | PRD-V1-01 / CHG-002 | vigente |
 | D-14 | Catalogo regionalizado (regions[] por mercado) | PRD-V1-01 / CHG-002 | vigente |
+| D-15 | Free aparece no feed e no ranking (altera D-9) | PRD-V1-02 / CHG-017 | vigente |
+| D-16 | Captura sem limite no Free (anti-spam 20/dia); fim do vídeo recompensado (altera D-9) | PRD-V1-02 / CHG-017 | vigente |
+| D-17 | Ranking do pesqueiro aberto em todo pesqueiro aprovado, padrão "do mês" (altera CHG-007) | PRD-V1-02 / CHG-017 | vigente |
+| D-18 | Login continua obrigatório (sem modo visitante) | PRD-V1-02 / CHG-017 | vigente |
+| D-19 | Pro = sem anúncios + estatísticas + mapa dos meus pontos + selo | PRD-V1-02 / CHG-017 | vigente |
+| D-20 | Compartilhar captura como imagem (WhatsApp/Instagram) com marca e link | PRD-V1-02 / CHG-017 | vigente |
+| D-21 | BR, AR e EUA com o mesmo esforço | PRD-V1-02 / CHG-017 | vigente |
+| D-22 | Meta de 60 dias: 10 pesqueiros e 50 pescadores com 2+ capturas | PRD-V1-02 / CHG-017 | vigente |
+| D-23 | Preços do Pro e do Parceiro mantidos | PRD-V1-02 / CHG-017 | vigente |
+| D-24 | Congelar recursos fora do PRD-V1-02 até ler a meta | PRD-V1-02 / CHG-017 | a confirmar |
 
 ## Bugs
 **Em aberto:**
@@ -131,6 +143,7 @@
 | CHG-014 | PRD (engajamento) + modelo de dados + Privacidade | Notificações push: curtida, seguidor, passou no ranking, pesqueiro aprovado; liga/desliga no Perfil | migration `push_notifications` (pg_net → Expo Push), expo-notifications, FCM (docs/release/push-e-travamentos.md), build novo. Ver `spec/changes/CHG-014-*.md` |
 | CHG-015 | CHG-006 + monetização B2B + ADR-0004 | Plano Parceiro assinado pelo site (Stripe) e ativado/renovado sozinho pelo webhook | migration `partner_billing`, função `stripe-webhook`, links públicos (docs/release/parceiro-stripe.md). Ver `spec/changes/CHG-015-*.md` |
 | CHG-016 | CHG-001 + ADR-0004 + D-5 | Preparo do iPhone: config iOS, Entrar com Apple, cobrança App Store (RevenueCat) e AdMob iOS | expo-apple-authentication; falta conta Apple (docs/release/ios.md). Ver `spec/changes/CHG-016-*.md` |
+| CHG-017 | PRD-V1-01 (D-9, RF-7) + CHG-005 + CHG-007 + monetization | PRD-V1-02 (tração): Free visível e sem cota, ranking do pesqueiro aberto, compartilhar captura, Pro com estatísticas/mapa/selo, painel de tração | Fase A (banco + Termos/Privacidade, vale para os apps publicados) e Fase B (app 1.2.0). Tasks em `spec/tasks/TASKS-PRD-V1-02.md`. Ver `spec/changes/CHG-017-*.md` |
 | CHG-007 | PRD-V1-01 (RF-6, D-6) + CHG-006 | Ranking por pesqueiro (captura marcada no pesqueiro, benefício do Parceiro) + denúncia de pesqueiro (UGC) + links legais em fishingdex.app | Migration `fishery_ranking_reports`; seletor de pesqueiro no registro. Ver `spec/changes/CHG-007-*.md` |
 | CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |
