@@ -4,18 +4,36 @@ import { withTimeout } from '@/shared/lib';
 
 import { CARD_PIXELS, type CardStyle } from '../lib/card-layout';
 import { drawShareCard, type CardPhoto } from '../lib/draw-card';
+import { photoAttemptMs } from '../lib/photo-budget';
 import { deliverWebImage, type WebShareEnv } from '../lib/web-share';
-import { shareFileName, type ShareCard, type ShareCardLines } from '../model/share-card';
-import type { ShareOutcome } from '../model/share-flow';
+import {
+  shareFileName,
+  type ShareCard,
+  type ShareCardLines,
+  type ShareCatch,
+} from '../model/share-card';
+import { PREPARE_TIMEOUT_MS, type ShareOutcome } from '../model/share-flow';
 import { CARD_STYLE } from './card-style';
 import { CARD_JPEG_QUALITY, RENDER_TIMEOUT_MS, type CardRenderer } from './renderer-types';
 
-/** Foto que não carrega nesse prazo vira a silhueta (RNF-3). */
-const PHOTO_TIMEOUT_MS = 2500;
+// Orçamento do site (RNF-3 e o gesto do toque): o Chrome só deixa abrir a folha do Web Share até
+// ~5 s depois do toque. Fontes e foto começam juntas, no toque, em paralelo com as buscas extras, e
+// tudo termina dentro de PREPARE_BUDGET_MS; desenhar + gerar o JPEG leva poucas centenas de ms.
+// Pior caso até o `navigator.share`: ~2,4 s + desenho ≈ 3 s.
+
+/** Fim do preparo (fontes + foto, inclusive a nova tentativa), contado do toque. */
+const PREPARE_BUDGET_MS = PREPARE_TIMEOUT_MS - 100;
 /** As fontes já foram carregadas pelo app (expo-font); aqui só se garante que o canvas as tem. */
 const FONTS_TIMEOUT_MS = 1000;
+/** Nova tentativa da foto só se ainda sobrar pelo menos isso do orçamento. */
+const MIN_RETRY_MS = 700;
 /** Tempo para o navegador começar o download antes de liberar o arquivo da memória. */
 const REVOKE_AFTER_MS = 30_000;
+
+/** Preparo no site: a foto decodificada (null = silhueta). */
+interface WebPrep {
+  photo: CardPhoto | null;
+}
 
 function loadImage(url: string): Promise<CardPhoto> {
   return new Promise((resolve, reject) => {
@@ -29,22 +47,22 @@ function loadImage(url: string): Promise<CardPhoto> {
 }
 
 /**
- * Foto da captura para o canvas. A `<img>` da tela foi baixada sem CORS e o cache dela pode não
- * servir para o canvas: na falha, tenta de novo com um parâmetro que fura o cache. Sem foto, o card
- * sai com a silhueta.
+ * Foto da captura para o canvas, dentro do orçamento. A `<img>` da tela foi baixada sem CORS e o
+ * cache dela pode não servir para o canvas: na falha, tenta de novo com um parâmetro que fura o
+ * cache — só se ainda houver tempo (`photoAttemptMs`). Sem foto, o card sai com a silhueta.
  */
-async function loadPhoto(url: string): Promise<CardPhoto | null> {
-  const attempt = (src: string) =>
-    withTimeout(loadImage(src), PHOTO_TIMEOUT_MS, () => new Error('photo_timeout'));
-  try {
-    return await attempt(url);
-  } catch {
+async function loadPhoto(url: string, deadline: number): Promise<CardPhoto | null> {
+  const retryUrl = `${url}${url.includes('?') ? '&' : '?'}card=1`;
+  for (const src of [url, retryUrl]) {
+    const ms = photoAttemptMs(deadline - Date.now(), MIN_RETRY_MS, src !== url);
+    if (ms <= 0) return null;
     try {
-      return await attempt(`${url}${url.includes('?') ? '&' : '?'}card=1`);
+      return await withTimeout(loadImage(src), ms, () => new Error('photo_timeout'));
     } catch {
-      return null;
+      // segue para a nova tentativa (se couber no orçamento)
     }
   }
+  return null;
 }
 
 async function loadFonts(style: CardStyle): Promise<void> {
@@ -58,6 +76,16 @@ async function loadFonts(style: CardStyle): Promise<void> {
   ).catch(() => undefined);
 }
 
+/** Fontes e foto juntas, a partir do toque. */
+async function prepare(c: ShareCatch): Promise<WebPrep> {
+  const deadline = Date.now() + PREPARE_BUDGET_MS;
+  const [, photo] = await Promise.all([
+    loadFonts(CARD_STYLE),
+    c.photoUrl ? loadPhoto(c.photoUrl, deadline) : Promise.resolve(null),
+  ]);
+  return { photo };
+}
+
 function toJpeg(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -68,16 +96,21 @@ function toJpeg(canvas: HTMLCanvasElement): Promise<Blob> {
   });
 }
 
-async function renderCard(card: ShareCard, lines: ShareCardLines): Promise<File> {
-  await loadFonts(CARD_STYLE);
-  const photo = card.photoUrl ? await loadPhoto(card.photoUrl) : null;
+async function renderCard(
+  card: ShareCard,
+  lines: ShareCardLines,
+  prepared: WebPrep | null,
+): Promise<File> {
   const canvas = document.createElement('canvas');
   canvas.width = CARD_PIXELS.width;
   canvas.height = CARD_PIXELS.height;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('canvas_unavailable');
   ctx.imageSmoothingQuality = 'high';
-  drawShareCard(ctx, lines, CARD_STYLE, { makePath: (d) => new Path2D(d), photo });
+  drawShareCard(ctx, lines, CARD_STYLE, {
+    makePath: (d) => new Path2D(d),
+    photo: card.photoUrl ? (prepared?.photo ?? null) : null,
+  });
   const blob = await toJpeg(canvas);
   return new File([blob], shareFileName(card), { type: 'image/jpeg' });
 }
@@ -108,10 +141,10 @@ function browserShareEnv(): WebShareEnv {
  * nova) e abre a folha de compartilhar do sistema com o arquivo (Web Share API); onde o navegador
  * não compartilha arquivo, baixa a imagem.
  */
-export function useCardRenderer(): CardRenderer<File> {
+export function useCardRenderer(): CardRenderer<File, WebPrep> {
   const render = useCallback(
-    (card: ShareCard, lines: ShareCardLines) =>
-      withTimeout(renderCard(card, lines), RENDER_TIMEOUT_MS, () => new Error('render_timeout')),
+    (card: ShareCard, lines: ShareCardLines, prepared: WebPrep | null) =>
+      withTimeout(renderCard(card, lines, prepared), RENDER_TIMEOUT_MS, () => new Error('render_timeout')),
     [],
   );
   const deliver = useCallback(
@@ -119,5 +152,5 @@ export function useCardRenderer(): CardRenderer<File> {
       deliverWebImage(file, browserShareEnv(), title),
     [],
   );
-  return { element: null, render, deliver };
+  return { element: null, prepare, render, deliver };
 }

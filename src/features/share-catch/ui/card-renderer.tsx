@@ -1,10 +1,10 @@
 import * as Sharing from 'expo-sharing';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { CARD_PIXELS } from '../lib/card-layout';
-import type { ShareCard, ShareCardLines } from '../model/share-card';
+import type { ShareCard, ShareCardLines, ShareCatch } from '../model/share-card';
 import type { ShareOutcome } from '../model/share-flow';
 import { CARD_JPEG_QUALITY, RENDER_TIMEOUT_MS, type CardRenderer } from './renderer-types';
 import { ShareCardView } from './share-card-view';
@@ -15,6 +15,11 @@ interface Job {
   photoUrl: string | null;
 }
 
+/** Preparo no app: a URL da foto já baixada para o cache de imagens (null = usar a silhueta). */
+export interface NativePrep {
+  photoUrl: string | null;
+}
+
 interface Pending {
   id: number;
   resolve: (uri: string) => void;
@@ -22,12 +27,19 @@ interface Pending {
   timer: ReturnType<typeof setTimeout>;
 }
 
+/** Baixa a foto para o cache no toque (em paralelo com as buscas): o card a lê de lá na hora. */
+async function prepare(c: ShareCatch): Promise<NativePrep> {
+  if (!c.photoUrl) return { photoUrl: null };
+  const ok = await Image.prefetch(c.photoUrl).catch(() => false);
+  return { photoUrl: ok ? c.photoUrl : null };
+}
+
 /**
- * App (T-19 CA-4): monta o card fora da tela, espera a foto, captura em 1080 × 1350 px com o
- * react-native-view-shot (arquivo temporário no aparelho, nada sobe para servidor) e abre a folha
+ * App (T-19 CA-4): baixa a foto no toque, monta o card fora da tela, captura em 1080 × 1350 px com
+ * o react-native-view-shot (arquivo temporário no aparelho, nada sobe para servidor) e abre a folha
  * de compartilhar do sistema com o expo-sharing (WhatsApp, Instagram, etc.).
  */
-export function useCardRenderer(): CardRenderer<string> {
+export function useCardRenderer(): CardRenderer<string, NativePrep> {
   const viewRef = useRef<ComponentRef<typeof View>>(null);
   const pending = useRef<Pending | null>(null);
   const nextId = useRef(0);
@@ -55,7 +67,7 @@ export function useCardRenderer(): CardRenderer<string> {
   );
 
   const render = useCallback(
-    (card: ShareCard, lines: ShareCardLines) =>
+    (card: ShareCard, lines: ShareCardLines, prepared: NativePrep | null) =>
       new Promise<string>((resolve, reject) => {
         if (pending.current) settle(pending.current.id)?.reject(new Error('superseded'));
         nextId.current += 1;
@@ -65,7 +77,8 @@ export function useCardRenderer(): CardRenderer<string> {
           RENDER_TIMEOUT_MS,
         );
         pending.current = { id, resolve, reject, timer };
-        setJob({ id, lines, photoUrl: card.photoUrl });
+        // Foto que não ficou pronta no orçamento do preparo: silhueta (RNF-3).
+        setJob({ id, lines, photoUrl: card.photoUrl ? (prepared?.photoUrl ?? null) : null });
       }),
     [settle],
   );
@@ -112,7 +125,7 @@ export function useCardRenderer(): CardRenderer<string> {
     </View>
   ) : null;
 
-  return { element, render, deliver };
+  return { element, prepare, render, deliver };
 }
 
 const styles = StyleSheet.create({

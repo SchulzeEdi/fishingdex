@@ -20,12 +20,15 @@ const base = (c: Partial<ShareCatch> = {}) => ({
   anglerName: 'Ana',
 });
 
-function steps(over: Partial<ShareCatchSteps<string>> = {}) {
+type Prep = { photo: string | null };
+
+function steps(over: Partial<ShareCatchSteps<string, Prep>> = {}) {
   const s = {
     logShare: vi.fn(async () => true),
     loadMonthRank: vi.fn(async () => 2 as number | null),
     loadFisheryName: vi.fn(async () => 'Pesqueiro da Ana' as string | null),
-    render: vi.fn(async (card: ShareCard) => `file:///card-${card.catchId}.jpg`),
+    prepare: vi.fn(async (c: ShareCatch) => ({ photo: c.photoUrl ?? null }) as Prep | null),
+    render: vi.fn(async (card: ShareCard, _prepared: Prep | null) => `file:///card-${card.catchId}.jpg`),
     deliver: vi.fn(async () => 'shared' as const),
     ...over,
   };
@@ -85,7 +88,7 @@ describe('shareCatch', () => {
     const { card } = await shareCatch(base(), s);
     expect(card.monthRank).toBe(2);
     expect(card.fisheryName).toBe('Pesqueiro da Ana');
-    expect(s.render).toHaveBeenCalledWith(card);
+    expect(s.render).toHaveBeenCalledWith(card, { photo: PHOTO });
     expect(s.deliver).toHaveBeenCalledWith('file:///card-c1.jpg', card);
   });
 
@@ -95,7 +98,6 @@ describe('shareCatch', () => {
     expect(s.loadFisheryName).not.toHaveBeenCalled();
     expect(s.loadMonthRank).not.toHaveBeenCalled();
     expect(card.fisheryName).toBeNull();
-    expect(card.placeName).toBeNull();
     expect(card.monthRank).toBeNull();
   });
 
@@ -111,10 +113,50 @@ describe('shareCatch', () => {
       loadMonthRank: vi.fn(async () => Promise.reject(new Error('offline'))),
       loadFisheryName: vi.fn(() => new Promise<string | null>(() => undefined)),
     });
-    const { card, outcome } = await shareCatch(base(), s, 10);
+    const { card, outcome } = await shareCatch(base(), s, { extraMs: 10, prepareMs: 10 });
     expect(outcome).toBe('shared');
     expect(card.monthRank).toBeNull();
     expect(card.fisheryName).toBeNull();
+  });
+
+  it('RNF-3: a foto começa a carregar no toque, junto com as buscas extras (não depois delas)', async () => {
+    let releaseRank: (v: number | null) => void = () => undefined;
+    let releaseFishery: (v: string | null) => void = () => undefined;
+    const s = steps({
+      loadMonthRank: vi.fn(() => new Promise<number | null>((r) => (releaseRank = r))),
+      loadFisheryName: vi.fn(() => new Promise<string | null>((r) => (releaseFishery = r))),
+    });
+    const running = shareCatch(base(), s);
+    await flush();
+    // As buscas ainda não voltaram e o preparo da foto já começou.
+    expect(s.prepare).toHaveBeenCalledWith(base().catch);
+    expect(s.loadMonthRank).toHaveBeenCalled();
+    expect(s.render).not.toHaveBeenCalled();
+    releaseRank(1);
+    releaseFishery('Pesqueiro da Ana');
+    const { card } = await running;
+    expect(card.monthRank).toBe(1);
+    expect(s.render).toHaveBeenCalledWith(card, { photo: PHOTO });
+  });
+
+  it('RNF-3: preparo que falha ou estoura o prazo gera mesmo assim (silhueta: prepared = null)', async () => {
+    const failing = steps({ prepare: vi.fn(async () => Promise.reject(new Error('offline'))) });
+    await expect(shareCatch(base(), failing)).resolves.toMatchObject({ outcome: 'shared' });
+    expect(failing.render).toHaveBeenCalledWith(expect.anything(), null);
+
+    const hanging = steps({ prepare: vi.fn(() => new Promise<Prep | null>(() => undefined)) });
+    const started = Date.now();
+    await shareCatch(base(), hanging, { extraMs: 10, prepareMs: 20 });
+    expect(Date.now() - started).toBeLessThan(1000);
+    expect(hanging.render).toHaveBeenCalledWith(expect.anything(), null);
+  });
+
+  it('sem preparo nem buscadores extras, compartilha só com os dados da captura', async () => {
+    const s = steps({ prepare: undefined, loadMonthRank: undefined, loadFisheryName: undefined });
+    const { card } = await shareCatch(base(), s);
+    expect(card.monthRank).toBeNull();
+    expect(card.fisheryName).toBeNull();
+    expect(s.render).toHaveBeenCalledWith(card, null);
   });
 
   it('sem buscadores extras, compartilha só com os dados da captura', async () => {

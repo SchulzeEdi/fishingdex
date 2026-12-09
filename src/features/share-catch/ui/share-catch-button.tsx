@@ -53,7 +53,10 @@ export function ShareCatchButton({
           loadFisheryName: async () =>
             fisheryName ??
             (entry.fisheryId ? ((await fetchFishery(entry.fisheryId))?.name ?? null) : null),
-          render: (card) => renderer.render(card, shareCardLines(card, locale, t)),
+          // Foto (e fontes, no site) começam a carregar no toque, junto com as buscas (RNF-3).
+          prepare: renderer.prepare,
+          render: (card, prepared) =>
+            renderer.render(card, shareCardLines(card, locale, t), prepared),
           deliver: (image) => renderer.deliver(image, t('share.dialogTitle')),
         },
       );

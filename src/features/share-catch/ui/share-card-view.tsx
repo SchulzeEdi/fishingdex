@@ -9,8 +9,11 @@ import { CARD_PIXELS, CARD_POINTS, type CardTextStyle } from '../lib/card-layout
 import type { ShareCardLines } from '../model/share-card';
 import { CARD_STYLE } from './card-style';
 
-/** Foto que não carrega nesse prazo vira a silhueta: o card sai em ≤ 3 s (RNF-3). */
-export const PHOTO_TIMEOUT_MS = 2500;
+/**
+ * A foto já foi baixada para o cache no toque (`prepare`); aqui só decodifica. Se ainda assim não
+ * aparecer nesse prazo, vira a silhueta: o card sai em ≤ 3 s (RNF-3).
+ */
+export const CACHED_PHOTO_TIMEOUT_MS = 1000;
 
 type PhotoState = 'loading' | 'ok' | 'failed';
 
@@ -38,7 +41,7 @@ export function ShareCardView({ lines, photoUrl, onReady, ref }: ShareCardViewPr
 
   useEffect(() => {
     if (photo !== 'loading') return;
-    const timer = setTimeout(() => setPhoto('failed'), PHOTO_TIMEOUT_MS);
+    const timer = setTimeout(() => setPhoto('failed'), CACHED_PHOTO_TIMEOUT_MS);
     return () => clearTimeout(timer);
   }, [photo]);
 

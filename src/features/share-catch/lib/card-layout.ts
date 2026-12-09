@@ -84,7 +84,7 @@ export interface CardLayout {
 
 /**
  * Posições do card (em pontos), as mesmas do `ShareCardView` do app: foto no alto ocupando o que
- * sobra, dados embaixo e o rodapé com a marca. Linha ausente (sem pescador/local) devolve o espaço
+ * sobra, dados embaixo e o rodapé com a marca. Linha ausente (sem pescador/pesqueiro) devolve o espaço
  * para a foto.
  */
 export function cardLayout(lines: ShareCardLines, style: CardStyle): CardLayout {

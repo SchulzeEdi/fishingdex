@@ -227,7 +227,7 @@ export function drawShareCard(
     ctx.fillText(lines.rank, x + space.md + style.iconSize.rank + space.xs, y + height / 2);
   }
 
-  // Dados: espécie, tamanho (+ peso), pescador e pesqueiro/local.
+  // Dados: espécie, tamanho (+ peso), pescador e pesqueiro.
   ctx.textAlign = 'left';
   for (const row of layout.rows) {
     const middle = row.y + row.height / 2;

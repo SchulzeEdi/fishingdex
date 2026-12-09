@@ -10,10 +10,13 @@ export const SHARE_SITE = 'fishingdex.app';
 /** Marca escrita no card (design system: "fishingdex" em Sora 700, minúsculo). */
 export const SHARE_BRAND = 'fishingdex';
 
-/** O que o card usa da captura. */
+/**
+ * O que o card usa da captura. O local digitado (`place`) fica de fora de propósito: não é campo do
+ * card (RF-4/CA-2 e a Política de Privacidade listam só o pesqueiro marcado).
+ */
 export type ShareCatch = Pick<
   Catch,
-  'id' | 'speciesId' | 'sizeCm' | 'weightKg' | 'isPrivate' | 'photoUrl' | 'place' | 'fisheryId'
+  'id' | 'speciesId' | 'sizeCm' | 'weightKg' | 'isPrivate' | 'photoUrl' | 'fisheryId'
 >;
 
 /** Dados que não estão na captura: nome da espécie (no idioma) e do pescador. */
@@ -41,8 +44,6 @@ export interface ShareCard {
   anglerName: string | null;
   /** Pesqueiro: só se marcado e com local público. */
   fisheryName: string | null;
-  /** Local digitado: só com local público e sem pesqueiro (o pesqueiro tem a preferência). */
-  placeName: string | null;
   /** 1..10, só para captura pública com foto (as que entram no ranking). */
   monthRank: number | null;
   brand: typeof SHARE_BRAND;
@@ -69,13 +70,13 @@ export function fisheryVisible(c: Pick<ShareCatch, 'isPrivate' | 'fisheryId'>): 
  * desenhos do card (aparelho e site) só mostram o que sai daqui.
  *   - sempre: foto, espécie, tamanho, peso (se houver), nome do pescador, marca e site;
  *   - pesqueiro só se a captura estiver marcada E o local não for privado;
+ *   - o local digitado nunca entra (não é campo do card);
  *   - local privado nunca mostra local nem pesqueiro (nem a posição: captura privada não entra
  *     no ranking);
  *   - posição no ranking do mês só se estiver entre os 10 primeiros.
  */
 export function buildShareCard(base: ShareCardBase, extras: ShareCardExtras = {}): ShareCard {
   const c = base.catch;
-  const isPublic = !c.isPrivate;
   const fisheryName = fisheryVisible(c) ? clean(extras.fisheryName) : null;
   const rank = extras.monthRank;
   const monthRank =
@@ -93,7 +94,6 @@ export function buildShareCard(base: ShareCardBase, extras: ShareCardExtras = {}
     weightKg: typeof c.weightKg === 'number' && c.weightKg > 0 ? c.weightKg : null,
     anglerName: clean(base.anglerName),
     fisheryName,
-    placeName: isPublic && !fisheryName ? clean(c.place) : null,
     monthRank,
     brand: SHARE_BRAND,
     site: SHARE_SITE,
@@ -116,7 +116,7 @@ export interface ShareCardLines {
   size: string;
   weight: string | null;
   angler: string | null;
-  /** Pesqueiro ou local (um só, já filtrado). */
+  /** Pesqueiro marcado (já filtrado: null em local privado). */
   location: string | null;
   rank: string | null;
   brand: string;
@@ -129,7 +129,7 @@ export function shareCardLines(card: ShareCard, locale: Locale, t: Translate): S
     size: formatSize(locale, card.sizeCm),
     weight: card.weightKg === null ? null : formatWeight(locale, card.weightKg),
     angler: card.anglerName,
-    location: card.fisheryName ?? card.placeName,
+    location: card.fisheryName,
     rank: card.monthRank === null ? null : t('share.monthRank', { position: card.monthRank }),
     brand: card.brand,
     site: card.site,

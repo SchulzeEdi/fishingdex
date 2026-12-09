@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Catch } from '@/entities/catch';
 import { translate } from '@/shared/i18n';
 
 import {
@@ -17,8 +18,11 @@ import {
 
 const PHOTO = 'https://x.supabase.co/storage/v1/object/public/catch-photos/u/p.jpg';
 
-const publicCatch: ShareCatch = {
+// Captura completa (com o local digitado): o card recebe a captura inteira e tem de ignorar `place`.
+const publicCatch: Catch = {
   id: 'c1',
+  userId: 'u1',
+  caughtAt: '2026-12-09T10:00:00Z',
   speciesId: 'tucunare-azul',
   sizeCm: 62.5,
   weightKg: 3.4,
@@ -28,8 +32,8 @@ const publicCatch: ShareCatch = {
   fisheryId: 'f1',
 };
 
-const base = (c: Partial<ShareCatch> = {}) => ({
-  catch: { ...publicCatch, ...c },
+const base = (c: Partial<Catch> = {}) => ({
+  catch: { ...publicCatch, ...c } as ShareCatch,
   speciesName: 'Tucunaré-azul',
   anglerName: 'Ederson',
 });
@@ -65,11 +69,19 @@ describe('buildShareCard', () => {
     expect(buildShareCard(base(), {}).fisheryName).toBeNull();
   });
 
-  it('CA-2: com pesqueiro, o local digitado não aparece (um só); sem pesqueiro, o local público aparece', () => {
-    const withFishery = buildShareCard(base(), { fisheryName: 'Pesqueiro do Jorge' });
-    expect(withFishery.placeName).toBeNull();
+  it('CA-2: o local digitado nunca entra no card, nem em captura pública sem pesqueiro', () => {
+    const t = (k: Parameters<typeof translate>[1], p?: Record<string, string | number>) =>
+      translate('pt', k, p);
+    for (const card of [
+      buildShareCard(base(), { fisheryName: 'Pesqueiro do Jorge' }),
+      buildShareCard(base({ fisheryId: undefined })),
+    ]) {
+      expect(JSON.stringify(card)).not.toContain('Araguaia');
+      expect(JSON.stringify(shareCardLines(card, 'pt', t))).not.toContain('Araguaia');
+    }
+    // A linha de local do card é só o pesqueiro marcado.
     const noFishery = buildShareCard(base({ fisheryId: undefined }));
-    expect(noFishery.placeName).toBe('Rio Araguaia, GO');
+    expect(shareCardLines(noFishery, 'pt', t).location).toBeNull();
   });
 
   it('CA-2: posição no ranking do mês só se estiver no top 10', () => {
@@ -94,7 +106,7 @@ describe('buildShareCard', () => {
       monthRank: 2,
     });
     expect(card.fisheryName).toBeNull();
-    expect(card.placeName).toBeNull();
+    expect(JSON.stringify(card)).not.toContain('Araguaia');
     // Captura privada não entra no ranking: posição também não aparece.
     expect(card.monthRank).toBeNull();
     // O resto do card continua.
@@ -114,14 +126,17 @@ describe('buildShareCard', () => {
 
   it('peso ausente ou inválido some; nome vazio do pescador vira null; espécie sem nome usa o id', () => {
     const card = buildShareCard({
-      catch: { ...publicCatch, weightKg: 0 },
+      catch: { ...publicCatch, weightKg: 0 } as ShareCatch,
       speciesName: ' ',
       anglerName: '   ',
     });
     expect(card.weightKg).toBeNull();
     expect(card.anglerName).toBeNull();
     expect(card.speciesName).toBe('tucunare-azul');
-    expect(buildShareCard({ catch: { ...publicCatch, weightKg: undefined }, speciesName: 'x' }).weightKg).toBeNull();
+    expect(
+      buildShareCard({ catch: { ...publicCatch, weightKg: undefined } as ShareCatch, speciesName: 'x' })
+        .weightKg,
+    ).toBeNull();
   });
 });
 
@@ -182,7 +197,7 @@ describe('shareCardLines', () => {
   });
 
   it('sem peso, sem posição e sem local: linhas nulas', () => {
-    const card = buildShareCard(base({ weightKg: undefined, fisheryId: undefined, place: undefined }));
+    const card = buildShareCard(base({ weightKg: undefined, fisheryId: undefined }));
     const lines = shareCardLines(card, 'pt', (k, p) => translate('pt', k, p));
     expect(lines.weight).toBeNull();
     expect(lines.rank).toBeNull();

@@ -110,7 +110,8 @@ const makePath = (d: string) => {
   return { d } as unknown as Path2D;
 };
 
-const entry: ShareCatch = {
+// Com o local digitado (como vem do diário): o desenho nunca pode escrevê-lo.
+const entry = {
   id: 'c1',
   speciesId: 'tucunare-azul',
   sizeCm: 62.5,
@@ -123,7 +124,10 @@ const entry: ShareCatch = {
 
 const linesFor = (c: Partial<ShareCatch>, extras = {}) =>
   shareCardLines(
-    buildShareCard({ catch: { ...entry, ...c }, speciesName: 'Tucunaré-azul', anglerName: 'Ederson' }, extras),
+    buildShareCard(
+      { catch: { ...entry, ...c } as ShareCatch, speciesName: 'Tucunaré-azul', anglerName: 'Ederson' },
+      extras,
+    ),
     'pt',
     (k, p) => translate('pt', k, p),
   );
@@ -148,6 +152,8 @@ describe('drawShareCard', () => {
         'fishingdex.app',
       ]),
     );
+    // O local digitado nunca é escrito (só o pesqueiro marcado).
+    expect(written.join('|')).not.toContain('Araguaia');
     // A foto entra no card, e o laranja do ranking aparece só no selo.
     expect(images).toHaveLength(1);
     expect(fills).toContain('#ff7a1a');
@@ -201,7 +207,7 @@ describe('cardLayout', () => {
 
   it('linha ausente devolve o espaço para a foto', () => {
     const full = cardLayout(linesFor({}, { fisheryName: 'P' }), style);
-    const lean = cardLayout(linesFor({ fisheryId: undefined, place: undefined }), style);
+    const lean = cardLayout(linesFor({ fisheryId: undefined }), style);
     expect(lean.rows.map((r) => r.kind)).toEqual(['species', 'size', 'angler']);
     expect(lean.photo.height).toBe(full.photo.height + 20 + 4);
   });
