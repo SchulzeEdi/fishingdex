@@ -1,15 +1,5 @@
 import type { Catch } from './catch';
 
-/** Capturas no mês corrente (UTC) — base da cota do Free (D-9). */
-export function catchesThisMonth(catches: readonly Catch[], now: Date = new Date()): number {
-  const y = now.getUTCFullYear();
-  const m = now.getUTCMonth();
-  return catches.filter((c) => {
-    const d = new Date(c.caughtAt);
-    return d.getUTCFullYear() === y && d.getUTCMonth() === m;
-  }).length;
-}
-
 /** Maior captura (por tamanho), opcionalmente de uma espécie. */
 export function biggestCatch(catches: readonly Catch[], speciesId?: string): Catch | null {
   let best: Catch | null = null;

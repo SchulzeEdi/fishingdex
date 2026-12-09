@@ -2,33 +2,18 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import {
-  CatchRow,
-  biggestCatch,
-  catchesThisMonth,
-  sortByRecent,
-  useMyCatches,
-} from '@/entities/catch';
+import { CatchRow, biggestCatch, sortByRecent, useMyCatches } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { sessionActions, usePlan, useProfile } from '@/entities/user';
 import { CatchStatsEntry } from '@/features/catch-stats';
 import { unlockedSpeciesIds } from '@/features/dex-collection';
 import {
   PlanBadge,
-  freeCatchLimit,
   ProCta,
-  QuotaMeter,
   isRealBillingEnabled,
   openManageSubscriptions,
 } from '@/features/subscribe-pro';
-import {
-  AdBanner,
-  RewardButton,
-  fetchMonthAdRewards,
-  openAdPrivacyOptions,
-  showsAds,
-  usePrivacyOptionsRequired,
-} from '@/features/ads';
+import { AdBanner, openAdPrivacyOptions, usePrivacyOptionsRequired } from '@/features/ads';
 import { fetchIsAdmin } from '@/features/fishery-admin';
 import {
   isPushEnabled,
@@ -88,8 +73,6 @@ export function ProfileScreen() {
   const record = biggestCatch(catches);
   const name = profile?.name ?? '';
   const [busy, setBusy] = useState<'signOut' | 'delete' | 'plan' | null>(null);
-  const rewards = useAsync(fetchMonthAdRewards, `rewards:${profile?.id}`, showsAds(plan));
-  const extra = rewards.data ?? 0;
   const admin = useAsync(fetchIsAdmin, `is-admin:${profile?.id}`, !!profile);
 
   const run = async (kind: 'signOut' | 'delete' | 'plan', action: () => Promise<unknown>) => {
@@ -145,8 +128,6 @@ export function ProfileScreen() {
 
       {!isPro ? (
         <View style={styles.section}>
-          <QuotaMeter used={catchesThisMonth(catches)} limit={freeCatchLimit(extra)} />
-          <RewardButton earned={extra} onGranted={() => rewards.refresh()} />
           <ProCta country={profile?.country} />
           <AdBanner />
         </View>

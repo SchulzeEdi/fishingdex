@@ -146,11 +146,12 @@ PRD-V1-01). Nenhuma task nova.
 ## Milestone M2 — Fase B: app 1.2.0
 
 ### [T-17] Fim da cota e do vídeo recompensado no app
-- estado: todo
+- estado: doing
 - camada: Front
 - estimativa: M
 - depende_de: [T-13]
-- branch: feature/app-sem-cota
+- branch: feature/app-sem-cota · PR: #60 (https://github.com/SchulzeEdi/fishingdex/pull/60) —
+  merge só depois da release da Fase A (T-16)
 - decisões: D-16 · RF-2
 - criterios_de_aceite:
   - [ ] CA-1: Registro e Perfil não mostram mais `QuotaMeter`, tela de limite nem `RewardButton`;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Catch } from './catch';
-import { biggestCatch, catchesThisMonth, coverPhotoUrl, sortByRecent, toggleId } from './catch-log';
+import { biggestCatch, coverPhotoUrl, sortByRecent, toggleId } from './catch-log';
 
 const mk = (id: string, speciesId: string, sizeCm: number, caughtAt: string): Catch => ({
   id,
@@ -17,13 +17,6 @@ const list = [
   mk('b', 'dourado', 62, '2026-11-20T10:00:00Z'),
   mk('c', 'tilapia', 41, '2026-10-30T10:00:00Z'),
 ];
-
-describe('catchesThisMonth', () => {
-  it('conta só o mês corrente', () => {
-    expect(catchesThisMonth(list, new Date('2026-11-27T00:00:00Z'))).toBe(2);
-    expect(catchesThisMonth(list, new Date('2026-12-01T00:00:00Z'))).toBe(0);
-  });
-});
 
 describe('biggestCatch', () => {
   it('acha a maior no geral e por espécie', () => {

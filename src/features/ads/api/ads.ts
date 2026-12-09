@@ -10,11 +10,13 @@ import { env } from '@/shared/config';
 
 import { setAdsReady, setPrivacyOptionsRequired } from '../model/ads-store';
 
-/** Blocos de anúncio: os do AdMob do build, ou os de TESTE do Google. */
+/**
+ * Blocos de anúncio: os do AdMob do build, ou os de TESTE do Google. Sem vídeo recompensado desde a
+ * 1.2.0 (D-16, T-17): o bloco "premiado" do AdMob só segue em uso pelos apps 1.0/1.1.
+ */
 export const adUnits = {
   native: env.admobNativeId || TestIds.NATIVE,
   banner: env.admobBannerId || TestIds.ADAPTIVE_BANNER,
-  rewarded: env.admobRewardedId || TestIds.REWARDED,
 };
 
 let started: Promise<void> | null = null;

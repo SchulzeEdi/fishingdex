@@ -8,7 +8,10 @@ export type AppErrorCode =
   | 'invalid_size'
   | 'invalid_weight'
   | 'species_not_found'
+  /** Cota mensal antiga do Free: só um banco anterior à release da Fase A (T-16) ainda levanta. */
   | 'free_limit_reached'
+  /** Anti-spam: 20 capturas nas últimas 24 h, Free ou Pro (RNF-1, T-13). */
+  | 'daily_limit_reached'
   | 'pro_required'
   | 'invalid_credentials'
   | 'email_taken'
@@ -33,6 +36,7 @@ const KNOWN: readonly AppErrorCode[] = [
   'invalid_weight',
   'species_not_found',
   'free_limit_reached',
+  'daily_limit_reached',
   'pro_required',
   'not_authenticated',
   'banned',

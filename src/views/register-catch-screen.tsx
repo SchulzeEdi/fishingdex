@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Animated, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 
-import { catchesThisMonth, useMyCatches, type Catch } from '@/entities/catch';
+import { useMyCatches, type Catch } from '@/entities/catch';
 import {
   SPECIES_SEED,
   speciesForRegion,
@@ -10,7 +10,7 @@ import {
   speciesPhotoUrl,
   type FishSpecies,
 } from '@/entities/fish-species';
-import { usePlan, useProfile } from '@/entities/user';
+import { useProfile } from '@/entities/user';
 import { buildDex, formatDexNumber, isFirstCatchOfSpecies } from '@/features/dex-collection';
 import {
   SpeciesPicker,
@@ -25,19 +25,11 @@ import {
   type FieldError,
   type PhotoSource,
 } from '@/features/register-catch';
-import { RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
 import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
 import { reloadMyCatches } from '@/features/session';
-import {
-  PaywallCard,
-  QuotaMeter,
-  canRegisterCatch,
-  freeCatchLimit,
-} from '@/features/subscribe-pro';
 import { toAppError } from '@/shared/api';
 import { showAlert } from '@/shared/device';
 import { useI18n } from '@/shared/i18n';
-import { useAsync } from '@/shared/lib';
 import {
   AppText,
   Button,
@@ -192,8 +184,9 @@ function UnlockMoment({
 }
 
 /**
- * Registrar captura; com `original`, edita uma captura já registrada (CHG-010): mesmo formulário
- * preenchido, sem cota do mês, sem pesqueiro (a marcação fica) e sem momento de desbloqueio.
+ * Registrar captura, sem cota do mês para ninguém (D-16, T-17); com `original`, edita uma captura
+ * já registrada (CHG-010): mesmo formulário preenchido, sem pesqueiro (a marcação fica) e sem
+ * momento de desbloqueio.
  */
 export function RegisterCatchScreen({
   initialSpeciesId,
@@ -207,7 +200,6 @@ export function RegisterCatchScreen({
   const { t, locale } = useI18n();
   const editing = original !== undefined;
   const profile = useProfile();
-  const plan = usePlan();
   const mine = useMyCatches();
 
   const regional = useMemo(
@@ -229,47 +221,12 @@ export function RegisterCatchScreen({
   const [errors, setErrors] = useState<CatchFormErrors>({});
   const [saved, setSaved] = useState<Saved | null>(null);
   const [saving, setSaving] = useState(false);
-  const [limitReached, setLimitReached] = useState(false);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const msg = (e?: FieldError) => (e ? t(e.key, e.params) : undefined);
-  const usedThisMonth = catchesThisMonth(mine);
-  const rewards = useAsync(
-    fetchMonthAdRewards,
-    `rewards:${profile?.id}`,
-    showsAds(plan) && !editing,
-  );
-  const extra = rewards.data ?? 0;
 
   if (saved) {
     return <UnlockMoment saved={saved} onDex={() => router.dismissTo('/dex')} onDone={close} />;
-  }
-
-  if (!editing && (limitReached || !canRegisterCatch(plan, usedThisMonth, extra))) {
-    return (
-      <Screen scroll edges={['top', 'bottom']}>
-        <ScreenHeader
-          title={t('catch.register')}
-          right={<Button label={t('register.cancel')} variant="ghost" onPress={close} />}
-        />
-        <View style={styles.gap}>
-          <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} />
-          <RewardButton
-            earned={extra}
-            onGranted={() => {
-              setLimitReached(false);
-              rewards.refresh();
-            }}
-          />
-          <PaywallCard
-            icon="camera"
-            title={t('paywall.limitTitle')}
-            message={t('paywall.limitMessage')}
-            country={profile?.country}
-          />
-        </View>
-      </Screen>
-    );
   }
 
   const choosePhoto = async (source: PhotoSource) => {
@@ -314,7 +271,7 @@ export function RegisterCatchScreen({
       });
       setSaved({ entry, species, unlocked });
     } catch (e) {
-      // O servidor é a autoridade: mesmas regras da tela, mais a cota do mês.
+      // O servidor é a autoridade: mesmas regras da tela, mais o anti-spam de 20 em 24 h.
       const code = toAppError(e).code;
       if (code === 'size_exceeds_max') {
         setErrors({
@@ -327,14 +284,13 @@ export function RegisterCatchScreen({
             params: { max: species.maxPlausibleWeightKg ?? 0 },
           },
         });
-      } else if (code === 'free_limit_reached') {
-        setLimitReached(true);
       } else {
         // No site o aviso é o alert() do navegador (BUG-001). save_timeout: pode ter gravado depois do
-        // prazo — recarrega o diário e pede para conferir antes de tentar de novo.
+        // prazo — recarrega o diário e pede para conferir antes de tentar de novo. Teto diário
+        // (daily_limit_reached) e cota antiga (free_limit_reached) viram só um aviso, sem paywall.
         const feedback = saveErrorAlert(code, editing);
         if (feedback.reloadCatches) reloadMyCatches().catch(() => undefined);
-        showAlert(t(feedback.title), t(feedback.message));
+        showAlert(t(feedback.title), t(feedback.message, feedback.params));
       }
     } finally {
       setSaving(false);
@@ -470,10 +426,6 @@ export function RegisterCatchScreen({
               onChange={setFishery}
               country={profile?.country ?? null}
             />
-          ) : null}
-
-          {plan === 'free' && !editing ? (
-            <QuotaMeter used={usedThisMonth} limit={freeCatchLimit(extra)} />
           ) : null}
 
           <Button
