@@ -10,6 +10,7 @@ export { RankingScreen } from './ranking-screen';
 export { RegisterCatchScreen } from './register-catch-screen';
 export { ResetPasswordScreen } from './reset-password-screen';
 export { SpeciesScreen } from './species-screen';
+export { StatsScreen } from './stats-screen';
 export { UserScreen } from './user-screen';
 export { AdminFisheriesScreen } from './admin-fisheries-screen';
 export { FisheriesScreen } from './fisheries-screen';

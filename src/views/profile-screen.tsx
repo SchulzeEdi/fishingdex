@@ -11,6 +11,7 @@ import {
 } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { sessionActions, usePlan, useProfile } from '@/entities/user';
+import { CatchStatsEntry } from '@/features/catch-stats';
 import { unlockedSpeciesIds } from '@/features/dex-collection';
 import {
   PlanBadge,
@@ -136,6 +137,7 @@ export function ProfileScreen() {
           value={record ? formatSize(locale, record.sizeCm) : '—'}
         />
       </View>
+      <CatchStatsEntry style={styles.section} />
 
       {!isPro ? (
         <View style={styles.section}>
