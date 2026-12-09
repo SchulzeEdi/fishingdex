@@ -38,7 +38,7 @@ Pescadores amadores e esportivos registram capturas de forma solta e perdida (fo
 - RF-4 Ranking por tamanho (foto obrigatória) nos recortes global/espécie/período/país.
 - RF-5 Feed social: ver capturas, seguir usuários, curtir (sem comentar).
 - RF-6 Marketplace: dono cadastra pesqueiro (nome, mapa, espécies, fotos, contato); pescador visualiza e abre WhatsApp.
-- RF-7 Planos: Free (postar até 3 capturas/mês, sem ver ranking/feed e sem ser visto) e Pro (feed, ranking, seguir/curtir, histórico ilimitado, estatísticas, mapa detalhado).
+- RF-7 Planos: Free (postar até 3 capturas/mês, sem ver ranking/feed e sem ser visto) e Pro (feed, ranking, seguir/curtir, histórico ilimitado, estatísticas, mapa detalhado). _Emendado: CHG-005 e **CHG-017** (PRD-V1-02 RF-5..RF-8 — Free visível e sem cota; Pro = sem anúncios, estatísticas, mapa dos pontos, selo)._
 - RF-8 Cobrança de assinatura Pro e de listagem de pesqueiro, em USD e BRL.
 - RF-9 App em pt/es/en, com troca de idioma.
 
@@ -62,7 +62,7 @@ Pescadores amadores e esportivos registram capturas de forma solta e perdida (fo
 | D-6 | Ranking | Critério = tamanho, foto obrigatória; recortes global/espécie/período/país | Comprovação por foto; recortes cobrem os 3 mercados |
 | D-7 | Social | Seguir + curtir, sem comentários | Efeito de rede sem custo de moderação de comentários |
 | D-8 | Marketplace | Só contato via WhatsApp; sem agendamento interno na V1 | Corta escopo grande de reserva; valida demanda antes |
-| D-9 | Paywall | Free = 3 capturas/mês isolado (não vê nem é visto); Pro = tudo. Listagem de pesqueiro paga desde a V1 | Monetizar cedo (constitution: cobrança desde o MVP) |
+| D-9 | Paywall | Free = 3 capturas/mês isolado (não vê nem é visto); Pro = tudo. Listagem de pesqueiro paga desde a V1 | Monetizar cedo (constitution: cobrança desde o MVP). _Emendado: CHG-005, CHG-006 e **CHG-017** (D-15/D-16/D-19 do PRD-V1-02)_ |
 | D-10 | Offline | Online-only na V1 | Simplicidade; sync fica pra depois |
 | D-11 | Catálogo de espécies | Curadoria posterior do time (varredura) | Dados confiáveis sem depender de cadastro do usuário |
 | D-12 | Coleção de espécies (Dex/Pokédex) | Espécies bloqueadas até a 1ª captura; progresso por habitat | Mecânica-âncora do produto (CHG-002) |
