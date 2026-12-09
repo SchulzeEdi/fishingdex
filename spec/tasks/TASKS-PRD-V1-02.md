@@ -109,19 +109,21 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA-1..CA-4 com teste passando + PR merge na main (sem aplicar em produção)
 
 ### [T-15] Termos e Privacidade: captura do Free passa a ser pública (pt/es/en)
-- estado: todo
+- estado: doing (PR aberto; merge só junto da release da Fase A — T-16)
 - camada: Site
 - estimativa: P
 - depende_de: []
 - branch: docs/termos-free-visivel
+- pr: #50 (https://github.com/SchulzeEdi/fishingdex/pull/50)
 - decisões: D-15, D-16, D-20 · RF-10
 - criterios_de_aceite:
-  - [ ] CA-1: `public/privacy.html`, `public/terms.html` e `docs/legal/*` dizem, nos 3 idiomas, que
+  - [x] CA-1: `public/privacy.html`, `public/terms.html` e `docs/legal/*` dizem, nos 3 idiomas, que
     toda captura com foto (Free ou Pro) aparece no feed, nos rankings e no perfil público; local
     privado continua oculto; compartilhar gera imagem no aparelho e conta o toque.
-  - [ ] CA-2: Some a menção a "3 capturas por mês"/vídeo recompensado nesses textos; data de
+  - [x] CA-2: Some a menção a "3 capturas por mês"/vídeo recompensado nesses textos; data de
     atualização nova.
-- teste: teste de conteúdo (Vitest lendo os HTML) verificando CA-1/CA-2 nos 3 idiomas.
+- teste: teste de conteúdo (Vitest lendo os HTML) verificando CA-1/CA-2 nos 3 idiomas —
+  `scripts/legal/legal-pages.test.ts` (HTML + Markdown, pt/en/es).
 - DoD: build verde + testes + PR merge na main — **publicar só junto com a release da Fase A (T-16)**
 
 ### [T-16] Release da Fase A (banco em produção + site)
@@ -144,11 +146,12 @@ PRD-V1-01). Nenhuma task nova.
 ## Milestone M2 — Fase B: app 1.2.0
 
 ### [T-17] Fim da cota e do vídeo recompensado no app
-- estado: todo
+- estado: doing
 - camada: Front
 - estimativa: M
 - depende_de: [T-13]
-- branch: feature/app-sem-cota
+- branch: feature/app-sem-cota · PR: #60 (https://github.com/SchulzeEdi/fishingdex/pull/60) —
+  merge só depois da release da Fase A (T-16)
 - decisões: D-16 · RF-2
 - criterios_de_aceite:
   - [ ] CA-1: Registro e Perfil não mostram mais `QuotaMeter`, tela de limite nem `RewardButton`;
@@ -160,11 +163,13 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-18] Ranking do mês na ficha de todo pesqueiro aprovado
-- estado: todo
+- estado: doing
 - camada: Full
 - estimativa: M
 - depende_de: [T-12]
-- branch: feature/ranking-pesqueiro-aberto
+- branch: feature/ranking-pesqueiro-aberto · PR: #58 — migration
+  `20261212120700_ranking_pesqueiro_periodo.sql` (`p_period` opcional, default sempre); merge só
+  depois da release da Fase A (T-16)
 - decisões: D-17 · RF-3
 - criterios_de_aceite:
   - [ ] CA-1: Ficha de qualquer pesqueiro aprovado (Básico ou Parceiro) mostra o ranking para
@@ -201,11 +206,12 @@ PRD-V1-01). Nenhuma task nova.
   entra no build 1.2.0)
 
 ### [T-20] Estatísticas do pescador (Pro)  ← valor novo do Pro (@receita: leva ao /pro)
-- estado: todo
+- estado: doing
 - camada: Full
 - estimativa: G
 - depende_de: []
 - branch: feature/estatisticas-pro
+- pr: #56 (https://github.com/SchulzeEdi/fishingdex/pull/56)
 - decisões: D-19 · RF-5 · RNF-4
 - criterios_de_aceite:
   - [ ] CA-1: RPC `my_catch_stats()` só com as capturas de `auth.uid()`: por espécie, isca, vara,
@@ -219,11 +225,12 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-21] Mapa dos meus pontos (Pro)
-- estado: todo
+- estado: doing
 - camada: Full
 - estimativa: M
 - depende_de: []
 - branch: feature/mapa-meus-pontos
+- pr: #55
 - decisões: D-19 · RF-6 · ADR-0009 · RNF-4
 - criterios_de_aceite:
   - [ ] CA-1: RPC `my_catch_points()` devolve só as capturas do próprio usuário com local, inclusive
@@ -235,11 +242,12 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-22] Selo Pro no feed, no ranking e no perfil
-- estado: todo
+- estado: doing
 - camada: Front
 - estimativa: P
 - depende_de: [T-12]
-- branch: feature/selo-pro
+- branch: feature/selo-pro · PR: #63 — empilhado sobre o T-18 (#58, selo nas linhas e no destaque
+  do ranking do pesqueiro): mergear o #58 antes; merge só depois da release da Fase A (T-16)
 - decisões: D-19 · RF-7
 - criterios_de_aceite:
   - [ ] CA-1: `PlanBadge` ao lado do nome no card do feed, nas linhas do ranking geral e do pesqueiro
@@ -249,25 +257,32 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-23] Tela /pro e paywall com os 4 benefícios novos
-- estado: todo
+- estado: doing (PR aberto; merge só depois de T-20 e T-21 na main)
 - camada: Front
 - estimativa: P
-- depende_de: []
+- depende_de: [T-20, T-21]
+  - motivo: o site publica a main na hora; se o `/pro` for para a main antes, ele vende
+    estatísticas e mapa dos meus pontos que ainda não existem (T-20 = PR #56, T-21 = PR #55).
+    O código da T-23 não depende deles — a dependência é de publicação.
 - branch: feature/pro-novo-valor
+- pr: #53 (https://github.com/SchulzeEdi/fishingdex/pull/53)
 - decisões: D-19, D-23 · RF-8
 - criterios_de_aceite:
-  - [ ] CA-1: `/pro` lista sem anúncios, estatísticas, mapa dos meus pontos e selo (pt/es/en); saem
+  - [x] CA-1: `/pro` lista sem anúncios, estatísticas, mapa dos meus pontos e selo (pt/es/en); saem
     "capturas ilimitadas" e "aparecer no ranking".
-  - [ ] CA-2: Preços e produtos da loja inalterados (D-23).
-- teste: Vitest da lista de benefícios (CA-1) e dos preços exibidos (CA-2).
+  - [x] CA-2: Preços e produtos da loja inalterados (D-23).
+- teste: Vitest da lista de benefícios (CA-1) e dos preços exibidos (CA-2) —
+  `src/features/subscribe-pro/model/pro-benefits.test.ts`.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-24] Tela do painel de tração (admin)
-- estado: todo
+- estado: doing
 - camada: Front
 - estimativa: M
 - depende_de: [T-14]
 - branch: feature/painel-tracao
+- pr: #59 (https://github.com/SchulzeEdi/fishingdex/pull/59) — rota `/admin-traction`; merge só
+  depois da release da Fase A (T-16)
 - decisões: D-22 · RF-9
 - criterios_de_aceite:
   - [ ] CA-1: Rota só para admin (mesmo padrão de `admin-catches`/`admin-fisheries`), consumindo

@@ -2,32 +2,18 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import {
-  CatchRow,
-  biggestCatch,
-  catchesThisMonth,
-  sortByRecent,
-  useMyCatches,
-} from '@/entities/catch';
+import { CatchRow, biggestCatch, sortByRecent, useMyCatches } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { sessionActions, usePlan, useProfile } from '@/entities/user';
+import { CatchStatsEntry } from '@/features/catch-stats';
 import { unlockedSpeciesIds } from '@/features/dex-collection';
 import {
   PlanBadge,
-  freeCatchLimit,
   ProCta,
-  QuotaMeter,
   isRealBillingEnabled,
   openManageSubscriptions,
 } from '@/features/subscribe-pro';
-import {
-  AdBanner,
-  RewardButton,
-  fetchMonthAdRewards,
-  openAdPrivacyOptions,
-  showsAds,
-  usePrivacyOptionsRequired,
-} from '@/features/ads';
+import { AdBanner, openAdPrivacyOptions, usePrivacyOptionsRequired } from '@/features/ads';
 import { fetchIsAdmin } from '@/features/fishery-admin';
 import {
   isPushEnabled,
@@ -36,6 +22,7 @@ import {
   unregisterPush,
 } from '@/features/push-notifications';
 import { deleteAccount, signOut } from '@/features/session';
+import { showsAdminEntries } from '@/features/traction-admin';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
 import { confirmAction, showAlert } from '@/shared/device';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
@@ -86,8 +73,6 @@ export function ProfileScreen() {
   const record = biggestCatch(catches);
   const name = profile?.name ?? '';
   const [busy, setBusy] = useState<'signOut' | 'delete' | 'plan' | null>(null);
-  const rewards = useAsync(fetchMonthAdRewards, `rewards:${profile?.id}`, showsAds(plan));
-  const extra = rewards.data ?? 0;
   const admin = useAsync(fetchIsAdmin, `is-admin:${profile?.id}`, !!profile);
 
   const run = async (kind: 'signOut' | 'delete' | 'plan', action: () => Promise<unknown>) => {
@@ -128,7 +113,7 @@ export function ProfileScreen() {
             {profile.email}
           </AppText>
         ) : null}
-        <PlanBadge plan={plan} />
+        <PlanBadge plan={plan} showFree />
       </View>
 
       <View style={styles.stats}>
@@ -139,11 +124,10 @@ export function ProfileScreen() {
           value={record ? formatSize(locale, record.sizeCm) : '—'}
         />
       </View>
+      <CatchStatsEntry style={styles.section} />
 
       {!isPro ? (
         <View style={styles.section}>
-          <QuotaMeter used={catchesThisMonth(catches)} limit={freeCatchLimit(extra)} />
-          <RewardButton earned={extra} onGranted={() => rewards.refresh()} />
           <ProCta country={profile?.country} />
           <AdBanner />
         </View>
@@ -214,6 +198,13 @@ export function ProfileScreen() {
           block
           onPress={() => router.push('/my-fisheries')}
         />
+        <Button
+          label={t('myMap.entry')}
+          variant="secondary"
+          icon="map-pin"
+          block
+          onPress={() => router.push('/my-map')}
+        />
         {profile?.id ? (
           <Button
             label={t('user.myPublic')}
@@ -222,7 +213,7 @@ export function ProfileScreen() {
             onPress={() => router.push(`/u/${profile.id}`)}
           />
         ) : null}
-        {admin.data ? (
+        {showsAdminEntries(admin.data) ? (
           <>
             <Button
               label={t('admin.title')}
@@ -235,6 +226,12 @@ export function ProfileScreen() {
               variant="secondary"
               block
               onPress={() => router.push('/admin-catches')}
+            />
+            <Button
+              label={t('traction.entry')}
+              variant="secondary"
+              block
+              onPress={() => router.push('/admin-traction')}
             />
           </>
         ) : null}

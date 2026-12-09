@@ -11,15 +11,19 @@ interface BadgeProps {
   /** muted: Free (contorno border-strong). primary: Pro. */
   tone?: 'muted' | 'primary';
   icon?: IconName;
+  /** Lido pelo leitor de tela no lugar do texto curto (ex.: "Assinante Pro"). */
+  accessibilityLabel?: string;
 }
 
 /** Selo curto em caixa alta (plano). */
-export function Badge({ label, tone = 'muted', icon }: BadgeProps) {
+export function Badge({ label, tone = 'muted', icon, accessibilityLabel }: BadgeProps) {
   const { colors } = useTheme();
   const isPrimary = tone === 'primary';
   const fg = isPrimary ? colors.primaryForeground : colors.textMuted;
   return (
     <View
+      accessible={accessibilityLabel ? true : undefined}
+      accessibilityLabel={accessibilityLabel}
       style={[
         styles.badge,
         isPrimary

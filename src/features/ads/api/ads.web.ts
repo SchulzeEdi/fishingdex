@@ -1,5 +1,5 @@
 // Web: sem AdMob (é só para apps). O site poderia usar AdSense numa lateral — fora do escopo.
-export const adUnits = { native: '', banner: '', rewarded: '' };
+export const adUnits = { native: '', banner: '' };
 
 export function initAds(): Promise<void> {
   return Promise.resolve();

@@ -12,6 +12,7 @@ import {
   SegmentedControl,
   radius,
   spacing,
+  textStyles,
   useTheme,
   type IconName,
 } from '@/shared/ui';
@@ -24,6 +25,10 @@ import {
   type ProPeriod,
 } from '../api/billing';
 import { proPriceLabels, resolveCurrency } from '../model/prices';
+import { PRO_BENEFITS } from '../model/pro-benefits';
+
+/** Check dos benefícios: 18 (ícone dentro de texto/botão, ver Icon). */
+const PERK_ICON_SIZE = 18;
 
 interface PaywallCardProps {
   icon: IconName;
@@ -158,8 +163,8 @@ export function ProCta({ country }: { country?: string | null }) {
 }
 
 /**
- * Card de venda do Pro: marca, título, frase, 3 benefícios e o CTA (único laranja da tela
- * fora do ranking).
+ * Card de venda do Pro: marca, título, frase, os 4 benefícios (PRO_BENEFITS: sem anúncios,
+ * estatísticas, mapa dos meus pontos e selo) e o CTA (único laranja da tela fora do ranking).
  */
 export function PaywallCard({ icon, title, message, country }: PaywallCardProps) {
   const { colors, shadow } = useTheme();
@@ -183,16 +188,16 @@ export function PaywallCard({ icon, title, message, country }: PaywallCardProps)
         {message}
       </AppText>
       <View style={styles.perks}>
-        {(['paywall.perkNoAds', 'paywall.perkUnlimited', 'paywall.perkVisible'] as const).map(
-          (k) => (
-            <View key={k} style={styles.perk}>
-              <Icon name="check" size={18} color={colors.accentInk} />
-              <AppText variant="label" style={styles.perkText}>
-                {t(k)}
-              </AppText>
+        {PRO_BENEFITS.map((k) => (
+          <View key={k} style={styles.perk}>
+            <View style={styles.perkIcon}>
+              <Icon name="check" size={PERK_ICON_SIZE} color={colors.accentInk} />
             </View>
-          ),
-        )}
+            <AppText variant="label" style={styles.perkText}>
+              {t(k)}
+            </AppText>
+          </View>
+        ))}
       </View>
       <ProCta country={country} />
     </View>
@@ -231,38 +236,6 @@ export function LockedContent({ children, ...card }: LockedContentProps) {
   );
 }
 
-/** Pips da cota grátis do mês (perfil e registrar). */
-export function QuotaMeter({ used, limit }: { used: number; limit: number }) {
-  const { colors } = useTheme();
-  const { t } = useI18n();
-  const shown = Math.min(used, limit);
-  return (
-    <View
-      accessible
-      accessibilityLabel={t('quota.used', { used: shown, limit })}
-      style={[styles.quota, { backgroundColor: colors.surfaceMuted }]}
-    >
-      <View style={styles.pips}>
-        {Array.from({ length: limit }, (_, i) => (
-          <View
-            key={i}
-            style={[
-              styles.pip,
-              {
-                borderColor: colors.primary,
-                backgroundColor: i < shown ? colors.primary : 'transparent',
-              },
-            ]}
-          />
-        ))}
-      </View>
-      <AppText variant="label" style={styles.quotaText}>
-        {t('quota.used', { used: shown, limit })}
-      </AppText>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   card: {
     width: '100%',
@@ -286,7 +259,9 @@ const styles = StyleSheet.create({
   },
   message: { marginTop: spacing.xs, marginBottom: spacing.lg },
   perks: { gap: spacing.sm, marginBottom: spacing.lg },
-  perk: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  // Benefício longo quebra em 2 linhas (360 px): o check fica alinhado à 1ª linha, não ao meio.
+  perk: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  perkIcon: { marginTop: (textStyles.label.lineHeight - PERK_ICON_SIZE) / 2 },
   perkText: { flex: 1 },
   storeCta: { gap: spacing.sm },
   restore: { alignSelf: 'center', marginTop: spacing.xs },
@@ -302,14 +277,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: spacing.lg,
   },
-  quota: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    padding: spacing.md,
-    borderRadius: radius.md,
-  },
-  pips: { flexDirection: 'row', gap: spacing.xxs },
-  pip: { width: 10, height: 10, borderRadius: radius.full, borderWidth: 1.5 },
-  quotaText: { flex: 1 },
 });

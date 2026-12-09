@@ -31,6 +31,7 @@ function RootStack() {
       <Stack.Screen name="my-fisheries" />
       <Stack.Screen name="fishery-edit" />
       <Stack.Screen name="admin-fisheries" />
+      <Stack.Screen name="admin-traction" />
     </Stack>
   );
 }

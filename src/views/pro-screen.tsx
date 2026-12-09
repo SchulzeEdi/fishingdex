@@ -7,7 +7,10 @@ import { PaywallCard } from '@/features/subscribe-pro';
 import { useI18n } from '@/shared/i18n';
 import { Button, Screen, ScreenHeader, spacing } from '@/shared/ui';
 
-/** "Remover anúncios": o paywall do Pro em tela própria (aberto a partir de um anúncio). */
+/**
+ * Vitrine do Pro em tela própria (aberta a partir de um anúncio, "Remover anúncios", e dos
+ * convites ao Pro). Mostra os 4 benefícios do PRD-V1-02 (D-19/RF-8) no PaywallCard.
+ */
 export function ProScreen() {
   const router = useRouter();
   const { t } = useI18n();

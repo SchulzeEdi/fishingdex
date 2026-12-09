@@ -12,7 +12,7 @@ verdade, falta criar a conta do AdMob e colocar os IDs reais no build.
 | ID do editor | `pub-3513684454002325` | `public/app-ads.txt` |
 | Bloco nativo | `ca-app-pub-3513684454002325/1032850682` | `eas.json` › `production` |
 | Bloco banner | `ca-app-pub-3513684454002325/6055957551` | `eas.json` › `production` |
-| Bloco premiado | `ca-app-pub-3513684454002325/3990186515` | `eas.json` › `production` |
+| Bloco premiado | `ca-app-pub-3513684454002325/3990186515` | só nos apps 1.0/1.1 (saiu do `eas.json` na 1.2.0, T-17) — **não apague no AdMob** enquanto essas versões existirem |
 
 Os blocos reais ficam **só no perfil `production`** (AAB da Play). O APK `preview` continua com os
 blocos de teste do Google, para que testes internos nunca gerem tráfego inválido na conta.
@@ -23,7 +23,7 @@ Os blocos foram criados **sem** "Lances de parceiros" (isso é só para mediaç�
 | | Free | Pro (R$ 19,90) |
 |---|---|---|
 | Feed e Ranking | ✅ com anúncios | ✅ sem anúncios |
-| Capturas por mês | 3 + até 3 extras assistindo vídeo | ilimitadas |
+| Capturas | sem limite (D-16, desde a 1.2.0; teto anti-spam de 20 em 24 h para todos) | sem limite |
 | Aparece no feed/ranking dos outros | não | sim |
 
 Onde ficam os anúncios (só para Free):
@@ -31,8 +31,8 @@ Onde ficam os anúncios (só para Free):
 - **Ranking:** card nativo depois do 5º colocado e a cada 10.
 - **Dex e Perfil:** banner adaptativo dentro do conteúdo (longe da tab bar e do botão +, como
   exige a política do AdMob).
-- **Vídeo recompensado:** "Assistir vídeo e ganhar +1 captura", no Perfil e quando a cota acaba.
-  O servidor confere: no máximo 3 por mês e um a cada 30 s.
+- **Vídeo recompensado:** saiu do app na 1.2.0 (D-16, T-17), junto com a cota. Os apps 1.0/1.1
+  ainda mostram o botão e chamam `claim_ad_reward` (CHG-017), que segue respondendo para eles.
 - Todo anúncio nativo tem "Remover anúncios" → tela do Pro.
 
 ## Passo a passo (uma vez)
@@ -44,14 +44,13 @@ Onde ficam os anúncios (só para Free):
 3. **Blocos de anúncio** (Apps › fishingdex › Blocos de anúncios):
    - **Nativo avançado** → `EXPO_PUBLIC_ADMOB_NATIVE_ID`
    - **Banner** → `EXPO_PUBLIC_ADMOB_BANNER_ID`
-   - **Premiado (rewarded)** → `EXPO_PUBLIC_ADMOB_REWARDED_ID`
+   - ~~**Premiado (rewarded)**~~ → só usado pelos apps 1.0/1.1 (a 1.2.0 não tem vídeo recompensado)
 4. **IDs no build** — me mande os IDs (não são segredos) ou coloque no `eas.json`, perfis
    `preview` e `production`, em `env`:
    ```json
    "ADMOB_ANDROID_APP_ID": "ca-app-pub-XXXXXXXX~YYYYYYYY",
    "EXPO_PUBLIC_ADMOB_NATIVE_ID": "ca-app-pub-XXXXXXXX/1111111111",
-   "EXPO_PUBLIC_ADMOB_BANNER_ID": "ca-app-pub-XXXXXXXX/2222222222",
-   "EXPO_PUBLIC_ADMOB_REWARDED_ID": "ca-app-pub-XXXXXXXX/3333333333"
+   "EXPO_PUBLIC_ADMOB_BANNER_ID": "ca-app-pub-XXXXXXXX/2222222222"
    ```
    Sem eles, o app usa os blocos de teste do Google.
 5. **app-ads.txt** (o AdMob exige para pagar): com seu ID de editor (`pub-...`, em Configurações

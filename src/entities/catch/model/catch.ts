@@ -20,9 +20,21 @@ export interface Catch {
   fisheryId?: string;
 }
 
+/** Plano do autor para o selo Pro (T-22); o mesmo 'free' | 'pro' de `entities/user`. */
+export type AuthorPlan = 'free' | 'pro';
+
+/**
+ * Plano do autor vindo das RPCs (`user_plan`). Qualquer coisa que não seja 'pro' é Free,
+ * inclusive a coluna ausente (servidor ainda sem a migration do T-12): sem selo, sem quebrar.
+ */
+export function toAuthorPlan(value: unknown): AuthorPlan {
+  return value === 'pro' ? 'pro' : 'free';
+}
+
 /** Captura de outro pescador como aparece no feed/ranking. */
 export interface CommunityCatch extends Catch {
   authorName: string;
   authorCountry: string;
+  authorPlan: AuthorPlan;
   likes: number;
 }

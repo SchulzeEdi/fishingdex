@@ -1,6 +1,6 @@
 import { AppError, getSupabase, toAppError } from '@/shared/api';
 
-import type { Catch, CommunityCatch } from '../model/catch';
+import { toAuthorPlan, type Catch, type CommunityCatch } from '../model/catch';
 
 interface CatchRow {
   id: string;
@@ -96,6 +96,8 @@ interface FeedRow {
   bait: string | null;
   like_count: number;
   liked_by_me: boolean;
+  /** Plano do autor (T-12, no fim). Ausente em servidor sem a migration = Free. */
+  user_plan?: string | null;
 }
 
 export interface FeedItem extends CommunityCatch {
@@ -103,8 +105,9 @@ export interface FeedItem extends CommunityCatch {
 }
 
 /**
- * Feed da comunidade. O servidor já esconde quem é Free, banidos, bloqueados e o lugar dos
- * privados. `following` = só de quem você segue (e as suas); `authorId` = capturas de um pescador.
+ * Feed da comunidade (Free e Pro, CHG-017). O servidor já esconde banidos, bloqueados, capturas
+ * com 3+ denúncias e o lugar dos privados; devolve o plano do autor para o selo Pro (T-22).
+ * `following` = só de quem você segue (e as suas); `authorId` = capturas de um pescador.
  */
 export async function fetchFeed(
   opts: { before?: string; limit?: number; following?: boolean; authorId?: string } = {},
@@ -121,6 +124,7 @@ export async function fetchFeed(
     userId: r.user_id,
     authorName: r.user_name,
     authorCountry: r.user_country ?? '',
+    authorPlan: toAuthorPlan(r.user_plan),
     speciesId: r.species_id,
     sizeCm: Number(r.size_cm),
     weightKg: r.weight_kg === null ? undefined : Number(r.weight_kg),
