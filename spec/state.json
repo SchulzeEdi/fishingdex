@@ -27,7 +27,7 @@
     { "id": "PRD-V1-01", "title": "fishingdex MVP", "status": "aprovado", "artifact": "spec/prds/PRD-V1-01.md" }
   ],
   "bugs": [
-    { "id": "BUG-001", "slug": "foto-site-nao-envia", "status": "em correcao", "severity": "alta", "origin": "SPRINT-007 / CHG-004", "reported": "2026-12-08", "artifact": "spec/bugs/BUG-001-foto-site-nao-envia.md" }
+    { "id": "BUG-001", "slug": "foto-site-nao-envia", "status": "resolvido", "severity": "alta", "origin": "SPRINT-007 / CHG-004", "reported": "2026-12-08", "artifact": "spec/bugs/BUG-001-foto-site-nao-envia.md" }
   ],
   "deploys": [],
   "loadtests": [],
@@ -38,6 +38,6 @@
     { "id": "CHG-004", "artifact": "architecture", "type": "emenda", "summary": "App online direto no Supabase (RLS + RPC, ADR-0008); feed da comunidade Pro; moderação por denúncia; exclusão de conta", "date": "2026-11-27" },
     { "id": "CHG-005", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Modelo híbrido: Free vê feed/ranking com anúncios (AdMob) e ganha capturas com vídeo; Pro sem anúncios", "date": "2026-11-29" }
   ],
-  "logbook": { "interactions": 0, "tokensIn": 0, "tokensOut": 0, "costUsd": 0, "timeMin": 0 },
+  "logbook": { "interactions": 1, "tokensIn": 0, "tokensOut": 0, "costUsd": 0, "timeMin": 30 },
   "experiments": []
 }

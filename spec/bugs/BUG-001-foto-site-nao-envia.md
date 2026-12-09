@@ -1,6 +1,6 @@
 # BUG-001: No site, salvar captura com foto real não envia (fica carregando)
 
-- **Estado:** em correcao
+- **Estado:** resolvido (PR #48 aguardando revisão/merge; validar no site após o deploy)
 - **Severidade:** alta
 - **Reportado em:** 2026-12-08 (pelo dono, testando no navegador)
 - **Origem (rastreavel):** SPRINT-007 / CHG-004 — upload da foto direto no Supabase Storage
@@ -76,7 +76,7 @@ dono — a reprodução é pelos testes abaixo, que simulam o fluxo do site com 
   (redução 4032x3024 → 1600x1200 em JPEG, HEIC/0x0, decodificação presa, limite de 5 MB),
   `src/shared/lib/timeout.test.ts`, `src/shared/device/alert.test.ts` (alert() no site, Alert no app)
   e `src/shared/api/errors.test.ts` (413/415). Antes do fix falhavam (módulos inexistentes / `unknown`).
-- **PR / commit:** _a preencher_
+- **PR / commit:** [PR #48](https://github.com/SchulzeEdi/fishingdex/pull/48) · commit `08174f3`
 - **Corrigido em:** SPRINT-007
 
 ---

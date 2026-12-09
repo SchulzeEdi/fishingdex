@@ -1,0 +1,2 @@
+data_hora,fase_task,metodo,modelo,tokens_in,tokens_out,custo_usd,tempo_min,iteracoes,resultado,observacoes
+2026-12-09T12:01,BUG-001 fix/foto-site-nao-envia,SDD,claude-opus-5.5,0,0,0,30,1,aceito,"BUG-001 corrigido no PR #48 (compressao da foto no site, showAlert, tempo limite). Tokens/custo nao medidos pelo agente."

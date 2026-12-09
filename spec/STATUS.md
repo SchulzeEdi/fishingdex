@@ -4,7 +4,21 @@
 > Toda skill atualiza este arquivo ao concluir (ver `reference/documentation-standards.md`).
 > Fase atual: loop de entrega (SPRINT-007) · Ultima atualizacao: 2026-11-27
 
-<!-- AUTO:START — gerado por scripts/render-status.mjs (state.json e a verdade da maquina); nao editar a mao -->
+<!-- AUTO:START — gerado por scripts/render-status.mjs; nao editar a mao -->
+**Fase atual:** loop · **Proximo:** rode sdd-sprint / sdd-implement
+**Profile:** billing=true · cloud=none · markets=USD/BRL
+
+| Indicador | Valor |
+|-----------|-------|
+| PRDs | 1 |
+| Sprints | 7 |
+| Bugs em aberto | 0 |
+| Deploys | 0 |
+| Load tests | 0 |
+| Emendas (CHG) | 5 |
+| Logbook — interacoes | 1 |
+| Logbook — custo USD | 0 |
+| Logbook — tempo (min) | 30 |
 <!-- AUTO:END -->
 
 ## Resumo executivo
@@ -84,10 +98,10 @@
 
 ## Bugs
 **Em aberto:**
-- BUG-001: no site, salvar captura com foto real não envia e fica carregando (origem: SPRINT-007 / CHG-004 · alta) — `spec/bugs/BUG-001-foto-site-nao-envia.md`
+- nenhum
 
 **Resolvidos:**
-- BUG-NNN: <descricao> (corrigido em SPRINT-NNN · fix/<slug>)
+- BUG-001: no site, salvar captura com foto real não envia e fica carregando (corrigido em SPRINT-007 · fix/foto-site-nao-envia · PR #48) — `spec/bugs/BUG-001-foto-site-nao-envia.md`
 
 ## Debitos tecnicos
 | ID | Descricao | Origem | Prioridade |
