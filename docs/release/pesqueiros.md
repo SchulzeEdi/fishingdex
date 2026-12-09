@@ -38,7 +38,8 @@ Aparece **Perfil › Moderar pesqueiros** no app (e no site, logado).
 - **Números do dono:** visitas e cliques (WhatsApp/Como chegar) dos últimos 30 dias, pessoas únicas
   por dia, só usuários logados; o próprio dono não conta. Mais as capturas marcadas no pesqueiro.
 - **Ranking do pesqueiro:** quem registra a captura pode marcar o pesqueiro; o ranking aparece na
-  ficha dos Parceiros (o dono vê a prévia no Básico). Captura privada nunca fica ligada ao pesqueiro.
+  ficha de todo pesqueiro aprovado, Básico ou Parceiro (D-17, T-18), com os recortes mês (padrão),
+  ano e sempre. Não é benefício do Parceiro. Captura privada nunca fica ligada ao pesqueiro.
 - **Denúncias:** "Denunciar pesqueiro" na ficha. Na moderação, os denunciados aparecem no topo com a
   contagem; abra a ficha, confira e recuse se for o caso.
 

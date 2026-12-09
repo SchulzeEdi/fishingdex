@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n';
@@ -31,6 +31,8 @@ interface CatchCardProps {
   /** Nome real para as iniciais do avatar (padrão: authorName). */
   avatarName?: string;
   authorCountry?: string | null;
+  /** Selo ao lado do nome (ex.: PlanBadge do Pro, montado pela tela). */
+  authorBadge?: ReactNode;
   /** "há 2 h · Rio Araguaia, GO" (sem local se privado). */
   meta: string;
   photoUri?: string | null;
@@ -58,6 +60,7 @@ export function CatchCard({
   authorName,
   avatarName,
   authorCountry,
+  authorBadge,
   meta,
   photoUri,
   speciesName,
@@ -104,6 +107,7 @@ export function CatchCard({
               {authorName}
             </AppText>
             {authorCountry ? <Flag code={authorCountry} /> : null}
+            {authorBadge}
           </View>
           <AppText variant="caption" tone="textMuted" numberOfLines={1}>
             {meta}

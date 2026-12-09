@@ -1,5 +1,10 @@
-export type { Catch, CommunityCatch } from './model/catch';
-export { biggestCatch, coverPhotoUrl, sortByRecent, toggleId } from './model/catch-log';
+export { toAuthorPlan, type AuthorPlan, type Catch, type CommunityCatch } from './model/catch';
+export {
+  biggestCatch,
+  coverPhotoUrl,
+  sortByRecent,
+  toggleId,
+} from './model/catch-log';
 export {
   catchActions,
   catchStore,

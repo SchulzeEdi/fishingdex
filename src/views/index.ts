@@ -1,4 +1,5 @@
 export { AdminCatchesScreen } from './admin-catches-screen';
+export { TractionScreen } from './traction-screen';
 export { AuthScreen } from './auth-screen';
 export { CatchScreen, EditCatchScreen } from './catch-screen';
 export { DexScreen } from './dex-screen';
@@ -10,9 +11,11 @@ export { RankingScreen } from './ranking-screen';
 export { RegisterCatchScreen } from './register-catch-screen';
 export { ResetPasswordScreen } from './reset-password-screen';
 export { SpeciesScreen } from './species-screen';
+export { StatsScreen } from './stats-screen';
 export { UserScreen } from './user-screen';
 export { AdminFisheriesScreen } from './admin-fisheries-screen';
 export { FisheriesScreen } from './fisheries-screen';
 export { FisheryEditScreen } from './fishery-edit-screen';
 export { FisheryScreen } from './fishery-screen';
 export { MyFisheriesScreen } from './my-fisheries-screen';
+export { MyMapScreen } from './my-map-screen';

@@ -15,7 +15,7 @@ import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { usePlan, useProfile } from '@/entities/user';
 import { fetchRanking } from '@/features/ranking';
 import { NativeAdCard, showsAds, withAdSlots, type Slotted } from '@/features/ads';
-import { canViewSocial } from '@/features/subscribe-pro';
+import { PlanBadge, canViewSocial, withPlanLabel } from '@/features/subscribe-pro';
 import { confirmAction } from '@/shared/device';
 import {
   useI18n,
@@ -127,6 +127,7 @@ export function FeedScreen() {
         authorName={item.userId === profile?.id ? t('feed.you') : item.authorName}
         avatarName={item.authorName}
         authorCountry={item.authorCountry}
+        authorBadge={<PlanBadge plan={item.authorPlan} />}
         meta={meta}
         photoUri={item.photoUrl}
         speciesName={name}
@@ -143,7 +144,7 @@ export function FeedScreen() {
         }
         openLabel={item.userId === profile?.id ? t('catch.open') : undefined}
         onOpenAuthor={() => router.push(`/u/${item.userId}`)}
-        authorLabel={t('user.openProfile', { name: item.authorName })}
+        authorLabel={withPlanLabel(t('user.openProfile', { name: item.authorName }), item.authorPlan, t)}
         onReport={item.userId === profile?.id ? undefined : () => report(item)}
       />
     );

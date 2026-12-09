@@ -14,7 +14,7 @@ import {
   type RankingPeriod,
 } from '@/features/ranking';
 import { NativeAdCard, showsAds, withAdSlots, type Slotted } from '@/features/ads';
-import { canViewSocial } from '@/features/subscribe-pro';
+import { PlanBadge, canViewSocial, withPlanLabel } from '@/features/subscribe-pro';
 import { formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
@@ -59,6 +59,7 @@ export function RankingScreen() {
   const rows = ranking.data ?? [];
 
   const nameOf = (r: LeaderboardRow) => (r.userId === profile?.id ? t('feed.you') : r.authorName);
+  const planOf = (r: LeaderboardRow) => r.authorPlan ?? 'free';
   const speciesOf = (id: string) => {
     const s = SPECIES.get(id);
     return s ? speciesName(s, locale) : id;
@@ -68,6 +69,8 @@ export function RankingScreen() {
     position: r.position as 1 | 2 | 3,
     name: nameOf(r),
     avatarName: r.authorName,
+    accessibilityName: withPlanLabel(nameOf(r), planOf(r), t),
+    badge: <PlanBadge plan={planOf(r)} />,
     country: r.country,
     speciesName: speciesOf(r.speciesId),
     sizeLabel: formatSize(locale, r.sizeCm),
@@ -83,7 +86,9 @@ export function RankingScreen() {
     <RankingRow
       position={r.position}
       name={nameOf(r)}
+      accessibilityName={withPlanLabel(nameOf(r), planOf(r), t)}
       country={r.country}
+      badge={<PlanBadge plan={planOf(r)} />}
       speciesName={speciesOf(r.speciesId)}
       sizeLabel={formatSize(locale, r.sizeCm)}
       photoUri={r.photoUrl}

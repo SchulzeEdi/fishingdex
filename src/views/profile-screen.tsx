@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { CatchRow, biggestCatch, sortByRecent, useMyCatches } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { sessionActions, usePlan, useProfile } from '@/entities/user';
+import { CatchStatsEntry } from '@/features/catch-stats';
 import { unlockedSpeciesIds } from '@/features/dex-collection';
 import {
   PlanBadge,
@@ -21,6 +22,7 @@ import {
   unregisterPush,
 } from '@/features/push-notifications';
 import { deleteAccount, signOut } from '@/features/session';
+import { showsAdminEntries } from '@/features/traction-admin';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
 import { confirmAction, showAlert } from '@/shared/device';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
@@ -111,7 +113,7 @@ export function ProfileScreen() {
             {profile.email}
           </AppText>
         ) : null}
-        <PlanBadge plan={plan} />
+        <PlanBadge plan={plan} showFree />
       </View>
 
       <View style={styles.stats}>
@@ -122,6 +124,7 @@ export function ProfileScreen() {
           value={record ? formatSize(locale, record.sizeCm) : '—'}
         />
       </View>
+      <CatchStatsEntry style={styles.section} />
 
       {!isPro ? (
         <View style={styles.section}>
@@ -195,6 +198,13 @@ export function ProfileScreen() {
           block
           onPress={() => router.push('/my-fisheries')}
         />
+        <Button
+          label={t('myMap.entry')}
+          variant="secondary"
+          icon="map-pin"
+          block
+          onPress={() => router.push('/my-map')}
+        />
         {profile?.id ? (
           <Button
             label={t('user.myPublic')}
@@ -203,7 +213,7 @@ export function ProfileScreen() {
             onPress={() => router.push(`/u/${profile.id}`)}
           />
         ) : null}
-        {admin.data ? (
+        {showsAdminEntries(admin.data) ? (
           <>
             <Button
               label={t('admin.title')}
@@ -216,6 +226,12 @@ export function ProfileScreen() {
               variant="secondary"
               block
               onPress={() => router.push('/admin-catches')}
+            />
+            <Button
+              label={t('traction.entry')}
+              variant="secondary"
+              block
+              onPress={() => router.push('/admin-traction')}
             />
           </>
         ) : null}
