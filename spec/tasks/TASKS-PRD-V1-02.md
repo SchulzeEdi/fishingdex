@@ -44,7 +44,8 @@ PRD-V1-01). Nenhuma task nova.
 - camada: DB
 - estimativa: M
 - depende_de: []
-- branch: feature/free-visivel · PR: #51
+- branch: feature/free-visivel · PR: #51 (mergeado) · follow-up `feature/free-visivel-followup`
+  PR #57 (índices do feed/ranking/seguidores + testes de bloqueio "o autor me bloqueou")
 - decisões: D-15, D-17 · RF-1
 - criterios_de_aceite:
   - [ ] CA-1: Dado um autor Free com captura válida (foto, não privada, sem denúncias acima do
