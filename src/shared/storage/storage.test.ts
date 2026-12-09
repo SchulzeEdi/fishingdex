@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AppError } from '@/shared/api';
 
-import { UPLOAD_TIMEOUT_MS, uploadPublicImage } from './storage';
+import { uploadPublicImage } from './storage';
+import { UPLOAD_TIMEOUT_MS as APP_UPLOAD_TIMEOUT_MS } from './upload-timeout';
+import { UPLOAD_TIMEOUT_MS as WEB_UPLOAD_TIMEOUT_MS } from './upload-timeout.web';
 
 // BUG-001: no site a URI da foto é `blob:` (sem extensão) e o arquivo é o original da câmera.
 const BLOB_URI = 'blob:https://fishingdex.app/6f1c2d9e-traira';
@@ -81,17 +83,44 @@ describe('uploadPublicImage (BUG-001)', () => {
     expect(options).toMatchObject({ contentType: 'image/png' });
   });
 
-  it('não fica preso: se o envio não responder, falha com erro de rede no tempo limite', async () => {
+  it('prazo por plataforma: 300 s no app (foto de 1,5–3,5 MB, sinal fraco), 90 s no site', () => {
+    expect(APP_UPLOAD_TIMEOUT_MS).toBe(300_000);
+    expect(WEB_UPLOAD_TIMEOUT_MS).toBe(90_000);
+  });
+
+  it('no app, envio lento passando de 90 s não é derrubado; só falha no prazo do app', async () => {
     vi.useFakeTimers();
     mocks.upload.mockReturnValue(new Promise(() => undefined));
 
-    const pending = uploadPublicImage('catch-photos', 'u1/p_abc', BLOB_URI);
-    const settled = pending.catch((e: unknown) => e);
-    await vi.advanceTimersByTimeAsync(UPLOAD_TIMEOUT_MS);
+    let outcome: unknown = 'pendente';
+    const done = uploadPublicImage('catch-photos', 'u1/p_abc', 'file:///cache/p.jpg').then(
+      () => (outcome = 'ok'),
+      (e: unknown) => (outcome = e),
+    );
+    await vi.advanceTimersByTimeAsync(WEB_UPLOAD_TIMEOUT_MS);
+    expect(outcome).toBe('pendente');
 
-    const error = await settled;
-    expect(error).toBeInstanceOf(AppError);
-    expect((error as AppError).code).toBe('network');
+    await vi.advanceTimersByTimeAsync(APP_UPLOAD_TIMEOUT_MS - WEB_UPLOAD_TIMEOUT_MS);
+    await done;
+    expect(outcome).toBeInstanceOf(AppError);
+    expect((outcome as AppError).code).toBe('network');
+  });
+
+  it('no site não fica preso: se o envio não responder, falha com erro de rede em 90 s', async () => {
+    // Carrega o storage como o Metro faz no site (upload-timeout.web.ts no lugar de upload-timeout.ts).
+    vi.resetModules();
+    vi.doMock('./upload-timeout', () => import('./upload-timeout.web'));
+    const web = await import('./storage');
+    vi.useFakeTimers();
+    mocks.upload.mockReturnValue(new Promise(() => undefined));
+
+    const settled = web
+      .uploadPublicImage('catch-photos', 'u1/p_abc', BLOB_URI)
+      .catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(WEB_UPLOAD_TIMEOUT_MS);
+
+    expect(await settled).toMatchObject({ code: 'network' });
+    vi.doUnmock('./upload-timeout');
   });
 
   it('foto acima do limite do bucket (413) vira "foto grande demais", não erro genérico', async () => {

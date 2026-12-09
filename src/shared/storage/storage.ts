@@ -2,11 +2,10 @@ import { AppError, getSupabase, toAppError } from '@/shared/api';
 import { withTimeout } from '@/shared/lib';
 
 import { imageExtension } from './image-type';
-// read-image.ts no app, read-image.web.ts no site (o Metro escolhe pela plataforma).
+// *.ts no app, *.web.ts no site (o Metro escolhe pela plataforma): leitura/redução da foto e prazo
+// do envio (300 s no app, onde a foto é maior e o sinal fraco; 90 s no site, com a foto reduzida).
 import { readImageForUpload } from './read-image';
-
-/** Tempo máximo para preparar e enviar uma foto: o botão "salvando" nunca gira para sempre. */
-export const UPLOAD_TIMEOUT_MS = 90_000;
+import { UPLOAD_TIMEOUT_MS } from './upload-timeout';
 
 /**
  * Envia uma imagem local para um bucket público e devolve a URL pública. `basePath` vem SEM

@@ -165,6 +165,8 @@ const pt = {
   'moderation.emptyTitle': 'Nenhuma denúncia',
   'moderation.emptyMessage': 'Quando alguém denunciar uma captura, ela aparece aqui.',
   'register.banned': 'Sua conta foi suspensa por violar os Termos de Uso.',
+  'register.saveUnconfirmed':
+    'Não deu para confirmar se a captura foi salva. Confira seu diário antes de tentar de novo.',
   'auth.google': 'Continuar com Google',
   'auth.or': 'ou',
   'auth.forgot': 'Esqueci minha senha',
@@ -651,6 +653,8 @@ const es: Messages = {
   'moderation.emptyTitle': 'Ninguna denuncia',
   'moderation.emptyMessage': 'Cuando alguien denuncie una captura, aparece aquí.',
   'register.banned': 'Tu cuenta fue suspendida por violar los Términos de Uso.',
+  'register.saveUnconfirmed':
+    'No pudimos confirmar si la captura se guardó. Revisa tu diario antes de intentar de nuevo.',
   'auth.google': 'Continuar con Google',
   'auth.or': 'o',
   'auth.forgot': 'Olvidé mi contraseña',
@@ -1137,6 +1141,8 @@ const en: Messages = {
   'moderation.emptyTitle': 'No reports',
   'moderation.emptyMessage': 'When someone reports a catch, it shows up here.',
   'register.banned': 'Your account was suspended for violating the Terms of Use.',
+  'register.saveUnconfirmed':
+    "We couldn't confirm your catch was saved. Check your log before trying again.",
   'auth.google': 'Continue with Google',
   'auth.or': 'or',
   'auth.forgot': 'Forgot my password',

@@ -53,8 +53,10 @@ dono — a reprodução é pelos testes abaixo, que simulam o fluxo do site com 
   projeto é síncrono e não chama o Supabase. O refresh de token dentro do `getSession()` não tem
   tempo limite próprio, mas agora fica dentro do prazo do upload/insert.
 - **Achado extra (privacidade):** a foto original do site levava o EXIF (inclusive GPS) para um
-  bucket público. A recodificação no canvas remove o EXIF. Fotos já enviadas pelo site antes deste
-  fix (as menores que 5 MB) podem ter GPS — avaliar limpeza.
+  bucket público. A recodificação no canvas remove o EXIF dos novos envios pelo site. Fotos antigas
+  do site e as do app Android (o seletor copia o EXIF) seguem no **BUG-002**.
+- **Fica para depois:** DT-14 (timeout não cancela; idempotência da captura), DT-15 (`editCatch`
+  sem timeout) e DT-17 (erros de salvar fora do Sentry).
 
 ## Correcao
 - **Branch:** fix/foto-site-nao-envia
@@ -65,17 +67,25 @@ dono — a reprodução é pelos testes abaixo, que simulam o fluxo do site com 
     seletor (0 x 0) e, por garantia, no envio.
   - Tipo e extensão saem da imagem preparada, não da URI (`uploadPublicImage` recebe o caminho sem
     extensão).
-  - Tempo limite: 20 s para decodificar, 90 s para preparar+enviar a foto e 30 s para gravar a
-    captura → erro de rede e o botão volta.
+  - Tempo limite: 20 s para decodificar a foto no site; preparar+enviar a foto em 90 s no site e
+    300 s no app (`upload-timeout.ts` / `.web.ts` — no app a foto tem 1,5–3,5 MB e o sinal na beira
+    do rio é fraco); 30 s para gravar a captura. Estourou → aviso e o botão volta.
+  - Gravação que estoura o prazo (`save_timeout`): o aviso diz que não deu para confirmar e pede para
+    conferir o diário antes de tentar de novo, e as capturas são recarregadas (paliativo da captura
+    duplicada; a idempotência de verdade é o DT-14).
   - Erros do Storage traduzidos: 413 → `photo_too_large`, 415 → `photo_unsupported` (pt/es/en).
   - `showAlert` em `@/shared/device` (alert() no site, Alert no app) na tela de registro e nos demais
-    avisos; "Denunciar" e "Excluir conta" passam a usar `confirmAction`. ESLint passa a barrar
+    avisos; "Denunciar" e "Excluir conta" passam a usar `confirmAction` (no site, sem `confirm()`
+    disponível, ação destrutiva não segue sozinha). ESLint passa a barrar
     `import { Alert } from 'react-native'` fora de `shared/device`.
 - **Teste que cobre o bug:** `src/shared/storage/storage.test.ts` (prepara antes de enviar, tipo e
   extensão para URI `blob:`, tempo limite, 413), `src/shared/storage/read-image.web.test.ts`
   (redução 4032x3024 → 1600x1200 em JPEG, HEIC/0x0, decodificação presa, limite de 5 MB),
   `src/shared/lib/timeout.test.ts`, `src/shared/device/alert.test.ts` (alert() no site, Alert no app)
   e `src/shared/api/errors.test.ts` (413/415). Antes do fix falhavam (módulos inexistentes / `unknown`).
+  Ajustes da revisão: prazo por plataforma em `storage.test.ts` (90 s não derruba o envio no app),
+  `src/shared/device/confirm.test.ts`, `src/features/register-catch/api/register.api.test.ts`
+  (30 s → `save_timeout`) e `src/features/register-catch/model/save-error.test.ts`.
 - **PR / commit:** [PR #48](https://github.com/SchulzeEdi/fishingdex/pull/48) · commit `08174f3`
 - **Corrigido em:** SPRINT-007
 

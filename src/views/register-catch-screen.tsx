@@ -19,6 +19,7 @@ import {
   pickCatchPhoto,
   registerCatch,
   resolvePhotoEdit,
+  saveErrorAlert,
   validateCatchForm,
   type CatchFormErrors,
   type FieldError,
@@ -26,15 +27,16 @@ import {
 } from '@/features/register-catch';
 import { RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
 import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
+import { reloadMyCatches } from '@/features/session';
 import {
   PaywallCard,
   QuotaMeter,
   canRegisterCatch,
   freeCatchLimit,
 } from '@/features/subscribe-pro';
-import { toAppError, type AppErrorCode } from '@/shared/api';
+import { toAppError } from '@/shared/api';
 import { showAlert } from '@/shared/device';
-import { useI18n, type Messages } from '@/shared/i18n';
+import { useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
   AppText,
@@ -53,15 +55,6 @@ import {
 } from '@/shared/ui';
 
 type Saved = { entry: Catch; species: FishSpecies; unlocked: boolean };
-
-/** Mensagem do aviso quando salvar falha (no site o aviso é o alert() do navegador — BUG-001). */
-function saveErrorKey(code: AppErrorCode): keyof Messages {
-  if (code === 'banned') return 'register.banned';
-  if (code === 'network') return 'error.network';
-  if (code === 'photo_too_large') return 'error.photo_too_large';
-  if (code === 'photo_unsupported') return 'error.photo_unsupported';
-  return 'error.unknown';
-}
 
 /** Momento de desbloqueio: a foto da espécie ganha cor (CHG-009; respeita "reduzir movimento"). */
 function UnlockMoment({
@@ -337,12 +330,11 @@ export function RegisterCatchScreen({
       } else if (code === 'free_limit_reached') {
         setLimitReached(true);
       } else {
-        showAlert(
-          code === 'network'
-            ? t('error.offlineTitle')
-            : t(editing ? 'catch.edit' : 'catch.register'),
-          t(saveErrorKey(code)),
-        );
+        // No site o aviso é o alert() do navegador (BUG-001). save_timeout: pode ter gravado depois do
+        // prazo — recarrega o diário e pede para conferir antes de tentar de novo.
+        const feedback = saveErrorAlert(code, editing);
+        if (feedback.reloadCatches) reloadMyCatches().catch(() => undefined);
+        showAlert(t(feedback.title), t(feedback.message));
       }
     } finally {
       setSaving(false);

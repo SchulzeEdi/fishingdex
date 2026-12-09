@@ -10,15 +10,15 @@
 
 | Indicador | Valor |
 |-----------|-------|
-| PRDs | 1 |
-| Sprints | 7 |
-| Bugs em aberto | 0 |
+| PRDs | 2 |
+| Sprints | 8 |
+| Bugs em aberto | 1 |
 | Deploys | 0 |
 | Load tests | 0 |
-| Emendas (CHG) | 5 |
-| Logbook — interacoes | 1 |
+| Emendas (CHG) | 6 |
+| Logbook — interacoes | 2 |
 | Logbook — custo USD | 0 |
-| Logbook — tempo (min) | 30 |
+| Logbook — tempo (min) | 55 |
 <!-- AUTO:END -->
 
 ## Resumo executivo
@@ -110,7 +110,7 @@
 
 ## Bugs
 **Em aberto:**
-- nenhum
+- BUG-002: fotos no bucket público podem levar o GPS do EXIF — fotos antigas do site e todas do app Android (origem: SPRINT-007 / CHG-004 · alta) — `spec/bugs/BUG-002-exif-gps-foto-publica.md`
 
 **Resolvidos:**
 - BUG-001: no site, salvar captura com foto real não envia e fica carregando (corrigido em SPRINT-007 · fix/foto-site-nao-envia · PR #48) — `spec/bugs/BUG-001-foto-site-nao-envia.md`
@@ -131,6 +131,10 @@
 | DT-11 | Login com Google ✅ no código (CHG-012; falta configurar OAuth); Apple quando houver app iOS | SPRINT-007 | media |
 | DT-12 | ✅ Checkout automático do Parceiro (Stripe) — feito no CHG-015; falta configurar a conta | CHG-006 | — |
 | DT-13 | ✅ Ranking por pesqueiro (captura marcada no pesqueiro) — feito no CHG-007 | CHG-006 | — |
+| DT-14 | Timeout libera o botão mas não cancela a requisição; idempotência da captura com id gerado no cliente (23505/409 como sucesso) | BUG-001 / PR #48 | media |
+| DT-15 | `editCatch` sem timeout no update (no erro ele apaga a foto nova; com timeout poderia apagar a de um update que gravou) | BUG-001 / PR #48 | baixa |
+| DT-16 | SonarCloud responde 403 (SONAR_TOKEN/permissão): job `security` vermelho e `deploy` do CI pulado desde o PR #45 | CI / PR #45 | alta |
+| DT-17 | Erros de salvar (unknown, timeouts, photo_*) não vão para o Sentry | BUG-001 / PR #48 | media |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |

@@ -21,6 +21,8 @@ export type AppErrorCode =
   | 'same_password'
   | 'photo_too_large'
   | 'photo_unsupported'
+  /** O servidor não respondeu no prazo ao gravar: a captura pode ter sido salva (BUG-001). */
+  | 'save_timeout'
   | 'network'
   | 'unknown';
 

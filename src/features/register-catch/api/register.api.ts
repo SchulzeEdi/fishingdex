@@ -6,7 +6,11 @@ import { uploadPublicImage } from '@/shared/storage';
 
 const BUCKET = 'catch-photos';
 
-/** Tempo máximo para gravar a captura depois da foto: o botão "salvando" sempre volta (BUG-001). */
+/**
+ * Tempo máximo para gravar a captura depois da foto: o botão "salvando" sempre volta (BUG-001).
+ * Estourou = `save_timeout`: o insert não é cancelado e pode ter gravado (a tela pede para conferir
+ * o diário antes de tentar de novo — idempotência de verdade é o DT-14).
+ */
 export const SAVE_TIMEOUT_MS = 30_000;
 
 /** Envia a foto para o Storage (pasta do usuário) e devolve a URL pública. */
@@ -23,7 +27,7 @@ export async function registerCatch(input: Omit<NewCatch, 'photoUrl'> & { photoU
   const created = await withTimeout(
     insertCatch({ ...input, photoUrl }),
     SAVE_TIMEOUT_MS,
-    () => new AppError('network', 'save_timeout'),
+    () => new AppError('save_timeout'),
   );
   catchActions.add(created);
   return created;
