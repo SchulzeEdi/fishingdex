@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { CatchRow, fetchFeed } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { fetchPublicProfile, setBlocked, setFollowing, useProfile } from '@/entities/user';
 import { PlanBadge } from '@/features/subscribe-pro';
-import { confirmAction } from '@/shared/device';
+import { confirmAction, showAlert } from '@/shared/device';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
@@ -95,7 +95,7 @@ export function UserScreen({ userId }: { userId: string }) {
       profile.mutate((x) =>
         x ? { ...x, iFollow: !next, followers: x.followers + (next ? -1 : 1) } : x,
       );
-      Alert.alert(t('user.follow'), t('error.unknown'));
+      showAlert(t('user.follow'), t('error.unknown'));
     } finally {
       setBusy(null);
     }
@@ -120,7 +120,7 @@ export function UserScreen({ userId }: { userId: string }) {
       if (next && p.iFollow) await setFollowing(p.id, false).catch(() => undefined);
       profile.refresh();
     } catch {
-      Alert.alert(t('user.block'), t('error.unknown'));
+      showAlert(t('user.block'), t('error.unknown'));
     } finally {
       setBusy(null);
     }

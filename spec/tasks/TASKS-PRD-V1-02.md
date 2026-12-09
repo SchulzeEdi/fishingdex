@@ -40,11 +40,11 @@ PRD-V1-01). Nenhuma task nova.
 ## Milestone M1 — Fase A: só banco e site (vale para os apps já publicados, sem build)
 
 ### [T-12] Visibilidade aberta: Free no feed, ranking, ranking do pesqueiro e perfil
-- estado: todo
+- estado: doing
 - camada: DB
 - estimativa: M
 - depende_de: []
-- branch: feature/free-visivel
+- branch: feature/free-visivel · PR: #51
 - decisões: D-15, D-17 · RF-1
 - criterios_de_aceite:
   - [ ] CA-1: Dado um autor Free com captura válida (foto, não privada, sem denúncias acima do

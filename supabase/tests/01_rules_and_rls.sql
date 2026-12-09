@@ -117,14 +117,16 @@ insert into public.catches (species_id, size_cm) values ('carpa', 70);
 do $$ begin
   -- Pro não tem cota
   assert (select count(*) from public.catches) = 4, 'B deveria ver só as 4 dele';
-  -- feed: Free (A) não aparece pros outros; privado aparece sem o lugar
-  assert (select count(*) from public.get_feed()) = 4, 'feed deveria ter só as de B';
+  -- feed (CHG-017): as 4 de B e também as de A — Free aparece para os outros; privado sem o lugar
+  assert (select count(*) from public.get_feed() where user_id = auth.uid()) = 4, 'feed deveria ter as 4 de B';
+  assert exists (select 1 from public.get_feed() where user_id = '11111111-1111-1111-1111-111111111111'),
+    'Free (A) aparece no feed dos outros (CHG-017)';
   assert (select place from public.get_feed() where species_id = 'robalo') is null, 'privado não pode expor o lugar';
   assert (select place from public.get_feed() where species_id = 'black-bass') = 'Lake Fork, TX';
-  -- ranking: só pública e com foto
-  assert (select count(*) from public.get_ranking('all')) = 1, 'ranking deveria ter 1';
+  -- ranking: só pública e com foto — a de B e a de A (Free, com foto)
+  assert (select count(*) from public.get_ranking('all')) = 2, 'ranking deveria ter 2 (B + A Free com foto)';
   assert (select size_cm from public.get_ranking('all') where rank_position = 1) = 61;
-  assert (select count(*) from public.get_ranking('all', 'BR')) = 0, 'recorte de país';
+  assert (select count(*) from public.get_ranking('all', 'BR')) = 1, 'recorte de país (só A, do Brasil)';
 end $$;
 commit;
 

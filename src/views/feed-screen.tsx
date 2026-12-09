@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import {
   CatchCard,
@@ -16,6 +16,7 @@ import { usePlan, useProfile } from '@/entities/user';
 import { fetchRanking } from '@/features/ranking';
 import { NativeAdCard, showsAds, withAdSlots, type Slotted } from '@/features/ads';
 import { canViewSocial } from '@/features/subscribe-pro';
+import { confirmAction } from '@/shared/device';
 import {
   useI18n,
   formatRelativeTime,
@@ -101,18 +102,19 @@ export function FeedScreen() {
     setLike(item.id, liked).catch(() => apply(!liked));
   };
 
-  const report = (item: FeedItem) =>
-    Alert.alert(t('feed.reportTitle'), t('feed.reportMessage'), [
-      { text: t('register.cancel'), style: 'cancel' },
-      {
-        text: t('feed.report'),
-        style: 'destructive',
-        onPress: () => {
-          feed.mutate((list) => list.filter((c) => c.id !== item.id));
-          reportCatch(item.id, 'reported_in_app').catch(() => feed.refresh());
-        },
-      },
-    ]);
+  // confirmAction: Alert no app, confirm() no site (o Alert do RN web não abre nada).
+  const report = async (item: FeedItem) => {
+    const ok = await confirmAction({
+      title: t('feed.reportTitle'),
+      message: t('feed.reportMessage'),
+      confirmLabel: t('feed.report'),
+      cancelLabel: t('register.cancel'),
+      destructive: true,
+    });
+    if (!ok) return;
+    feed.mutate((list) => list.filter((c) => c.id !== item.id));
+    reportCatch(item.id, 'reported_in_app').catch(() => feed.refresh());
+  };
 
   const renderCard = (item: FeedItem) => {
     const species = SPECIES.get(item.speciesId);

@@ -66,12 +66,15 @@ check(!reward.error && reward.data === 0, `vídeo recompensado responde sem erro
 check(!(await b.sb.rpc('set_demo_plan', { p_plan: 'pro' })).error, 'assinatura de demonstração ativa o Pro');
 await b.sb.from('catches').insert({ species_id: 'black-bass', size_cm: 61, photo_url: photoUrl, place: 'Lake Fork, TX' });
 const feedB1 = await b.sb.rpc('get_feed');
-check(!feedB1.error && !feedB1.data.some((c) => c.user_id === a.uid), 'Free (Ana) não aparece no feed dos outros');
+check(
+  !feedB1.error && feedB1.data.some((c) => c.user_id === a.uid && c.user_plan === 'free'),
+  'Free (Ana) aparece no feed dos outros, com o plano (CHG-017)',
+);
 
-// A vira Pro: passa a aparecer, curte e denuncia
+// A vira Pro: continua aparecendo (agora com o selo), curte e denuncia
 await a.sb.rpc('set_demo_plan', { p_plan: 'pro' });
 const feedB2 = await b.sb.rpc('get_feed');
-check(feedB2.data?.some((c) => c.user_id === a.uid), 'Pro aparece no feed dos outros');
+check(feedB2.data?.some((c) => c.user_id === a.uid && c.user_plan === 'pro'), 'Pro aparece no feed dos outros, com o plano');
 // O servidor pode ter capturas reais: olha só as das contas de teste.
 const rank = await b.sb.rpc('get_ranking', { p_period: 'all' });
 const ours = (rank.data ?? []).filter((r) => r.user_id === a.uid || r.user_id === b.uid);

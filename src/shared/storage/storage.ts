@@ -1,36 +1,40 @@
-import { File } from 'expo-file-system';
-import { Platform } from 'react-native';
+import { AppError, getSupabase, toAppError } from '@/shared/api';
+import { withTimeout } from '@/shared/lib';
 
-import { getSupabase, toAppError } from '@/shared/api';
+import { imageExtension } from './image-type';
+// *.ts no app, *.web.ts no site (o Metro escolhe pela plataforma): leitura/redução da foto e prazo
+// do envio (300 s no app, onde a foto é maior e o sinal fraco; 90 s no site, com a foto reduzida).
+import { readImageForUpload } from './read-image';
+import { UPLOAD_TIMEOUT_MS } from './upload-timeout';
 
-export function imageContentType(uri: string): string {
-  const ext = uri.split('?')[0]?.split('.').pop()?.toLowerCase();
-  if (ext === 'png') return 'image/png';
-  if (ext === 'webp') return 'image/webp';
-  if (ext === 'heic') return 'image/heic';
-  return 'image/jpeg';
-}
-
-/** Extensão do arquivo para o tipo (jpg para jpeg). */
-export function imageExtension(contentType: string): string {
-  const sub = contentType.split('/')[1] ?? 'jpeg';
-  return sub === 'jpeg' ? 'jpg' : sub;
-}
-
-async function readBytes(uri: string): Promise<ArrayBuffer | Blob> {
-  if (Platform.OS === 'web') return (await fetch(uri)).blob();
-  return new File(uri).arrayBuffer();
-}
-
-/** Envia uma imagem local para um bucket público e devolve a URL pública. */
-export async function uploadPublicImage(bucketId: string, path: string, localUri: string): Promise<string> {
+/**
+ * Envia uma imagem local para um bucket público e devolve a URL pública. `basePath` vem SEM
+ * extensão: ela sai do tipo real da imagem preparada (no site a foto é reduzida e recodificada
+ * antes, e a URI `blob:` não tem extensão).
+ */
+export async function uploadPublicImage(
+  bucketId: string,
+  basePath: string,
+  localUri: string,
+): Promise<string> {
   const bucket = getSupabase().storage.from(bucketId);
-  try {
-    const { error } = await bucket.upload(path, await readBytes(localUri), {
-      contentType: imageContentType(localUri),
+  const send = async (): Promise<string> => {
+    const image = await readImageForUpload(localUri);
+    const path = `${basePath}.${imageExtension(image.contentType)}`;
+    const { error } = await bucket.upload(path, image.body, {
+      contentType: image.contentType,
       upsert: false,
     });
     if (error) throw error;
+    return path;
+  };
+  let path: string;
+  try {
+    path = await withTimeout(
+      send(),
+      UPLOAD_TIMEOUT_MS,
+      () => new AppError('network', 'upload_timeout'),
+    );
   } catch (e) {
     throw toAppError(e);
   }

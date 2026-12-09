@@ -37,9 +37,9 @@ do $$ begin
   exception when others then
     if sqlerrm <> 'fishery_not_found' then raise; end if;
   end;
-  -- Básico: ranking não aparece para o pescador
-  assert (select count(*) from public.get_fishery_ranking('f1f1f1f1-0000-0000-0000-000000000001')) = 0,
-    'ranking é do Parceiro';
+  -- D-17 (CHG-017): ranking aberto em todo pesqueiro aprovado, também no Básico
+  assert (select count(*) from public.get_fishery_ranking('f1f1f1f1-0000-0000-0000-000000000001')) = 1,
+    'ranking do Básico aparece para o pescador (sem a privada)';
   -- denúncia
   insert into public.fishery_reports (fishery_id, reason) values ('f1f1f1f1-0000-0000-0000-000000000001', 'golpe');
   begin
@@ -69,15 +69,15 @@ insert into public.catches (species_id, size_cm, photo_url, fishery_id)
 values ('tilapia', 38, 'https://x/f1.jpg', 'f1f1f1f1-0000-0000-0000-000000000001');
 commit;
 
--- ===================== Dono: prévia no Básico e números =====================
+-- ===================== Dono: ranking no Básico e números =====================
 begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'d')::text, true);
 do $$
 declare r record;
 begin
-  -- Free não aparece para os outros (D-9): o dono vê só a do Pro
-  assert (select count(*) from public.get_fishery_ranking('f1f1f1f1-0000-0000-0000-000000000001')) = 1, 'prévia do dono';
+  -- Free aparece para os outros (CHG-017): o dono vê a do Pro e a do Free
+  assert (select count(*) from public.get_fishery_ranking('f1f1f1f1-0000-0000-0000-000000000001')) = 2, 'dono vê Pro + Free';
   select * into r from public.my_fishery_stats('f1f1f1f1-0000-0000-0000-000000000001');
   assert r.catches = 2, 'capturas marcadas (sem a privada)';
 end $$;
@@ -101,7 +101,7 @@ begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'p')::text, true);
 do $$ begin
-  assert (select count(*) from public.get_fishery_ranking('f1f1f1f1-0000-0000-0000-000000000001')) = 1, 'Pro não vê o Free';
+  assert (select count(*) from public.get_fishery_ranking('f1f1f1f1-0000-0000-0000-000000000001')) = 2, 'Pro vê o Free (CHG-017)';
 end $$;
 commit;
 

@@ -165,6 +165,8 @@ const pt = {
   'moderation.emptyTitle': 'Nenhuma denúncia',
   'moderation.emptyMessage': 'Quando alguém denunciar uma captura, ela aparece aqui.',
   'register.banned': 'Sua conta foi suspensa por violar os Termos de Uso.',
+  'register.saveUnconfirmed':
+    'Não deu para confirmar se a captura foi salva. Confira seu diário antes de tentar de novo.',
   'auth.google': 'Continuar com Google',
   'auth.or': 'ou',
   'auth.forgot': 'Esqueci minha senha',
@@ -282,6 +284,9 @@ const pt = {
   'error.name_required': 'Informe seu nome',
   'error.rate_limited': 'Muitas tentativas. Espere um pouco e tente de novo.',
   'error.network': 'Sem conexão. Confira a internet.',
+  'error.photo_too_large': 'A foto é grande demais para enviar. Escolha outra.',
+  'error.photo_unsupported':
+    'Não deu para abrir esta foto neste navegador. Escolha outra (JPG ou PNG).',
   'error.unknown': 'Algo deu errado. Tente de novo.',
   'error.offlineTitle': 'Sem conexão',
   'error.retry': 'Tentar de novo',
@@ -648,6 +653,8 @@ const es: Messages = {
   'moderation.emptyTitle': 'Ninguna denuncia',
   'moderation.emptyMessage': 'Cuando alguien denuncie una captura, aparece aquí.',
   'register.banned': 'Tu cuenta fue suspendida por violar los Términos de Uso.',
+  'register.saveUnconfirmed':
+    'No pudimos confirmar si la captura se guardó. Revisa tu diario antes de intentar de nuevo.',
   'auth.google': 'Continuar con Google',
   'auth.or': 'o',
   'auth.forgot': 'Olvidé mi contraseña',
@@ -766,6 +773,9 @@ const es: Messages = {
   'error.name_required': 'Indica tu nombre',
   'error.rate_limited': 'Demasiados intentos. Espera un poco e intenta de nuevo.',
   'error.network': 'Sin conexión. Revisa internet.',
+  'error.photo_too_large': 'La foto es demasiado grande para enviar. Elige otra.',
+  'error.photo_unsupported':
+    'No se pudo abrir esta foto en este navegador. Elige otra (JPG o PNG).',
   'error.unknown': 'Algo salió mal. Intenta de nuevo.',
   'error.offlineTitle': 'Sin conexión',
   'error.retry': 'Intentar de nuevo',
@@ -1131,6 +1141,8 @@ const en: Messages = {
   'moderation.emptyTitle': 'No reports',
   'moderation.emptyMessage': 'When someone reports a catch, it shows up here.',
   'register.banned': 'Your account was suspended for violating the Terms of Use.',
+  'register.saveUnconfirmed':
+    "We couldn't confirm your catch was saved. Check your log before trying again.",
   'auth.google': 'Continue with Google',
   'auth.or': 'or',
   'auth.forgot': 'Forgot my password',
@@ -1248,6 +1260,9 @@ const en: Messages = {
   'error.name_required': 'Enter your name',
   'error.rate_limited': 'Too many attempts. Wait a bit and try again.',
   'error.network': 'No connection. Check your internet.',
+  'error.photo_too_large': 'This photo is too large to upload. Pick another one.',
+  'error.photo_unsupported':
+    "Couldn't open this photo in this browser. Pick another one (JPG or PNG).",
   'error.unknown': 'Something went wrong. Try again.',
   'error.offlineTitle': 'No connection',
   'error.retry': 'Try again',
