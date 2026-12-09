@@ -121,9 +121,13 @@ for (const id of buckets) {
     counts.total++;
     const where = `${id}/${file.path}`;
     try {
-      const { data, error } = await bucket.download(file.path);
-      if (error) throw error;
-      const result = stripImageMetadata(new Uint8Array(await data.arrayBuffer()));
+      // Com parâmetro anti-cache: sem ele, a CDN do Storage devolve a cópia guardada (até 1 h),
+      // inclusive no download autenticado, e uma foto já limpa apareceria como "a limpar".
+      const res = await fetch(`${url}/storage/v1/object/${id}/${file.path}?t=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${key}`, apikey: key },
+      });
+      if (!res.ok) throw new Error(`download ${res.status}`);
+      const result = stripImageMetadata(new Uint8Array(await res.arrayBuffer()));
       if (result.status === 'clean') {
         counts.clean++;
         continue;
