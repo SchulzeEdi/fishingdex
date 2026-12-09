@@ -1,6 +1,6 @@
 # BUG-002: Fotos no bucket público podem levar o GPS do EXIF (vaza o local da pesca)
 
-- **Estado:** aberto
+- **Estado:** em correcao (PR aguardando revisão/merge; aplicar em produção pelo guia antes da release da Fase A — T-16)
 - **Severidade:** alta
 - **Reportado em:** 2026-12-09 (achado na correção do BUG-001 / revisão do PR #48)
 - **Origem (rastreavel):** SPRINT-007 / CHG-004 — foto enviada direto para os buckets públicos
@@ -39,18 +39,52 @@ Dois caminhos:
 > Conferido no código das dependências instaladas; ainda não reproduzido com um arquivo real
 > baixado do bucket.
 
-## Correcao
-_A fazer em outro PR (fora do escopo do BUG-001)._ Caminho sugerido:
-- **Novos envios:** remover os segmentos EXIF (APP1) do JPEG antes do upload no app — função pura
-  em `shared/storage`, testável em Node — ou recodificar sem metadados.
-- **Fotos já no bucket:** script de limpeza (baixa, remove EXIF, regrava no mesmo caminho) para
-  `catch-photos` e `fishery-photos`; rodar com a chave de serviço, fora do app.
-- Teste: foto com GPS → arquivo enviado sem `GPS*`.
+## Causa raiz
+Os buckets `catch-photos` e `fishery-photos` são públicos e recebem o arquivo como o cliente manda,
+sem nenhuma etapa no servidor que tire metadados. O app Android publicado (11/16) envia a foto
+recomprimida pelo `expo-image-picker`, que copia o EXIF do original (com `GPS*`) para ela; o site,
+antes do PR #48, enviava o arquivo original da câmera. Como os apps publicados vão continuar
+mandando EXIF até a 1.2.0, a correção principal é no servidor, valendo para qualquer cliente.
 
-- **Branch:** _a definir_
-- **Teste que cobre o bug:** _a preencher pelo fix_
+## Correcao
+- **Branch:** fix/exif-gps-servidor
+- **O que mudou:**
+  - Limpeza pura em `supabase/functions/_shared/exif.ts` (sem recodificar; formato pelos bytes):
+    JPEG remove APP1 (Exif/XMP), APP2 que não é ICC (MPF), APP3–APP13/APP15 (IPTC, JUMBF/C2PA),
+    comentários e o que vem depois do EOI (imagem secundária, vídeo de "foto com movimento"),
+    mantendo JFIF/ICC/Adobe e os dados da imagem byte a byte; PNG remove `eXIf`, `tEXt`/`zTXt`/`iTXt`
+    (XMP, "Raw profile type exif") e o que vem depois do IEND; WebP remove `EXIF`/`XMP ` e acerta
+    VP8X/RIFF; HEIC zera no lugar os bytes dos itens Exif e XMP (nenhum offset muda). A orientação
+    da câmera, quando não é a normal, fica num EXIF mínimo só com ela (sem isso fotos antigas
+    apareceriam deitadas). Arquivo que não dá para entender com segurança (corrompido, formato
+    desconhecido, HEIC com Exif por referência) não é mexido e volta `unsupported`. Nunca lança.
+  - Edge Function `supabase/functions/strip-exif` (segredo `EXIF_STRIP_SECRET`, `--no-verify-jwt`):
+    baixa com a service role, limpa e regrava no mesmo caminho (upsert, mesmo Content-Type).
+    Aceita também o corpo de um Database Webhook do painel (plano B).
+  - Gatilho `objects_strip_exif` (migration `20261212120600_exif_limpeza.sql`): AFTER INSERT em
+    `storage.objects` só nos dois buckets, chamando a função via `pg_net`; URL e segredo vêm do
+    Vault (`exif_strip_url`, `exif_strip_secret`). Sem `pg_net`/Vault/segredos não faz nada; erro
+    vira aviso e nunca barra o envio.
+  - Sem loop: o gatilho é só de INSERT e a regravação é um upsert sobre a linha existente (UPDATE);
+    além disso a segunda passada dá `clean` e a função não regrava.
+  - Fotos que já existem: `scripts/storage/strip-exif-existing.mjs` (idempotente, `--dry-run`,
+    `--bucket=`, `--prefix=`), mesma limpeza.
+  - Passos de produção, plano B e limites conhecidos (cache da CDN, `pg_net` sem nova tentativa,
+    HEIC): `docs/release/exif-limpeza.md`.
+- **Teste que cobre o bug:** `supabase/functions/_shared/exif.test.ts` — JPEG com GPS no EXIF
+  (little e big-endian) sai sem APP1 e igual byte a byte ao JPEG sem metadados; XMP/MPF/IPTC/COM e
+  imagem secundária depois do EOI saem; ICC/Adobe ficam; orientação 6 vira EXIF mínimo sem o IFD do
+  GPS; segunda passada = `clean`; PNG/WebP/HEIC equivalentes; arquivo sem metadados passa igual;
+  arquivo cortado em qualquer ponto ou com qualquer byte trocado não lança. Antes do fix falhavam
+  (módulo inexistente). `supabase/tests/10_exif_limpeza.sql` (CI `integration`): gatilho instalado e
+  fora do alcance do app, sem pg_net/Vault/segredo não chama, foto de captura (via RLS) e de pesqueiro
+  chamam com URL/segredo do Vault, outro bucket não chama, regravação (UPDATE) não chama de novo,
+  erro no pg_net não barra o envio. O script foi exercitado contra um mock local do Storage
+  (dry-run sem gravar, limpeza, segunda rodada sem regravar).
 - **PR / commit:** _a preencher_
-- **Corrigido em:** _a definir_
+- **Corrigido em:** _a definir_ (merge + produção pelo guia)
+- **Próximo passo (fora deste PR):** app 1.2.0 tira o EXIF já no aparelho antes do envio (fecha a
+  janela entre o envio e a limpeza no servidor, inclusive o cache da CDN).
 
 ---
 **Gate para fechar:** teste que reproduzia o bug passa; origem registrada; STATUS atualizado.
