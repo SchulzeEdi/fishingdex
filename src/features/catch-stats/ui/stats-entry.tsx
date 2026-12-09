@@ -1,6 +1,5 @@
 import { useRouter } from 'expo-router';
-import type { StyleProp, ViewStyle } from 'react-native';
-import { View } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useI18n } from '@/shared/i18n';
 import { Button } from '@/shared/ui';

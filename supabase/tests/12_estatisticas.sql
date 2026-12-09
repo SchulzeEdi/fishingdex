@@ -17,15 +17,17 @@ insert into public.fisheries (id, owner_id, name, lat, lng, status) values
   ('e12e12e1-2222-0000-0000-000000000001', :'d', 'Lagoa Azul 12', -27.0, -49.0, 'approved'),
   ('e12e12e1-2222-0000-0000-000000000002', :'d', 'Pesqueiro do B 12', -34.6, -58.4, 'approved');
 
--- A: 6 capturas (3 tilápias, 2 traíras, 1 dourado). Isca com grafias diferentes da mesma coisa.
--- A 6ª é de local privado: a marcação do pesqueiro é retirada pelo banco.
+-- A: 7 capturas (3 tilápias, 2 traíras, 1 dourado, 1 pacu de mais de 12 meses atrás). Isca com
+-- grafias diferentes da mesma coisa. A 6ª é de local privado: a marcação do pesqueiro é retirada
+-- pelo banco.
 insert into public.catches (id, user_id, species_id, size_cm, weight_kg, bait, rod, reel, line, fishery_id, is_private, photo_url) values
   ('e12e12e1-1111-0000-0000-000000000001', :'a', 'tilapia', 45, 1.8, 'Minhoca',   'Vara 1,80 m', 'Molinete 2000',    '0,30 mm', 'e12e12e1-2222-0000-0000-000000000001', false, 'https://x/a1.jpg'),
   ('e12e12e1-1111-0000-0000-000000000002', :'a', 'tilapia', 38, null, ' minhoca ', 'vara 1,80 m', 'Molinete 2000',    '0,30 mm', 'e12e12e1-2222-0000-0000-000000000001', false, null),
   ('e12e12e1-1111-0000-0000-000000000003', :'a', 'tilapia', 30, 0.9, 'Ração',     null,          'Carretilha 10000', '',        null, false, null),
   ('e12e12e1-1111-0000-0000-000000000004', :'a', 'traira',  50, 2.0, 'Isca artificial', null,    null,               null,      null, false, null),
   ('e12e12e1-1111-0000-0000-000000000005', :'a', 'traira',  50, 2.6, '   ',       null,          null,               null,      null, false, null),
-  ('e12e12e1-1111-0000-0000-000000000006', :'a', 'dourado', 80, 6.0, 'Tuvira',    null,          null,               null,      'e12e12e1-2222-0000-0000-000000000001', true, null);
+  ('e12e12e1-1111-0000-0000-000000000006', :'a', 'dourado', 80, 6.0, 'Tuvira',    null,          null,               null,      'e12e12e1-2222-0000-0000-000000000001', true, null),
+  ('e12e12e1-1111-0000-0000-000000000007', :'a', 'pacu',    60, null, null,       null,          null,               null,      null, false, null);
 
 -- B: 2 capturas com isca e pesqueiro que só B usou.
 insert into public.catches (id, user_id, species_id, size_cm, weight_kg, bait, rod, reel, line, fishery_id) values
@@ -50,6 +52,19 @@ update public.catches set caught_at = ((date_trunc('day', now() at time zone 'ut
   where id = 'e12e12e1-1111-0000-0000-000000000005'; -- SP 23:00 night | UTC 02:00 late
 update public.catches set caught_at = ((date_trunc('day', now() at time zone 'utc') - interval '10 days' + interval '1 hour') at time zone 'utc')
   where id = 'e12e12e1-1111-0000-0000-000000000006'; -- SP 22:00 night | UTC 01:00 late
+update public.catches set caught_at = ((date_trunc('day', now() at time zone 'utc') - interval '400 days' + interval '15 hours') at time zone 'utc')
+  where id = 'e12e12e1-1111-0000-0000-000000000007'; -- SP 12:00 afternoon | UTC 15:00 afternoon; fora dos 12 meses
+
+-- Defesa: mesmo que a marcação do pesqueiro escape dos gatilhos (aqui desligados de propósito), a
+-- captura de local privado continua fora de by_fishery.
+set session_replication_role = replica;
+update public.catches set fishery_id = 'e12e12e1-2222-0000-0000-000000000001'
+  where id = 'e12e12e1-1111-0000-0000-000000000006';
+set session_replication_role = default;
+do $$ begin
+  assert (select fishery_id from public.catches where id = 'e12e12e1-1111-0000-0000-000000000006') is not null,
+    'preparo: captura privada com pesqueiro forçado';
+end $$;
 
 -- ===================== CA-1: números do próprio pescador =====================
 begin;
@@ -63,7 +78,7 @@ declare
   n integer;
 begin
   -- CA-1: total e fuso
-  assert (v->>'total')::int = 6, 'CA-1: total = 6 capturas de A';
+  assert (v->>'total')::int = 7, 'CA-1: total = 7 capturas de A (inclusive a de mais de 12 meses)';
   assert v->>'tz' = 'America/Sao_Paulo', 'CA-1: fuso pedido é o usado';
 
   -- CA-1: por espécie (quantidade e maior peixe)
@@ -76,7 +91,9 @@ begin
   assert (e->>'count')::int = 2, 'CA-1: 2 traíras';
   assert e->>'best_catch_id' = 'e12e12e1-1111-0000-0000-000000000005', 'CA-1: empate no tamanho = o mais pesado';
   assert (v->'by_species'->0->>'key') = 'tilapia', 'CA-1: mais capturas primeiro';
-  assert jsonb_array_length(v->'by_species') = 3, 'CA-1: 3 espécies';
+  assert jsonb_array_length(v->'by_species') = 4, 'CA-1: 4 espécies';
+  select x into e from jsonb_array_elements(v->'by_species') x where x->>'key' = 'pacu';
+  assert (e->>'count')::int = 1, 'CA-1: captura de mais de 12 meses conta na espécie';
 
   -- CA-1: por isca (grafias diferentes agrupam; isca em branco fica fora)
   select x into e from jsonb_array_elements(v->'by_bait') x where x->>'key' = 'minhoca';
@@ -104,7 +121,7 @@ begin
   select x into e from jsonb_array_elements(v->'by_hour') x where x->>'key' = 'dusk';
   assert (e->>'count')::int = 1, 'CA-1: 1 no fim de tarde (SP)';
   select x into e from jsonb_array_elements(v->'by_hour') x where x->>'key' = 'afternoon';
-  assert (e->>'count')::int = 1, 'CA-1: 1 à tarde (SP)';
+  assert (e->>'count')::int = 2, 'CA-1: 2 à tarde (SP), inclusive a antiga';
   assert not exists (select 1 from jsonb_array_elements(v->'by_hour') x where x->>'key' in ('late', 'morning')),
     'CA-1: faixas sem captura não aparecem';
 
@@ -112,13 +129,15 @@ begin
   assert jsonb_array_length(v->'by_fishery') = 1, 'CA-1: só a Lagoa Azul';
   e := v->'by_fishery'->0;
   assert e->>'key' = 'e12e12e1-2222-0000-0000-000000000001' and e->>'label' = 'Lagoa Azul 12', 'CA-1: nome do pesqueiro';
-  assert (e->>'count')::int = 2 and (e->>'best_cm')::numeric = 45, 'CA-1: privada (dourado 80) fora do pesqueiro';
+  assert (e->>'count')::int = 2 and (e->>'best_cm')::numeric = 45,
+    'CA-1: privada (dourado 80) fora do pesqueiro, mesmo com a marcação forçada';
 
   -- CA-1: evolução por mês — 12 meses, o último é o atual, contagem igual à da tabela
   assert jsonb_array_length(v->'by_month') = 12, 'CA-1: 12 meses';
   assert v->'by_month'->11->>'month' = to_char(now() at time zone 'America/Sao_Paulo', 'YYYY-MM'), 'CA-1: termina no mês atual';
   select sum((x->>'count')::int) into n from jsonb_array_elements(v->'by_month') x;
-  assert n = 6, 'CA-1: soma dos meses = total';
+  assert n = 6, 'CA-1: soma dos meses = capturas dos últimos 12 meses (a de 400 dias fica fora do gráfico)';
+  assert n < (v->>'total')::int, 'CA-1: captura antiga entra no total, não no gráfico por mês';
   for m in select x from jsonb_array_elements(v->'by_month') x loop
     assert (m->>'count')::int = (
       select count(*) from public.catches c
@@ -149,7 +168,7 @@ begin
   assert public.my_catch_stats('+03')->>'tz' = 'America/Sao_Paulo', 'CA-1: offset POSIX recusado';
   assert public.my_catch_stats('  ')->>'tz' = 'America/Sao_Paulo', 'CA-1: vazio = padrão do país';
   assert public.my_catch_stats()->>'tz' = 'America/Sao_Paulo', 'CA-1: sem parâmetro = padrão do país';
-  assert (public.my_catch_stats()->>'total')::int = 6;
+  assert (public.my_catch_stats()->>'total')::int = 7;
 end $$;
 commit;
 
@@ -161,7 +180,7 @@ do $$
 declare
   v jsonb := public.my_catch_stats('America/Sao_Paulo');
 begin
-  assert (v->>'total')::int = 6, 'CA-2: A vê só as suas 6';
+  assert (v->>'total')::int = 7, 'CA-2: A vê só as suas 7';
   assert position('e12e12e1-1111-0000-0000-00000000001' in v::text) = 0, 'CA-2: nenhum id de captura de B';
   assert position('e12e12e1-1111-0000-0000-000000000021' in v::text) = 0, 'CA-2: nenhum id de captura de F';
   assert position('secreta do b' in lower(v::text)) = 0, 'CA-2: isca de B não aparece para A';

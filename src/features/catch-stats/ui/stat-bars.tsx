@@ -111,7 +111,8 @@ export function StatBars({ title, dimension, items, onOpenCatch }: StatBarsProps
 const styles = StyleSheet.create({
   card: { gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderWidth: 1 },
   row: { gap: spacing.xs },
-  pressed: { opacity: 0.7 },
+  // Mesmo retorno de toque das linhas do app (CatchRow, Chip).
+  pressed: { opacity: 0.85 },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   rowLabel: { flex: 1 },
   track: { height: spacing.sm, borderRadius: radius.full, overflow: 'hidden' },

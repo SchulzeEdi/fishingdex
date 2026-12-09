@@ -254,6 +254,31 @@ export function monthLabel(locale: Locale, month: string): string {
   return names[index]?.trim() || month;
 }
 
+/**
+ * Rótulo do mês em todas as colunas (1) ou a cada 2 (telas estreitas, 320–360 pt), para o texto
+ * não cortar. `minColumn` = largura mínima de coluna para o rótulo inteiro.
+ */
+export function monthLabelEvery(
+  chartWidth: number,
+  columns: number,
+  gap: number,
+  minColumn: number,
+): 1 | 2 {
+  const column = monthColumnWidth(chartWidth, columns, gap);
+  return column === 0 || column >= minColumn ? 1 : 2;
+}
+
+/** Largura de cada coluna do gráfico (0 enquanto não foi medido). */
+export function monthColumnWidth(chartWidth: number, columns: number, gap: number): number {
+  if (!(chartWidth > 0) || columns <= 0) return 0;
+  return Math.max(0, (chartWidth - gap * Math.max(0, columns - 1)) / columns);
+}
+
+/** A coluna mostra o rótulo? Conta a partir do mês atual (a última sempre tem rótulo). */
+export function showsMonthLabel(index: number, columns: number, every: 1 | 2): boolean {
+  return (columns - 1 - index) % every === 0;
+}
+
 export interface StatsSummary {
   total: number;
   species: number;

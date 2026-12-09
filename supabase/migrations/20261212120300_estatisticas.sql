@@ -3,7 +3,10 @@
 --
 -- Isolamento (CA-2): a função não recebe usuário. O filtro é sempre c.user_id = auth.uid(), então
 -- não existe como pedir as capturas de outro. É security definer só para ler o nome do pesqueiro
--- marcado (o RLS de fisheries mostra ao usuário apenas os pesqueiros de que ele é dono).
+-- marcado: pela tabela, o usuário só lê os pesqueiros de que é dono (policy "fisheries: dono lê os
+-- seus", owner_id = auth.uid(), de 20261202120000_fisheries_marketplace.sql, que substituiu a
+-- antiga "listing_active or owner_id = auth.uid()"; a busca pública passa por RPC). Mesmo com a
+-- regra antiga o definer seria preciso, para pesqueiro aprovado de outro dono sem listagem ativa.
 --
 -- Plano: só Pro (D-19). Free recebe pro_required e o app mostra a prévia de exemplo (CA-4).
 -- O mínimo de 5 capturas (CA-3) é do app: a função devolve "total" para ele decidir.
@@ -35,8 +38,8 @@
 -- }
 -- Ordem dos itens: mais capturas primeiro; empate = maior peixe, depois a key.
 -- Campo vazio (sem isca, sem vara...) fica fora daquele grupo; "total" conta todas as capturas.
--- Captura com local privado não tem pesqueiro (validate_catch_fishery tira a marcação), então
--- nunca entra em by_fishery.
+-- Captura com local privado nunca entra em by_fishery: os gatilhos de registro e edição já tiram a
+-- marcação do pesqueiro, e a função filtra de novo (not is_private) para não depender só deles.
 --
 -- Faixas de horário (hora local, blocos de 4 h): late 0–3h · dawn 4–7h · morning 8–11h ·
 -- afternoon 12–15h · dusk 16–19h · night 20–23h.
@@ -85,7 +88,7 @@ begin
   end if;
 
   with mine as (
-    select c.id, c.species_id, c.size_cm, c.weight_kg, c.caught_at, c.fishery_id,
+    select c.id, c.species_id, c.size_cm, c.weight_kg, c.caught_at, c.fishery_id, c.is_private,
            c.caught_at at time zone v_tz as local_at,
            nullif(btrim(c.bait), '') as bait,
            nullif(btrim(c.rod), '') as rod,
@@ -115,6 +118,7 @@ begin
     select 'fishery', m.fishery_id::text, f.name, m.id
     from mine m
     join public.fisheries f on f.id = m.fishery_id
+    where not m.is_private
   ),
   groups as (
     select x.dim, x.k,

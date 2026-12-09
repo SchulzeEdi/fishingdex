@@ -17,7 +17,10 @@ import {
   maxCount,
   missingCatches,
   missingLabel,
+  monthColumnWidth,
   monthLabel,
+  monthLabelEvery,
+  showsMonthLabel,
   normalizeTimeZone,
   parseCatchStats,
   speciesLabel,
@@ -347,6 +350,40 @@ describe('formatadores', () => {
     expect(months).toHaveLength(12);
     expect(months[0]).toBe('2025-03');
     expect(months[11]).toBe('2026-02');
+  });
+});
+
+describe('gráfico por mês em telas estreitas', () => {
+  // Largura do gráfico = tela − margens da tela (2×16) − padding e borda do card (2×17).
+  const chart = (screen: number) => screen - 32 - 34;
+  const GAP = 4;
+  const MIN = 24;
+
+  it('em 320–360 pt o rótulo sai a cada 2 meses; em telas largas, em todos', () => {
+    expect(monthLabelEvery(chart(320), 12, GAP, MIN)).toBe(2);
+    expect(monthLabelEvery(chart(360), 12, GAP, MIN)).toBe(2);
+    expect(monthLabelEvery(chart(480), 12, GAP, MIN)).toBe(1);
+  });
+
+  it('antes de medir (largura 0) mostra todos', () => {
+    expect(monthLabelEvery(0, 12, GAP, MIN)).toBe(1);
+    expect(monthColumnWidth(0, 12, GAP)).toBe(0);
+    expect(monthColumnWidth(100, 0, GAP)).toBe(0);
+  });
+
+  it('largura da coluna desconta os espaços entre colunas', () => {
+    expect(monthColumnWidth(chart(320), 12, GAP)).toBeCloseTo(17.5);
+    expect(monthColumnWidth(10, 12, GAP)).toBe(0);
+  });
+
+  it('a cada 2 meses, conta a partir do mês atual (a última coluna sempre tem rótulo)', () => {
+    const shown = Array.from({ length: 12 }, (_, i) => showsMonthLabel(i, 12, 2));
+    expect(shown.at(-1)).toBe(true);
+    expect(shown.filter(Boolean)).toHaveLength(6);
+    expect(shown[0]).toBe(false);
+    expect(Array.from({ length: 12 }, (_, i) => showsMonthLabel(i, 12, 1)).every(Boolean)).toBe(
+      true,
+    );
   });
 });
 
