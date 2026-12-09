@@ -166,16 +166,17 @@ Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicaçã
 | Informações pessoais | Endereço de e-mail | Login |
 | Fotos e vídeos | Fotos | Opcional (foto da captura) |
 | Atividade no app | Outro conteúdo gerado pelo usuário | Capturas, curtidas |
-| Local | Local aproximado | **Sim, coletado e compartilhado pelo SDK do AdMob** (estimado pelo IP) para publicidade. O local da captura é texto livre (sem GPS). |
+| Local | Local aproximado | **Sim, coletado e compartilhado pelo SDK do AdMob** (estimado pelo IP) — Publicidade e marketing; também **Funcionalidade do app** (no Android 12+ o usuário pode liberar só a aproximada). Processado de forma temporária: **Não**. |
+| Local | Local preciso | Coletado, **opcional**, **não compartilhado**, **não temporário** (o ponto da captura fica gravado na conta; só o dono vê) — finalidade **Funcionalidade do app** (T-28; também usado para buscar pesqueiros perto). |
 | Identificadores do dispositivo ou outros | ID de publicidade | Coletado e **compartilhado** (AdMob) — finalidade: publicidade e marketing, prevenção de fraudes |
 | Atividade no app | Interações no app | Coletado e compartilhado (AdMob) — publicidade, análise |
 | Informações e desempenho do app | Registros de falhas, diagnósticos | Coletado e compartilhado (AdMob) — análise |
 
-> **Conferir no envio da 1.2.0 (T-26):** a localização do aparelho já é declarada desde os
-> pesqueiros (Localização aproximada e precisa: coletadas, opcionais, Funcionalidade do app, não
-> compartilhadas; ver `pesqueiros.md`, item 2). Com a T-28 a captura pode guardar o ponto onde foi
-> pescada (opcional): confirme que a declaração cobre esse uso e atualize a linha "Local" acima,
-> que ainda fala em "texto livre (sem GPS)".
+> **1.2.0 (T-26):** com a T-28 a captura pode guardar o ponto onde foi pescada (opcional, só o
+> dono vê; com "Local privado" continua oculto). Na Play Console › Segurança dos dados › Local,
+> deixe as duas linhas acima: precisa = coletada, opcional, não compartilhada, não temporária,
+> Funcionalidade do app; aproximada = mantém AdMob (Publicidade) + Funcionalidade do app, não
+> temporária. Vara/molinete/linha entram em "Outro conteúdo gerado pelo usuário" (capturas).
 
 ## Recursos gráficos
 
