@@ -1,6 +1,6 @@
 # Política de Privacidade — fishingdex
 
-_Última atualização: 9 de dezembro de 2026_
+_Última atualização: 11 de dezembro de 2026_
 
 O **fishingdex** ("app") é um diário de pesca esportiva com coleção de espécies e ranking.
 Esta política explica quais dados coletamos, para quê e como você controla esses dados.
@@ -12,7 +12,7 @@ Esta política explica quais dados coletamos, para quê e como você controla es
 | E-mail e senha | Criar e acessar sua conta (a senha é guardada pelo provedor de autenticação, nunca em texto) | Não |
 | Conta Google ou Apple (se você entrar com elas): nome e e-mail | Criar e acessar sua conta sem senha | Não (o nome vira o nome do perfil) |
 | Nome e país | Seu perfil, o catálogo de espécies da sua região e o selo de país no ranking | Sim, para quem usa o app (feed, rankings e perfil público), no plano Free ou no Pro |
-| Capturas (espécie, tamanho, peso, isca, local, data) | Seu diário, a coleção (Dex), o feed, os rankings e o perfil público | Sim — toda captura com foto, no plano Free ou no Pro, aparece no feed, no ranking geral, no ranking do pesqueiro e no perfil público — exceto o **local** e o **pesqueiro** de capturas marcadas como "Local privado" |
+| Capturas (espécie, tamanho, peso, isca, local, data) | Seu diário, a coleção (Dex), o feed, os rankings e o perfil público | Sim — toda captura aparece no feed e no perfil público, no plano Free ou no Pro; as que têm foto também entram no ranking geral e no ranking do pesqueiro marcado. Com "Local privado", o **local** e o **pesqueiro** ficam ocultos e a captura fica fora dos rankings |
 | Fotos das capturas | Comprovar a captura e ilustrar o diário, o feed, os rankings e o perfil público | Sim, junto com a captura, no plano Free ou no Pro |
 | Curtidas | Contagem de curtidas no feed | Só a contagem |
 | Quem você segue e quem segue você | Aba "Seguindo" do feed e números do perfil público | Só os totais, no perfil público |
@@ -22,19 +22,20 @@ Esta política explica quais dados coletamos, para quê e como você controla es
 | Plano (Free/Pro) | Liberar recursos do Pro e mostrar o selo Pro | Só o selo Pro, ao lado do nome de quem assina |
 | Localização do aparelho (aproximada) | Mostrar pesqueiros perto de você, só enquanto você usa a tela Pesqueiros | Não — usada na busca e não é guardada |
 | Cadastro de pesqueiro (dono): nome, tipo, cidade, localização do pesqueiro, WhatsApp, preços, estrutura, fotos, Instagram | Divulgar o estabelecimento para os pescadores | Sim, para todos (é um anúncio público do estabelecimento) |
-| Captura marcada num pesqueiro (opcional) | Ranking dos maiores peixes daquele pesqueiro | Sim, no ranking do pesqueiro, nas mesmas regras do ranking, no plano Free ou no Pro — nunca captura com "Local privado" |
+| Captura marcada num pesqueiro (opcional) | Ranking dos maiores peixes daquele pesqueiro | Sim, no ranking do pesqueiro, se a captura tiver foto, no plano Free ou no Pro — nunca captura com "Local privado" |
 | Toque em "Compartilhar" numa captura | Contar quantas capturas são compartilhadas (sua conta, a captura e a data do toque) | Não — a imagem é gerada no seu aparelho e não é enviada ao fishingdex |
 | Denúncia de pesqueiro | Moderação | Não |
 | Visitas e cliques na ficha de um pesqueiro | Mostrar ao dono quantas pessoas viram e chamaram (números agregados por dia) | Só os totais, para o dono |
 
-**Quem vê suas capturas:** toda captura com foto aparece para os outros usuários do app no feed, no
-ranking geral, no ranking do pesqueiro (se você marcar o pesqueiro) e no seu perfil público, com seu
-nome e país — tanto no plano **Free** quanto no **Pro**. Ao marcar **"Local privado"**, o local e o
-pesqueiro daquela captura ficam ocultos para todos, menos para você.
+**Quem vê suas capturas:** toda captura aparece para os outros usuários no feed e no seu perfil
+público, com seu nome e país, no plano **Free** ou no **Pro**. As que têm foto também entram no
+ranking geral e no ranking do pesqueiro marcado. Com **"Local privado"**, o local e o pesqueiro
+ficam ocultos para todos, menos para você, e a captura fica fora dos rankings.
 
-**Compartilhar uma captura:** a imagem para compartilhar (com foto, espécie, tamanho e a marca
-fishingdex) é gerada no seu próprio aparelho e vai só para o app que você escolher (WhatsApp,
-Instagram etc.) — ela não é enviada aos servidores do fishingdex. O app registra apenas que houve o
+**Compartilhar uma captura:** a imagem para compartilhar (com a foto, a espécie, o tamanho/peso, o
+seu nome e a marca fishingdex — e, quando houver, o pesqueiro e a sua posição no ranking do mês) é
+gerada no seu próprio aparelho e vai só para o app que você escolher (WhatsApp, Instagram etc.) —
+ela não é enviada aos servidores do fishingdex. O app registra apenas que houve o
 toque em "Compartilhar" (sua conta, a captura e a data), para contarmos quantas capturas são
 compartilhadas. Captura com "Local privado" nunca mostra o local nem o pesqueiro na imagem.
 
@@ -112,7 +113,7 @@ contato@fishingdex.app (ou edersonschulze@gmail.com)
 
 # Privacy Policy — fishingdex (English)
 
-_Last updated: December 9, 2026_
+_Last updated: December 11, 2026_
 
 **fishingdex** is a sport fishing log with a species collection and a ranking.
 
@@ -121,12 +122,15 @@ _Last updated: December 9, 2026_
   (species, size, weight, lure, spot, date), catch photos, likes, who you follow and block, catch
   reports, your plan and, for notifications, the device push token, language and on/off setting.
   You can edit or delete any of your catches.
-- **Who sees your catches:** every catch with a photo — on the Free or the Pro plan — appears to other
-  app users in the feed, the overall ranking, the fishing spot ranking (if you tag the spot) and on
-  your public profile, with your name and country. Marking a catch as "Private spot" keeps its spot
-  and fishing spot hidden from everyone but you. Your plan only shows as the Pro badge.
-- **Sharing a catch:** the share image is created on your own device and goes only to the app you
-  pick (WhatsApp, Instagram etc.) — it is not sent to fishingdex servers. The app only records the tap
+- **Who sees your catches:** every catch appears to other users in the feed and on your public
+  profile, with your name and country, on the Free or the Pro plan. Catches with a photo also enter
+  the overall ranking and the ranking of the tagged fishing spot. With "Private spot", the spot and
+  the fishing spot stay hidden from everyone but you, and the catch stays out of the rankings. Your
+  plan only shows as the Pro badge.
+- **Sharing a catch:** the share image (photo, species, size/weight, your name and the fishingdex
+  brand — plus, when available, the fishing spot and your position in the month's ranking) is
+  created on your own device and goes only to the app you pick (WhatsApp, Instagram etc.) — it is
+  not sent to fishingdex servers. The app only records the tap
   on "Share" (your account, the catch and the date) to count how many catches are shared. A "Private
   spot" catch never shows its spot or fishing spot in the image.
 - **Ads (Free plan):** Google AdMob shows ads and collects the advertising ID, IP address
@@ -141,7 +145,8 @@ _Last updated: December 9, 2026_
   Fishing spots screen, to list nearby spots; it is not stored. Spot owners publish their
   listing (name, type, city, spot location, WhatsApp, prices, amenities, photos, Instagram) to
   everyone. Owners see daily totals of views and taps on their listing. If you tag a spot on a
-  catch, it can appear in that spot's ranking (same rules as the main ranking; never private catches).
+  catch with a photo, it can appear in that spot's ranking (same rules as the main ranking; never
+  private catches).
 - **Device permissions:** camera only when you tap "Take photo"; photos through the system picker;
   location only while the app is in use (never in the background), and you can deny it. The fishing
   spots map is loaded from third-party services (MapLibre via the jsDelivr CDN and OpenFreeMap maps,
@@ -159,7 +164,7 @@ _Last updated: December 9, 2026_
 
 # Política de Privacidad — fishingdex (Español)
 
-_Última actualización: 9 de diciembre de 2026_
+_Última actualización: 11 de diciembre de 2026_
 
 **fishingdex** es un diario de pesca deportiva con colección de especies y ranking.
 
@@ -168,13 +173,15 @@ _Última actualización: 9 de diciembre de 2026_
   peso, señuelo, lugar, fecha), fotos de las capturas, me gusta, a quién sigues y bloqueas, denuncias
   de capturas, tu plan y, para las notificaciones, el token push del dispositivo, el idioma y si están
   activadas. Puedes editar o eliminar cualquiera de tus capturas.
-- **Quién ve tus capturas:** toda captura con foto — en el plan Free o en el Pro — aparece para los
-  demás usuarios de la app en el feed, en el ranking general, en el ranking del pesquero (si lo
-  marcas) y en tu perfil público, con tu nombre y país. Al marcar una captura como "Lugar privado",
-  el lugar y el pesquero quedan ocultos para todos menos para ti. Tu plan solo se ve en la insignia
-  Pro.
-- **Compartir una captura:** la imagen para compartir se genera en tu propio dispositivo y va solo a
-  la app que elijas (WhatsApp, Instagram etc.) — no se envía a los servidores de fishingdex. La app
+- **Quién ve tus capturas:** toda captura aparece para los demás usuarios en el feed y en tu perfil
+  público, con tu nombre y país, en el plan Free o en el Pro. Las que tienen foto también entran en
+  el ranking general y en el ranking del pesquero marcado. Con "Lugar privado", el lugar y el
+  pesquero quedan ocultos para todos menos para ti, y la captura queda fuera de los rankings. Tu plan
+  solo se ve en la insignia Pro.
+- **Compartir una captura:** la imagen para compartir (foto, especie, tamaño/peso, tu nombre y la
+  marca fishingdex — y, cuando corresponda, el pesquero y tu posición en el ranking del mes) se
+  genera en tu propio dispositivo y va solo a la app que elijas (WhatsApp, Instagram etc.) — no se
+  envía a los servidores de fishingdex. La app
   solo registra el toque en "Compartir" (tu cuenta, la captura y la fecha) para contar cuántas
   capturas se comparten. Una captura con "Lugar privado" nunca muestra el lugar ni el pesquero en la
   imagen.
@@ -192,8 +199,9 @@ _Última actualización: 9 de diciembre de 2026_
 - **Pesqueros:** la app usa la ubicación aproximada del dispositivo solo mientras usas la pantalla
   Pesqueros, para listar los cercanos; no se guarda. Los dueños publican su ficha (nombre, tipo,
   ciudad, ubicación del pesquero, WhatsApp, precios, estructura, fotos, Instagram) para todos y ven
-  totales diarios de visitas y toques en ella. Si marcas un pesquero en una captura, puede aparecer en
-  el ranking de ese pesquero (mismas reglas del ranking; nunca capturas con "Lugar privado").
+  totales diarios de visitas y toques en ella. Si marcas un pesquero en una captura con foto, puede
+  aparecer en el ranking de ese pesquero (mismas reglas del ranking; nunca capturas con "Lugar
+  privado").
 - **Permisos del dispositivo:** cámara solo cuando tocas "Tomar foto"; fotos por el selector del
   sistema; ubicación solo mientras usas la app (nunca en segundo plano), y puedes negarla. El mapa de
   pesqueros se carga de servicios de terceros (MapLibre por la CDN jsDelivr y mapas de OpenFreeMap,

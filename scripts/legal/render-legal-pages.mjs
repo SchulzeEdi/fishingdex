@@ -58,10 +58,27 @@ ${body}</main>
 </html>
 `;
 
+// Cada idioma começa num título de nível 1 depois de um "---". Cada versão vira uma <section> com
+// o lang certo, para o leitor de tela trocar a pronúncia (a página é pt-BR por padrão).
+const SECTION_LANGS = [
+  ['(English)', 'en'],
+  ['(Español)', 'es'],
+];
+const langOf = (block) => {
+  const heading = block.trimStart().split('\n', 1)[0];
+  return SECTION_LANGS.find(([tag]) => heading.includes(tag))?.[1] ?? 'pt-BR';
+};
+const render = (src) =>
+  src
+    .split(/\n---\n+(?=# )/)
+    .map((block) => `<section lang="${langOf(block)}">\n${marked.parse(block)}</section>\n`)
+    .join('<hr>\n');
+
 for (const { md, out, title } of PAGES) {
   const src = readFileSync(md, 'utf8')
+    .replaceAll('\r\n', '\n')
     .replaceAll('(./privacy-policy.md)', '(/privacy.html)')
     .replaceAll('(./terms.md)', '(/terms.html)');
-  writeFileSync(out, page(title, marked.parse(src)));
+  writeFileSync(out, page(title, render(src)));
   console.log('✓', out);
 }
