@@ -47,19 +47,53 @@ const LANGS: Lang[] = ['pt', 'en', 'es'];
 // Frases-chave de cada regra, por idioma (o texto pode variar em volta delas).
 const RULES: Record<Lang, { visible: RegExp[]; privateSpot: RegExp; share: RegExp[] }> = {
   pt: {
-    visible: [/toda captura com foto/i, /Free/, /Pro/, /feed/i, /ranking geral/i, /ranking do pesqueiro/i, /perfil público/i],
+    visible: [
+      /toda captura com foto/i,
+      /Free/,
+      /Pro/,
+      /feed/i,
+      /ranking geral/i,
+      /ranking do pesqueiro/i,
+      /perfil público/i,
+    ],
     privateSpot: /"Local privado".{0,80}(local e o pesqueiro|o local e o pesqueiro)/i,
-    share: [/compartilhar/i, /gerada no seu (próprio )?aparelho/i, /servidores do fishingdex/i, /toque/i],
+    share: [
+      /compartilhar/i,
+      /gerada no seu (próprio )?aparelho/i,
+      /servidores do fishingdex/i,
+      /toque/i,
+    ],
   },
   en: {
-    visible: [/every catch with a photo/i, /Free/, /Pro/, /feed/i, /overall ranking/i, /fishing spot/i, /public profile/i],
+    visible: [
+      /every catch with a photo/i,
+      /Free/,
+      /Pro/,
+      /feed/i,
+      /overall ranking/i,
+      /fishing spot/i,
+      /public profile/i,
+    ],
     privateSpot: /"Private spot".{0,80}spot and fishing spot/i,
     share: [/shar(e|ing)/i, /created on your (own )?device/i, /fishingdex servers/i, /tap/i],
   },
   es: {
-    visible: [/toda captura con foto/i, /Free/, /Pro/, /feed/i, /ranking general/i, /ranking del pesquero/i, /perfil público/i],
+    visible: [
+      /toda captura con foto/i,
+      /Free/,
+      /Pro/,
+      /feed/i,
+      /ranking general/i,
+      /ranking del pesquero/i,
+      /perfil público/i,
+    ],
     privateSpot: /"Lugar privado".{0,80}(el lugar y el pesquero)/i,
-    share: [/compartir/i, /se genera en tu (propio )?dispositivo/i, /servidores de fishingdex/i, /toque/i],
+    share: [
+      /compartir/i,
+      /se genera en tu (propio )?dispositivo/i,
+      /servidores de fishingdex/i,
+      /toque/i,
+    ],
   },
 };
 
@@ -84,7 +118,9 @@ const DATES: Record<Lang, string> = {
 };
 
 describe('T-15 — Termos e Privacidade: captura do Free pública (pt/es/en)', () => {
-  const cases = DOCS.flatMap((d) => LANGS.map((lang) => ({ doc: d.name, lang, text: d.text[lang] })));
+  const cases = DOCS.flatMap((d) =>
+    LANGS.map((lang) => ({ doc: d.name, lang, text: d.text[lang] })),
+  );
 
   it.each(cases)(
     'CA-1: $doc ($lang) diz que toda captura com foto (Free ou Pro) aparece no feed, nos rankings e no perfil público, que o local privado segue oculto e que compartilhar gera a imagem no aparelho e conta o toque',

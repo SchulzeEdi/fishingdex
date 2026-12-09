@@ -165,7 +165,7 @@ _Última actualización: 9 de diciembre de 2026_
 
 - **Qué recopilamos:** correo y contraseña (cuenta) — o nombre y correo de Google/Apple si entras con
   ellos —, nombre y país (perfil, catálogo regional, insignia de país), capturas (especie, tamaño,
-  peso, carnada, lugar, fecha), fotos de las capturas, me gusta, a quién sigues y bloqueas, denuncias
+  peso, señuelo, lugar, fecha), fotos de las capturas, me gusta, a quién sigues y bloqueas, denuncias
   de capturas, tu plan y, para las notificaciones, el token push del dispositivo, el idioma y si están
   activadas. Puedes editar o eliminar cualquiera de tus capturas.
 - **Quién ve tus capturas:** toda captura con foto — en el plan Free o en el Pro — aparece para los
