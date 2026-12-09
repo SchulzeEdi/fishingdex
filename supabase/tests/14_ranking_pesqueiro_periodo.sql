@@ -129,7 +129,9 @@ begin
   assert (select count(*) from pg_proc p join pg_namespace s on s.oid = p.pronamespace
           where s.nspname = 'public' and p.proname = 'get_fishery_ranking') = 1,
     'CA-2: uma única função get_fishery_ranking (sem overload ambíguo para o PostgREST)';
-  assert (select proargnames from pg_proc where oid = fn) = array['p_id', 'p_limit', 'p_period'],
+  -- proargnames traz também as colunas de saída (returns table): compara só as 3 de entrada.
+  assert (select pronargs from pg_proc where oid = fn) = 3, 'CA-2: 3 parâmetros de entrada';
+  assert (select (proargnames)[1:3] from pg_proc where oid = fn) = array['p_id', 'p_limit', 'p_period'],
     'CA-2: parâmetros p_id, p_limit e p_period, nessa ordem';
   assert (select pronargdefaults from pg_proc where oid = fn) = 2,
     'CA-2: p_limit e p_period têm default (a chamada antiga resolve)';
