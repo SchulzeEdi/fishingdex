@@ -150,7 +150,9 @@
 | DT-20 | EXIF: limpar a foto no aparelho no app 1.2.0 (fecha a janela da CDN e o GPS de captura pública; depois disso o D-27 pode sair) | BUG-002 / DEPLOY-001 | alta |
 | DT-21 | Hook de pre-push do harness roda os gates no repositório principal e não no worktree (EPERM/EEXIST em `dist/` com worktrees paralelos) | SPRINT-008 | media |
 | DT-22 | `spec/monetization.md` (linha do Free: "3 capturas/mês, isolado") e `docs/release/admob-setup.md` (diz que o Free não aparece no feed) desatualizados frente ao CHG-017 | CHG-017 / SPRINT-008 | media |
-| DT-23 | `npx expo install --fix` antes do build 1.2.0 (react-native 0.88.1 vs 0.88.2 e outros desalinhados) | SPRINT-008 / T-26 | alta |
+| DT-23 | ✅ `npx expo install --fix` feito na release 1.2.0 (PR #68) | SPRINT-008 / T-26 | — |
+| DT-25 | **Google Play — DEX (prazo 15/02/2027):** apps com > 10 MB de DEX precisam de ≥ 25% de otimização (R8). O build saía sem R8; ligado `enableMinifyInReleaseBuilds` + `enableShrinkResourcesInReleaseBuilds` (expo-build-properties) para a 1.2.1 — testar APK de prévia no emulador (anúncio, compra, login Google, Sentry, mapa, compartilhar) e conferir o tamanho do DEX no Explorador de pacotes da Play | Developer update Google Play (2026-12-09) | alta |
+| DT-26 | **Google Play — memória (prazo 15/02/2027):** RSS anônimo + swap e memória de bitmap abaixo do P90. Acompanhar Android vitals depois da 1.2.0; suspeitos: fotos do feed, mapa (WebView) e o card de compartilhar | Developer update Google Play (2026-12-09) | média |
 | DT-24 | `log_catch_share` recusa captura privada alheia que o feed mostra — decidir antes de levar o botão de compartilhar para capturas alheias | T-14 / T-19 | baixa |
 
 ## Deploys
