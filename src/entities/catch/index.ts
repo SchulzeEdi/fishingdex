@@ -1,11 +1,5 @@
 export type { Catch, CommunityCatch } from './model/catch';
-export {
-  biggestCatch,
-  catchesThisMonth,
-  coverPhotoUrl,
-  sortByRecent,
-  toggleId,
-} from './model/catch-log';
+export { biggestCatch, coverPhotoUrl, sortByRecent, toggleId } from './model/catch-log';
 export {
   catchActions,
   catchStore,

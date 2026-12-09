@@ -11,7 +11,6 @@ export const env = {
   /** Blocos de anúncio do AdMob (ca-app-pub-.../...). Vazios = blocos de TESTE do Google. */
   admobNativeId: process.env.EXPO_PUBLIC_ADMOB_NATIVE_ID ?? '',
   admobBannerId: process.env.EXPO_PUBLIC_ADMOB_BANNER_ID ?? '',
-  admobRewardedId: process.env.EXPO_PUBLIC_ADMOB_REWARDED_ID ?? '',
   /** Client ID "Web" do OAuth do Google (CHG-012). Vazio = botão "Continuar com Google" escondido. */
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
   /**

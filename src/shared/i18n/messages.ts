@@ -83,7 +83,6 @@ const pt = {
   'profile.emptyTitle': 'Seu diário está vazio',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
-  'quota.used': '{used} de {limit} capturas grátis usadas este mês',
 
   'paywall.cta': 'Assinar Pro',
   'paywall.restore': 'Restaurar compra',
@@ -92,8 +91,6 @@ const pt = {
   'paywall.feedMessage': 'Veja as capturas da comunidade e curta as melhores.',
   'paywall.rankingTitle': 'O ranking é do Pro',
   'paywall.rankingMessage': 'Veja quem pegou o maior peixe e dispute o topo.',
-  'paywall.limitTitle': 'Você usou as capturas grátis do mês',
-  'paywall.limitMessage': 'Assine o Pro para registrar sem limite.',
   'paywall.perkRanking': 'Ranking global, por espécie e país',
   'paywall.perkFeed': 'Feed da comunidade',
   'paywall.perkUnlimited': 'Capturas ilimitadas',
@@ -118,13 +115,6 @@ const pt = {
   'paywall.proMessage': 'Assine o Pro: sem anúncios, capturas ilimitadas e seus peixes na disputa.',
   'ads.sponsored': 'Patrocinado',
   'ads.removeAds': 'Remover anúncios',
-  'ads.rewardCta': 'Assistir vídeo e ganhar +1 captura',
-  'ads.rewardHelp': 'Até {left} por mês com vídeo',
-  'ads.rewardTitle': 'Captura extra',
-  'ads.rewardEarned': 'Você ganhou +1 captura este mês.',
-  'ads.rewardLimit': 'Você já usou os vídeos deste mês.',
-  'ads.rewardTooSoon': 'Espere alguns segundos para o próximo vídeo.',
-  'ads.rewardUnavailable': 'Nenhum vídeo disponível agora. Tente mais tarde.',
   'ads.privacyOptions': 'Privacidade dos anúncios',
 
   'catch.register': 'Registrar captura',
@@ -167,6 +157,9 @@ const pt = {
   'register.banned': 'Sua conta foi suspensa por violar os Termos de Uso.',
   'register.saveUnconfirmed':
     'Não deu para confirmar se a captura foi salva. Confira seu diário antes de tentar de novo.',
+  'register.dailyLimit':
+    'Você registrou {max} capturas nas últimas 24 horas, o máximo permitido. Espere um pouco para registrar a próxima.',
+  'register.tryLater': 'Não deu para registrar esta captura agora. Tente de novo mais tarde.',
   'auth.google': 'Continuar com Google',
   'auth.or': 'ou',
   'auth.forgot': 'Esqueci minha senha',
@@ -570,7 +563,6 @@ const es: Messages = {
   'profile.emptyTitle': 'Tu diario está vacío',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
-  'quota.used': '{used} de {limit} capturas gratis usadas este mes',
 
   'paywall.cta': 'Suscribirse a Pro',
   'paywall.restore': 'Restaurar compra',
@@ -579,8 +571,6 @@ const es: Messages = {
   'paywall.feedMessage': 'Mira las capturas de la comunidad y dale me gusta a las mejores.',
   'paywall.rankingTitle': 'El ranking es de Pro',
   'paywall.rankingMessage': 'Mira quién pescó el pez más grande y pelea la cima.',
-  'paywall.limitTitle': 'Usaste las capturas gratis del mes',
-  'paywall.limitMessage': 'Suscríbete a Pro para registrar sin límite.',
   'paywall.perkRanking': 'Ranking global, por especie y país',
   'paywall.perkFeed': 'Feed de la comunidad',
   'paywall.perkUnlimited': 'Capturas ilimitadas',
@@ -606,13 +596,6 @@ const es: Messages = {
     'Suscríbete a Pro: sin anuncios, capturas ilimitadas y tus peces en la competencia.',
   'ads.sponsored': 'Patrocinado',
   'ads.removeAds': 'Quitar anuncios',
-  'ads.rewardCta': 'Ver video y ganar +1 captura',
-  'ads.rewardHelp': 'Hasta {left} por mes con video',
-  'ads.rewardTitle': 'Captura extra',
-  'ads.rewardEarned': 'Ganaste +1 captura este mes.',
-  'ads.rewardLimit': 'Ya usaste los videos de este mes.',
-  'ads.rewardTooSoon': 'Espera unos segundos para el próximo video.',
-  'ads.rewardUnavailable': 'No hay videos disponibles ahora. Intenta más tarde.',
   'ads.privacyOptions': 'Privacidad de los anuncios',
 
   'catch.register': 'Registrar captura',
@@ -655,6 +638,9 @@ const es: Messages = {
   'register.banned': 'Tu cuenta fue suspendida por violar los Términos de Uso.',
   'register.saveUnconfirmed':
     'No pudimos confirmar si la captura se guardó. Revisa tu diario antes de intentar de nuevo.',
+  'register.dailyLimit':
+    'Registraste {max} capturas en las últimas 24 horas, el máximo permitido. Espera un poco para registrar la próxima.',
+  'register.tryLater': 'No se pudo registrar esta captura ahora. Intenta de nuevo más tarde.',
   'auth.google': 'Continuar con Google',
   'auth.or': 'o',
   'auth.forgot': 'Olvidé mi contraseña',
@@ -1059,7 +1045,6 @@ const en: Messages = {
   'profile.emptyTitle': 'Your log is empty',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
-  'quota.used': '{used} of {limit} free catches used this month',
 
   'paywall.cta': 'Go Pro',
   'paywall.restore': 'Restore purchase',
@@ -1068,8 +1053,6 @@ const en: Messages = {
   'paywall.feedMessage': 'See community catches and like the best ones.',
   'paywall.rankingTitle': 'The ranking is Pro',
   'paywall.rankingMessage': 'See who caught the biggest fish and compete for the top.',
-  'paywall.limitTitle': "You've used this month's free catches",
-  'paywall.limitMessage': 'Go Pro to log without limits.',
   'paywall.perkRanking': 'Global, species and country rankings',
   'paywall.perkFeed': 'Community feed',
   'paywall.perkUnlimited': 'Unlimited catches',
@@ -1094,13 +1077,6 @@ const en: Messages = {
   'paywall.proMessage': 'Go Pro: no ads, unlimited catches and your fish in the competition.',
   'ads.sponsored': 'Sponsored',
   'ads.removeAds': 'Remove ads',
-  'ads.rewardCta': 'Watch a video for +1 catch',
-  'ads.rewardHelp': 'Up to {left} a month with videos',
-  'ads.rewardTitle': 'Extra catch',
-  'ads.rewardEarned': 'You earned +1 catch this month.',
-  'ads.rewardLimit': "You've used this month's videos.",
-  'ads.rewardTooSoon': 'Wait a few seconds for the next video.',
-  'ads.rewardUnavailable': 'No videos available right now. Try again later.',
   'ads.privacyOptions': 'Ad privacy choices',
 
   'catch.register': 'Log a catch',
@@ -1143,6 +1119,9 @@ const en: Messages = {
   'register.banned': 'Your account was suspended for violating the Terms of Use.',
   'register.saveUnconfirmed':
     "We couldn't confirm your catch was saved. Check your log before trying again.",
+  'register.dailyLimit':
+    "You've logged {max} catches in the last 24 hours, the most allowed. Wait a bit to log the next one.",
+  'register.tryLater': "Couldn't log this catch right now. Try again later.",
   'auth.google': 'Continue with Google',
   'auth.or': 'or',
   'auth.forgot': 'Forgot my password',

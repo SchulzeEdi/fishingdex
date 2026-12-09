@@ -1,11 +1,4 @@
-export {
-  FREE_MONTHLY_CATCH_LIMIT,
-  canRegisterCatch,
-  canViewSocial,
-  freeCatchLimit,
-  isVisibleToOthers,
-  remainingCatches,
-} from './model/plan-limits';
+export { canViewSocial } from './model/plan-limits';
 export type { PaymentProvider, SubscriptionEvent } from './api/payment-provider';
 export { currencyFor, proPriceLabels, resolveCurrency } from './model/prices';
 export {
@@ -17,5 +10,5 @@ export {
   reconcileSubscription,
   syncSubscription,
 } from './api/billing';
-export { LockedContent, PaywallCard, ProCta, QuotaMeter } from './ui/paywall';
+export { LockedContent, PaywallCard, ProCta } from './ui/paywall';
 export { PlanBadge } from './ui/plan-badge';

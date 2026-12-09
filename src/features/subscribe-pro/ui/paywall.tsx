@@ -231,38 +231,6 @@ export function LockedContent({ children, ...card }: LockedContentProps) {
   );
 }
 
-/** Pips da cota grátis do mês (perfil e registrar). */
-export function QuotaMeter({ used, limit }: { used: number; limit: number }) {
-  const { colors } = useTheme();
-  const { t } = useI18n();
-  const shown = Math.min(used, limit);
-  return (
-    <View
-      accessible
-      accessibilityLabel={t('quota.used', { used: shown, limit })}
-      style={[styles.quota, { backgroundColor: colors.surfaceMuted }]}
-    >
-      <View style={styles.pips}>
-        {Array.from({ length: limit }, (_, i) => (
-          <View
-            key={i}
-            style={[
-              styles.pip,
-              {
-                borderColor: colors.primary,
-                backgroundColor: i < shown ? colors.primary : 'transparent',
-              },
-            ]}
-          />
-        ))}
-      </View>
-      <AppText variant="label" style={styles.quotaText}>
-        {t('quota.used', { used: shown, limit })}
-      </AppText>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   card: {
     width: '100%',
@@ -302,14 +270,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: spacing.lg,
   },
-  quota: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    padding: spacing.md,
-    borderRadius: radius.md,
-  },
-  pips: { flexDirection: 'row', gap: spacing.xxs },
-  pip: { width: 10, height: 10, borderRadius: radius.full, borderWidth: 1.5 },
-  quotaText: { flex: 1 },
 });
