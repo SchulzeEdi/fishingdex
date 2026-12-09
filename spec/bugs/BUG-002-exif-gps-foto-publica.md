@@ -81,7 +81,7 @@ mandando EXIF até a 1.2.0, a correção principal é no servidor, valendo para 
   chamam com URL/segredo do Vault, outro bucket não chama, regravação (UPDATE) não chama de novo,
   erro no pg_net não barra o envio. O script foi exercitado contra um mock local do Storage
   (dry-run sem gravar, limpeza, segunda rodada sem regravar).
-- **PR / commit:** _a preencher_
+- **PR / commit:** [PR #61](https://github.com/SchulzeEdi/fishingdex/pull/61) · commit `c87d464`
 - **Corrigido em:** _a definir_ (merge + produção pelo guia)
 - **Próximo passo (fora deste PR):** app 1.2.0 tira o EXIF já no aparelho antes do envio (fecha a
   janela entre o envio e a limpeza no servidor, inclusive o cache da CDN).
