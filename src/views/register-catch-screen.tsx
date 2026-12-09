@@ -13,16 +13,27 @@ import {
 import { useProfile } from '@/entities/user';
 import { buildDex, formatDexNumber, isFirstCatchOfSpecies } from '@/features/dex-collection';
 import {
+  CatchLocationField,
+  GearFields,
   SpeciesPicker,
   decimalText,
   editCatch,
+  extrasPatch,
+  gearInputFrom,
+  initialLocation,
+  locationToSave,
+  newCatchExtras,
   pickCatchPhoto,
   registerCatch,
   resolvePhotoEdit,
   saveErrorAlert,
   validateCatchForm,
+  validateGear,
   type CatchFormErrors,
   type FieldError,
+  type GearErrors,
+  type GearInput,
+  type LocationField,
   type PhotoSource,
 } from '@/features/register-catch';
 import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
@@ -195,7 +206,8 @@ function UnlockMoment({
 /**
  * Registrar captura, sem cota do mês para ninguém (D-16, T-17); com `original`, edita uma captura
  * já registrada (CHG-010): mesmo formulário preenchido, sem pesqueiro (a marcação fica) e sem
- * momento de desbloqueio.
+ * momento de desbloqueio. Ponto ("Usar minha localização") e equipamento são opcionais nos dois
+ * (T-28) e só o dono vê.
  */
 export function RegisterCatchScreen({
   initialSpeciesId,
@@ -227,6 +239,9 @@ export function RegisterCatchScreen({
   const [place, setPlace] = useState(original?.place ?? '');
   const [isPrivate, setIsPrivate] = useState(original?.isPrivate ?? false);
   const [fishery, setFishery] = useState<PickedFishery | null>(null);
+  const [location, setLocation] = useState<LocationField>(() => initialLocation(original));
+  const [gear, setGear] = useState<GearInput>(() => gearInputFrom(original));
+  const [gearErrors, setGearErrors] = useState<GearErrors>({});
   const [errors, setErrors] = useState<CatchFormErrors>({});
   const [saved, setSaved] = useState<Saved | null>(null);
   const [saving, setSaving] = useState(false);
@@ -248,10 +263,13 @@ export function RegisterCatchScreen({
 
   const save = async () => {
     const result = validateCatchForm({ speciesId: species?.id ?? null, size, weight }, species);
-    if (!result.ok || !species) {
+    const gearResult = validateGear(gear);
+    setGearErrors(gearResult.ok ? {} : gearResult.errors);
+    if (!result.ok || !species || !gearResult.ok) {
       setErrors(result.ok ? {} : result.errors);
       return;
     }
+    const extras = { point: locationToSave(location), gear: gearResult.gear };
     const unlocked = isFirstCatchOfSpecies(mine, species.id);
     setSaving(true);
     try {
@@ -264,6 +282,7 @@ export function RegisterCatchScreen({
           bait: bait.trim() || undefined,
           place: place.trim() || undefined,
           photo: resolvePhotoEdit(original.photoUrl, photoUri),
+          extras: extrasPatch(original, extras),
         });
         close();
         return;
@@ -277,6 +296,7 @@ export function RegisterCatchScreen({
         bait: bait.trim() || undefined,
         place: place.trim() || undefined,
         fisheryId: isPrivate ? undefined : fishery?.id,
+        ...newCatchExtras(extras),
       });
       setSaved({ entry, species, unlocked, fisheryName: isPrivate ? undefined : fishery?.name });
     } catch (e) {
@@ -418,6 +438,7 @@ export function RegisterCatchScreen({
             icon="map-pin"
             maxLength={60}
           />
+          <CatchLocationField value={location} onChange={setLocation} />
           <ToggleRow
             label={t('feed.privatePlace')}
             description={t('register.privateHelp')}
@@ -437,11 +458,21 @@ export function RegisterCatchScreen({
             />
           ) : null}
 
+          <GearFields
+            value={gear}
+            errors={gearErrors}
+            onChange={(field, text) => {
+              setGear((g) => ({ ...g, [field]: text }));
+              if (gearErrors[field]) setGearErrors((e) => ({ ...e, [field]: undefined }));
+            }}
+          />
+
           <Button
             label={t(editing ? 'register.saveEdit' : 'register.save')}
             block
             icon="check"
             loading={saving}
+            disabled={location.status === 'locating'}
             onPress={save}
           />
         </View>

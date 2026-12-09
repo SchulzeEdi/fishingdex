@@ -66,7 +66,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "O fishingdex usa sua localização para mostrar pesqueiros perto de você.",
+          "locationWhenInUsePermission": "O fishingdex usa sua localização para mostrar pesqueiros perto de você e, quando você pede, marcar o ponto da sua captura (só você vê).",
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false,
           "motionUsagePermission": false

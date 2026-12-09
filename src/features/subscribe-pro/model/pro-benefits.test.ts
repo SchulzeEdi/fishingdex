@@ -1,4 +1,6 @@
 // T-23 (PRD-V1-02 D-19, D-23 · RF-8): vitrine do Pro com os 4 benefícios novos e preços mantidos.
+// T-28 (CA-5): com a coleta de vara/molinete/linha no registro, as estatísticas voltam a citar
+// equipamento.
 import { describe, expect, it } from 'vitest';
 
 import { MESSAGES, SUPPORTED_LOCALES, translate, type Messages } from '@/shared/i18n';
@@ -23,19 +25,19 @@ describe('T-23 — tela /pro e paywall com os 4 benefícios novos', () => {
     ]);
     expect(PRO_BENEFITS.map((k) => translate('pt', k))).toEqual([
       'Sem anúncios',
-      'Estatísticas do pescador: espécie, isca, horário e pesqueiro',
+      'Estatísticas do pescador: espécie, isca, equipamento, horário e pesqueiro',
       'Mapa dos seus pontos de pesca (só você vê)',
       'Selo Pro ao lado do seu nome',
     ]);
     expect(PRO_BENEFITS.map((k) => translate('es', k))).toEqual([
       'Sin anuncios',
-      'Estadísticas del pescador: especie, señuelo, horario y pesquero',
+      'Estadísticas del pescador: especie, señuelo, equipo, horario y pesquero',
       'Mapa de tus puntos de pesca (solo tú lo ves)',
       'Insignia Pro junto a tu nombre',
     ]);
     expect(PRO_BENEFITS.map((k) => translate('en', k))).toEqual([
       'No ads',
-      'Angler stats: species, lure, time and fishing spot',
+      'Angler stats: species, lure, gear, time and fishing spot',
       'Map of your catch spots (only you see it)',
       'Pro badge next to your name',
     ]);

@@ -23,6 +23,7 @@ export {
   saveDexCover,
   setLike,
   updateCatch,
+  type CatchExtrasPatch,
   type CatchPatch,
   type FeedItem,
   type NewCatch,

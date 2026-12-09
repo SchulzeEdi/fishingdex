@@ -124,6 +124,31 @@ describe('buildShareCard', () => {
     expect(all).not.toContain('Jorge');
   });
 
+  it('T-28 CA-4: o ponto da captura (lat/lng) e o equipamento nunca entram no card', () => {
+    // A tela passa a captura inteira do dono, agora com ponto e equipamento (pública e privada).
+    for (const isPrivate of [false, true]) {
+      const entry = {
+        ...publicCatch,
+        isPrivate,
+        lat: -23.987654,
+        lng: -46.123456,
+        rod: 'Vara 1,80 m',
+        reel: 'Molinete 2500',
+        line: 'Multifilamento 0,23 mm',
+      } satisfies Catch;
+      const card = buildShareCard(
+        { catch: entry, speciesName: 'Tucunaré-azul', anglerName: 'Ederson' },
+        { fisheryName: 'Pesqueiro do Jorge', monthRank: 2 },
+      );
+      const lines = shareCardLines(card, 'pt', (k, p) => translate('pt', k, p));
+      const all = JSON.stringify(card) + JSON.stringify(lines);
+      const leaks = ['23.98', '46.12', '23,98', '46,12', 'Vara', 'Molinete', 'Multifilamento'];
+      for (const leak of leaks) expect(all).not.toContain(leak);
+      expect(card).not.toHaveProperty('lat');
+      expect(card).not.toHaveProperty('lng');
+    }
+  });
+
   it('peso ausente ou inválido some; nome vazio do pescador vira null; espécie sem nome usa o id', () => {
     const card = buildShareCard({
       catch: { ...publicCatch, weightKg: 0 } as ShareCatch,

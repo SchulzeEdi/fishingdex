@@ -1,17 +1,15 @@
 import { StyleSheet, View } from 'react-native';
 
-import { formatSize, useI18n, type Messages } from '@/shared/i18n';
+import { formatSize, useI18n } from '@/shared/i18n';
 import { AppText, Icon, radius, spacing, useTheme, type IconName } from '@/shared/ui';
 
 import {
   catchCountLabel,
   itemLabel,
   speciesLabel,
+  statSections,
   summarize,
-  withAllHourBands,
   type CatchStats,
-  type StatDimension,
-  type StatItem,
 } from '../model/stats';
 import { MonthChart } from './month-chart';
 import { StatBars } from './stat-bars';
@@ -51,12 +49,6 @@ function Highlight({ icon, title, value }: { icon: IconName; title: string; valu
   );
 }
 
-interface Section {
-  dimension: StatDimension;
-  title: keyof Messages;
-  items: StatItem[];
-}
-
 interface StatsPanelProps {
   stats: CatchStats;
   /** Prévia do Free: menos seções (cabe atrás do convite) e sem toque nas linhas. */
@@ -69,23 +61,8 @@ export function StatsPanel({ stats, preview, onOpenCatch }: StatsPanelProps) {
   const { colors } = useTheme();
   const { t, locale } = useI18n();
   const summary = summarize(stats);
-  const hours = stats.byHour.length > 0 ? withAllHourBands(stats.byHour) : [];
-
-  // A prévia fica mais curta para o convite do Pro aparecer sem rolar muito.
-  const sections: Section[] = preview
-    ? [
-        { dimension: 'bait', title: 'stats.byBait', items: stats.byBait },
-        { dimension: 'hour', title: 'stats.byHour', items: hours },
-      ]
-    : [
-        { dimension: 'species', title: 'stats.bySpecies', items: stats.bySpecies },
-        { dimension: 'bait', title: 'stats.byBait', items: stats.byBait },
-        { dimension: 'hour', title: 'stats.byHour', items: hours },
-        { dimension: 'fishery', title: 'stats.byFishery', items: stats.byFishery },
-        { dimension: 'rod', title: 'stats.byRod', items: stats.byRod },
-        { dimension: 'reel', title: 'stats.byReel', items: stats.byReel },
-        { dimension: 'line', title: 'stats.byLine', items: stats.byLine },
-      ];
+  // Só os cards com dados; vara/molinete/linha quando há equipamento anotado (T-28).
+  const sections = statSections(stats, preview);
 
   const biggest = summary.biggest;
   const showHighlights = !preview && !!(summary.topBait || summary.bestHour || biggest);
@@ -131,17 +108,15 @@ export function StatsPanel({ stats, preview, onOpenCatch }: StatsPanelProps) {
 
       <MonthChart points={stats.byMonth} />
 
-      {sections
-        .filter((s) => s.items.length > 0)
-        .map((s) => (
-          <StatBars
-            key={s.dimension}
-            title={t(s.title)}
-            dimension={s.dimension}
-            items={s.items}
-            onOpenCatch={preview ? undefined : onOpenCatch}
-          />
-        ))}
+      {sections.map((s) => (
+        <StatBars
+          key={s.dimension}
+          title={t(s.title)}
+          dimension={s.dimension}
+          items={s.items}
+          onOpenCatch={preview ? undefined : onOpenCatch}
+        />
+      ))}
     </View>
   );
 }

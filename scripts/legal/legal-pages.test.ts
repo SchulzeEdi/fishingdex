@@ -252,3 +252,45 @@ describe('T-15 — Termos e Privacidade: captura do Free pública (pt/es/en)', (
     },
   );
 });
+
+// T-28: ponto da captura no mapa e equipamento, opcionais e só do dono (Privacidade, 3 idiomas).
+const CATCH_EXTRAS: Record<Lang, RegExp[]> = {
+  pt: [
+    /ponto da captura no mapa/i,
+    /"Usar minha localização"/,
+    /vara, molinete\/carretilha e linha/i,
+    /só você vê/i,
+    /nunca (saem|aparece) no feed, nos rankings, no perfil público nem na imagem de compartilhar/i,
+    /com "Local privado", o local (e o pesqueiro )?continuam? ocultos? para os outros/i,
+  ],
+  en: [
+    /catch spot on the map/i,
+    /"Use my location"/,
+    /rod, reel and line/i,
+    /only visible to you/i,
+    /never show in the feed, the rankings, your public profile or the share image/i,
+    /with "Private spot" the spot stays hidden from others/i,
+  ],
+  es: [
+    /punto de la captura en el mapa/i,
+    /"Usar mi ubicación"/,
+    /caña, reel y línea/i,
+    /solo tú los ves/i,
+    /nunca aparecen en el feed, los rankings, tu perfil público ni la imagen para compartir/i,
+    /con "Lugar privado" el lugar sigue oculto para los demás/i,
+  ],
+};
+
+describe('T-28 — Privacidade: ponto da captura e equipamento opcionais (pt/es/en)', () => {
+  const cases = DOCS.filter((d) => d.type === 'privacy').flatMap((d) =>
+    LANGS.map((lang) => ({ doc: d.name, lang, text: d.text[lang] })),
+  );
+
+  it.each(cases)(
+    'CA-6: $doc ($lang) cita o ponto opcional da captura (só você vê, nunca no feed/rankings/perfil/card; "Local privado" segue ocultando o local) e o equipamento (vara, molinete/carretilha e linha)',
+    ({ lang, text }) => {
+      expect(text.length).toBeGreaterThan(0);
+      for (const re of CATCH_EXTRAS[lang]) expect(text).toMatch(re);
+    },
+  );
+});

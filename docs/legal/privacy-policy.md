@@ -14,6 +14,8 @@ Esta política explica quais dados coletamos, para quê e como você controla es
 | Nome e país | Seu perfil, o catálogo de espécies da sua região e o selo de país no ranking | Sim, para quem usa o app (feed, rankings e perfil público), no plano Free ou no Pro |
 | Capturas (espécie, tamanho, peso, isca, local, data) | Seu diário, a coleção (Dex), o feed, os rankings e o perfil público | Sim — toda captura aparece no feed e no perfil público, no plano Free ou no Pro; as que têm foto também entram no ranking geral e no ranking do pesqueiro marcado. Com "Local privado", o **local** e o **pesqueiro** ficam ocultos e a captura fica fora dos rankings |
 | Fotos das capturas | Comprovar a captura e ilustrar o diário, o feed, os rankings e o perfil público | Sim, junto com a captura, no plano Free ou no Pro |
+| Ponto da captura no mapa (opcional): a localização do aparelho no momento em que você toca em "Usar minha localização" ao registrar ou editar a captura | Mostrar a captura no seu mapa dos meus pontos (Pro) | Não — só você vê. Nunca aparece no feed, nos rankings, no perfil público nem na imagem de compartilhar. Com "Local privado", o local e o pesqueiro continuam ocultos para os outros, como sempre. Você pode remover o ponto editando a captura |
+| Equipamento da captura (opcional): vara, molinete/carretilha e linha | Seu diário e suas estatísticas (Pro) | Não — só você vê |
 | Curtidas | Contagem de curtidas no feed | Só a contagem |
 | Quem você segue e quem segue você | Aba "Seguindo" do feed e números do perfil público | Só os totais, no perfil público |
 | Bloqueios | Esconder as capturas entre você e quem você bloqueou | Não |
@@ -31,6 +33,13 @@ Esta política explica quais dados coletamos, para quê e como você controla es
 público, com seu nome e país, no plano **Free** ou no **Pro**. As que têm foto também entram no
 ranking geral e no ranking do pesqueiro marcado. Com **"Local privado"**, o local e o pesqueiro
 ficam ocultos para todos, menos para você, e a captura fica fora dos rankings.
+
+**Ponto no mapa e equipamento (opcionais):** se você tocar em "Usar minha localização" ao registrar
+ou editar uma captura, o app grava o ponto onde você está naquele momento. Esse ponto da captura no
+mapa e o equipamento que você anotar (vara, molinete/carretilha e linha) só você vê: o ponto aparece
+no seu mapa dos meus pontos e o equipamento no seu diário e nas suas estatísticas. Eles nunca saem no
+feed, nos rankings, no perfil público nem na imagem de compartilhar — e, com "Local privado", o local
+continua oculto para os outros. Sem permissão de localização, a captura é salva sem o ponto.
 
 **Compartilhar uma captura:** a imagem para compartilhar (com a foto, a espécie, o tamanho/peso, o
 seu nome e a marca fishingdex — e, quando houver, o pesqueiro e a sua posição no ranking do mês) é
@@ -74,8 +83,9 @@ comunicações são criptografadas (HTTPS).
   CDN jsDelivr e mapas do OpenFreeMap, com dados do OpenStreetMap). Como em qualquer página da web,
   eles recebem o endereço IP de quem abre o mapa; o fishingdex não envia seus dados a eles.
 - **Localização:** só "enquanto o app está em uso", nunca em segundo plano. Aproximada para listar
-  pesqueiros perto de você; precisa só quando o dono toca em "usar minha localização" para marcar o
-  pesqueiro no mapa. Você pode negar e buscar pelo nome ou pela cidade.
+  pesqueiros perto de você; precisa só quando você toca em "Usar minha localização" — o dono, para
+  marcar o pesqueiro no mapa, ou qualquer pescador, para gravar o ponto de uma captura (só você vê).
+  Você pode negar: busque pelo nome ou pela cidade, e a captura é salva sem o ponto.
 
 ## 4. Assinatura Pro e plano Parceiro
 
@@ -121,12 +131,19 @@ _Last updated: December 11, 2026_
   sign in with them —, name and country (profile, regional catalog, country badge), catches
   (species, size, weight, lure, spot, date), catch photos, likes, who you follow and block, catch
   reports, your plan and, for notifications, the device push token, language and on/off setting.
-  You can edit or delete any of your catches.
+  Optionally, the catch spot on the map (your device's location when you tap "Use my location" while
+  logging or editing a catch) and your gear (rod, reel and line). You can edit or delete any of your
+  catches.
 - **Who sees your catches:** every catch appears to other users in the feed and on your public
   profile, with your name and country, on the Free or the Pro plan. Catches with a photo also enter
   the overall ranking and the ranking of the tagged fishing spot. With "Private spot", the spot and
   the fishing spot stay hidden from everyone but you, and the catch stays out of the rankings. Your
   plan only shows as the Pro badge.
+- **Catch spot on the map and gear (optional):** the catch spot on the map and the gear you note
+  (rod, reel and line) are only visible to you — the spot on your catch map, the gear in your log
+  and stats. They never show in the feed, the rankings, your public profile or the share image, and
+  with "Private spot" the spot stays hidden from others. Without location permission, the catch is
+  saved without the spot; you can remove the spot by editing the catch.
 - **Sharing a catch:** the share image (photo, species, size/weight, your name and the fishingdex
   brand — plus, when available, the fishing spot and your position in the month's ranking) is
   created on your own device and goes only to the app you pick (WhatsApp, Instagram etc.) — it is
@@ -148,7 +165,9 @@ _Last updated: December 11, 2026_
   catch with a photo, it can appear in that spot's ranking (same rules as the main ranking; never
   private catches).
 - **Device permissions:** camera only when you tap "Take photo"; photos through the system picker;
-  location only while the app is in use (never in the background), and you can deny it. The fishing
+  location only while the app is in use (never in the background) — approximate to list nearby
+  fishing spots, precise when you tap "Use my location" (an owner marking the fishing spot, or you
+  saving a catch spot) — and you can deny it. The fishing
   spots map is loaded from third-party services (MapLibre via the jsDelivr CDN and OpenFreeMap maps,
   OpenStreetMap data), which receive your IP address like any web request.
 - **Pro:** billed by Google Play and managed by RevenueCat (which receives your account id and
@@ -172,12 +191,19 @@ _Última actualización: 11 de diciembre de 2026_
   ellos —, nombre y país (perfil, catálogo regional, insignia de país), capturas (especie, tamaño,
   peso, señuelo, lugar, fecha), fotos de las capturas, me gusta, a quién sigues y bloqueas, denuncias
   de capturas, tu plan y, para las notificaciones, el token push del dispositivo, el idioma y si están
-  activadas. Puedes editar o eliminar cualquiera de tus capturas.
+  activadas. De forma opcional, el punto de la captura en el mapa (la ubicación del dispositivo cuando
+  tocas "Usar mi ubicación" al registrar o editar una captura) y tu equipo (caña, reel y línea).
+  Puedes editar o eliminar cualquiera de tus capturas.
 - **Quién ve tus capturas:** toda captura aparece para los demás usuarios en el feed y en tu perfil
   público, con tu nombre y país, en el plan Free o en el Pro. Las que tienen foto también entran en
   el ranking general y en el ranking del pesquero marcado. Con "Lugar privado", el lugar y el
   pesquero quedan ocultos para todos menos para ti, y la captura queda fuera de los rankings. Tu plan
   solo se ve en la insignia Pro.
+- **Punto en el mapa y equipo (opcionales):** el punto de la captura en el mapa y el equipo que
+  anotes (caña, reel y línea) solo tú los ves — el punto en el mapa de tus puntos, el equipo en tu
+  diario y tus estadísticas. Nunca aparecen en el feed, los rankings, tu perfil público ni la imagen
+  para compartir, y con "Lugar privado" el lugar sigue oculto para los demás. Sin permiso de
+  ubicación, la captura se guarda sin el punto; puedes quitar el punto editando la captura.
 - **Compartir una captura:** la imagen para compartir (foto, especie, tamaño/peso, tu nombre y la
   marca fishingdex — y, cuando corresponda, el pesquero y tu posición en el ranking del mes) se
   genera en tu propio dispositivo y va solo a la app que elijas (WhatsApp, Instagram etc.) — no se
@@ -203,7 +229,9 @@ _Última actualización: 11 de diciembre de 2026_
   aparecer en el ranking de ese pesquero (mismas reglas del ranking; nunca capturas con "Lugar
   privado").
 - **Permisos del dispositivo:** cámara solo cuando tocas "Tomar foto"; fotos por el selector del
-  sistema; ubicación solo mientras usas la app (nunca en segundo plano), y puedes negarla. El mapa de
+  sistema; ubicación solo mientras usas la app (nunca en segundo plano) — aproximada para listar
+  pesqueros cercanos, precisa cuando tocas "Usar mi ubicación" (el dueño al marcar el pesquero, o tú
+  al guardar el punto de una captura) — y puedes negarla. El mapa de
   pesqueros se carga de servicios de terceros (MapLibre por la CDN jsDelivr y mapas de OpenFreeMap,
   datos de OpenStreetMap), que reciben tu dirección IP como cualquier página web.
 - **Pro:** cobrado por Google Play y gestionado por RevenueCat (que recibe el id de tu cuenta y el
