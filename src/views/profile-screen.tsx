@@ -211,6 +211,13 @@ export function ProfileScreen() {
           block
           onPress={() => router.push('/my-fisheries')}
         />
+        <Button
+          label={t('myMap.entry')}
+          variant="secondary"
+          icon="map-pin"
+          block
+          onPress={() => router.push('/my-map')}
+        />
         {profile?.id ? (
           <Button
             label={t('user.myPublic')}

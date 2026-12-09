@@ -209,11 +209,12 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-21] Mapa dos meus pontos (Pro)
-- estado: todo
+- estado: doing
 - camada: Full
 - estimativa: M
 - depende_de: []
 - branch: feature/mapa-meus-pontos
+- pr: (a abrir)
 - decisões: D-19 · RF-6 · ADR-0009 · RNF-4
 - criterios_de_aceite:
   - [ ] CA-1: RPC `my_catch_points()` devolve só as capturas do próprio usuário com local, inclusive

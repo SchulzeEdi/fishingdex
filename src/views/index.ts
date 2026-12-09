@@ -16,3 +16,4 @@ export { FisheriesScreen } from './fisheries-screen';
 export { FisheryEditScreen } from './fishery-edit-screen';
 export { FisheryScreen } from './fishery-screen';
 export { MyFisheriesScreen } from './my-fisheries-screen';
+export { MyMapScreen } from './my-map-screen';
