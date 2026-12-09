@@ -69,6 +69,8 @@ function fieldError(t: Translate, errors: FisheryFormErrors, field: FisheryFormF
 function saveErrorMessage(t: Translate, e: unknown): string {
   const err = toAppError(e);
   if (err.code === 'network') return t('error.network');
+  if (err.code === 'photo_too_large') return t('error.photo_too_large');
+  if (err.code === 'photo_unsupported') return t('error.photo_unsupported');
   if (/fishery_limit_reached/.test(err.message)) return t('fisheryEdit.limitReached');
   if (/species_not_found/.test(err.message)) return t('fisheryEdit.speciesInvalid');
   if (/invalid_photo/.test(err.message)) return t('fisheryEdit.photoInvalid');
@@ -173,6 +175,10 @@ export function FisheryEditScreen({ fisheryId }: { fisheryId?: string }) {
     const picked = await pickFisheryPhoto(source);
     if (picked.status === 'denied') {
       setFormError(t('register.photoDenied'));
+      return;
+    }
+    if (picked.status === 'unsupported') {
+      setFormError(t('error.photo_unsupported'));
       return;
     }
     if (picked.status !== 'ok') return;

@@ -12,7 +12,9 @@ interface ConfirmOptions {
 export function confirmAction({ title, message, confirmLabel, cancelLabel, destructive }: ConfirmOptions): Promise<boolean> {
   if (Platform.OS === 'web') {
     const ask = (globalThis as { confirm?: (text: string) => boolean }).confirm;
-    return Promise.resolve(ask ? ask(`${title}\n\n${message}`) : true);
+    // Sem confirm() (SSR, webview que bloqueia diálogos) não dá para perguntar: ação destrutiva não
+    // segue sozinha.
+    return Promise.resolve(ask ? ask(`${title}\n\n${message}`) : !destructive);
   }
   return new Promise((resolve) => {
     Alert.alert(

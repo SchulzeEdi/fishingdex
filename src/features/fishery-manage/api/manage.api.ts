@@ -8,7 +8,7 @@ import type {
 import { sessionStore } from '@/entities/user';
 import { AppError, getSupabase, toAppError } from '@/shared/api';
 import { createId } from '@/shared/lib';
-import { imageContentType, imageExtension, storagePathFromPublicUrl, uploadPublicImage } from '@/shared/storage';
+import { storagePathFromPublicUrl, uploadPublicImage } from '@/shared/storage';
 
 import type { FisheryWrite } from '../model/fishery-form';
 
@@ -142,8 +142,8 @@ export async function saveFishery(id: string | null, value: FisheryWrite): Promi
 
 /** Envia uma foto para a pasta do dono e devolve a URL pública. */
 export async function uploadFisheryPhoto(localUri: string): Promise<string> {
-  const path = `${myId()}/${createId('f')}.${imageExtension(imageContentType(localUri))}`;
-  return uploadPublicImage(BUCKET, path, localUri);
+  // A extensão sai do tipo real da foto preparada (no site a URI é blob:, sem extensão).
+  return uploadPublicImage(BUCKET, `${myId()}/${createId('f')}`, localUri);
 }
 
 /** Apaga arquivos de foto do Storage (melhor esforço: o cadastro é o que importa). */

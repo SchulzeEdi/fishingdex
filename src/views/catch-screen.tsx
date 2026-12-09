@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useMyCatches } from '@/entities/catch';
 import { SPECIES_SEED, speciesName } from '@/entities/fish-species';
 import { deleteMyCatch } from '@/features/register-catch';
 import { toAppError } from '@/shared/api';
-import { confirmAction } from '@/shared/device';
+import { confirmAction, showAlert } from '@/shared/device';
 import { formatRelativeTime, formatSize, formatWeight, useI18n } from '@/shared/i18n';
 import {
   AppText,
@@ -78,7 +78,7 @@ export function CatchScreen({ catchId }: { catchId: string }) {
     } catch (e) {
       setDeleting(false);
       const code = toAppError(e).code;
-      Alert.alert(t('catch.delete'), t(code === 'network' ? 'error.network' : 'error.unknown'));
+      showAlert(t('catch.delete'), t(code === 'network' ? 'error.network' : 'error.unknown'));
     }
   };
 

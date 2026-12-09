@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import {
   CatchRow,
@@ -38,6 +38,7 @@ import {
 } from '@/features/push-notifications';
 import { deleteAccount, signOut } from '@/features/session';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
+import { confirmAction, showAlert } from '@/shared/device';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
@@ -95,21 +96,23 @@ export function ProfileScreen() {
     try {
       await action();
     } catch {
-      Alert.alert(t('error.offlineTitle'), t('error.unknown'));
+      showAlert(t('error.offlineTitle'), t('error.unknown'));
     } finally {
       setBusy(null);
     }
   };
 
-  const confirmDelete = () =>
-    Alert.alert(t('auth.deleteConfirmTitle'), t('auth.deleteConfirmMessage'), [
-      { text: t('register.cancel'), style: 'cancel' },
-      {
-        text: t('auth.deleteConfirm'),
-        style: 'destructive',
-        onPress: () => run('delete', deleteAccount),
-      },
-    ]);
+  // confirmAction: Alert no app, confirm() no site (o Alert do RN web não abre nada).
+  const confirmDelete = async () => {
+    const ok = await confirmAction({
+      title: t('auth.deleteConfirmTitle'),
+      message: t('auth.deleteConfirmMessage'),
+      confirmLabel: t('auth.deleteConfirm'),
+      cancelLabel: t('register.cancel'),
+      destructive: true,
+    });
+    if (ok) await run('delete', deleteAccount);
+  };
 
   return (
     <Screen scroll bottomInset={TAB_BAR_SPACE}>

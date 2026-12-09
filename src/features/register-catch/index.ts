@@ -11,4 +11,5 @@ export { pickCatchPhoto, type PhotoResult, type PhotoSource } from './lib/catch-
 export { registerCatch, uploadCatchPhoto } from './api/register.api';
 export { deleteMyCatch, editCatch } from './api/edit.api';
 export { decimalText, resolvePhotoEdit, type PhotoEdit } from './model/catch-edit';
+export { saveErrorAlert, type SaveErrorAlert } from './model/save-error';
 export { SpeciesPicker } from './ui/species-picker';
