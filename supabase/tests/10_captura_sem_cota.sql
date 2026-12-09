@@ -2,7 +2,7 @@
 -- D-16). Roda depois do shim + migrations (e dos testes anteriores). Falha = exceção.
 -- Regra do teto (CA-2): no máximo 20 capturas nas ÚLTIMAS 24 HORAS (janela móvel), Free ou Pro.
 -- F = Free (BR), D = Free que chega ao teto diário, Q = Pro que chega ao teto, X = banido,
--- Y = conta sem capturas (alvo do "registrar em nome de outro": o RLS é checado depois do trigger).
+-- Y = conta sem capturas (alvo do "registrar em nome de outro").
 \set ON_ERROR_STOP 1
 \set f 'ea10ea10-0000-0000-0000-000000000001'
 \set d 'ea10ea10-0000-0000-0000-000000000002'
@@ -103,48 +103,83 @@ do $$ begin
 end $$;
 commit;
 
--- ===================== CA-3: claim_ad_reward responde sem erro e sem efeito =====================
--- Uma recompensa antiga de F e uma de Q (de antes do CHG-017) para conferir o RLS da tabela.
-insert into public.ad_rewards (user_id, created_at) values
-  (:'f', now() - interval '2 days'), (:'q', now() - interval '2 days');
+-- ===================== CA-3: vídeo só para os apps 11/16, sem efeito no servidor =====================
+-- O app antigo trava a cota no aparelho (3 + vídeos do mês em ad_rewards): para o Free o vídeo
+-- segue igual ao CHG-005 (grava, até 3 por mês, um a cada 30 s); para o Pro devolve 0.
+-- Uma recompensa antiga de Q para conferir o RLS da tabela.
+insert into public.ad_rewards (user_id, created_at) values (:'q', now() - interval '2 hours');
 
 begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'f')::text, true);
 do $$ begin
-  -- Free: antes dava +1 e travava em "too_soon"/"limit"; agora responde 0 sempre, sem erro
-  assert public.claim_ad_reward() = 0, 'CA-3: claim_ad_reward responde sem erro (Free)';
-  assert public.claim_ad_reward() = 0, 'CA-3: chamar de novo em seguida não dá ad_reward_too_soon';
-  assert public.claim_ad_reward() = 0, 'CA-3: 3ª chamada sem erro';
-  assert public.claim_ad_reward() = 0, 'CA-3: 4ª chamada não dá ad_reward_limit';
-  assert (select count(*) from public.ad_rewards) = 1, 'CA-3: nada gravado (F só vê a recompensa antiga dela)';
+  assert public.claim_ad_reward() = 1, 'CA-3: 1º vídeo do Free grava +1 (o app 11/16 libera mais uma)';
+  begin
+    perform public.claim_ad_reward();
+    raise exception 'CA-3: esperava ad_reward_too_soon';
+  exception when others then
+    if sqlerrm <> 'ad_reward_too_soon' then raise; end if;
+  end;
   begin
     insert into public.ad_rewards (user_id) values (auth.uid());
     raise exception 'CA-3: esperava bloqueio de insert direto em ad_rewards';
   exception when insufficient_privilege then null;
   end;
+  assert (select count(*) from public.ad_rewards) = 1, 'CA-3: F só vê a própria recompensa (RLS)';
+end $$;
+commit;
+-- teto de 3 vídeos por mês (volta o relógio entre um e outro)
+update public.ad_rewards set created_at = now() - interval '1 minute' where user_id = :'f';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'f')::text, true);
+do $$ begin assert public.claim_ad_reward() = 2, 'CA-3: 2º vídeo'; end $$;
+commit;
+update public.ad_rewards set created_at = now() - interval '1 minute' where user_id = :'f';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'f')::text, true);
+do $$ begin assert public.claim_ad_reward() = 3, 'CA-3: 3º vídeo'; end $$;
+commit;
+update public.ad_rewards set created_at = now() - interval '1 minute' where user_id = :'f';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'f')::text, true);
+do $$ begin
+  begin
+    perform public.claim_ad_reward();
+    raise exception 'CA-3: esperava ad_reward_limit';
+  exception when others then
+    if sqlerrm <> 'ad_reward_limit' then raise; end if;
+  end;
+  assert (select count(*) from public.ad_rewards) = 3, 'CA-3: teto de 3 vídeos por mês';
+  -- sem efeito na validação: com 3 vídeos, F registra como qualquer um (nem mais, nem menos)
+  insert into public.catches (species_id, size_cm) values ('traira', 31);
+  assert (select count(*) from public.catches) = 6, 'CA-3: os vídeos não mudam o registro';
 end $$;
 commit;
 
+-- Pro: devolve 0, sem erro (antes pro_has_no_limit), e não grava
 begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'q')::text, true);
 do $$ begin
-  assert public.claim_ad_reward() = 0, 'CA-3: claim_ad_reward responde sem erro também para o Pro (sem pro_has_no_limit)';
+  assert public.claim_ad_reward() = 0, 'CA-3: claim do Pro devolve 0 sem erro (sem pro_has_no_limit)';
+  assert (select count(*) from public.ad_rewards) = 1, 'CA-3: o claim do Pro não grava nada';
 end $$;
 commit;
 
--- O vídeo não dá captura extra: D (no teto de novo) continua barrado depois de "assistir"
+-- O vídeo não libera captura além do teto diário: D (no teto) "assiste" e continua barrado
 insert into public.catches (user_id, species_id, size_cm)
 select :'d'::uuid, 'traira', 20 + g from generate_series(1, 19) g;
 begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'d')::text, true);
 do $$ begin
-  assert public.claim_ad_reward() = 0, 'CA-3: claim de D sem erro';
+  assert public.claim_ad_reward() = 1, 'CA-3: vídeo de D gravado';
   begin
     insert into public.catches (species_id, size_cm) values ('traira', 30);
-    raise exception 'CA-3: o vídeo não pode liberar captura além do teto';
+    raise exception 'CA-3: o vídeo não pode liberar captura além do teto diário';
   exception when others then
     if sqlerrm <> 'daily_limit_reached' then raise; end if;
   end;
@@ -152,17 +187,9 @@ end $$;
 commit;
 
 do $$ begin
-  assert (select count(*) from public.ad_rewards where user_id in (
-            'ea10ea10-0000-0000-0000-000000000001', 'ea10ea10-0000-0000-0000-000000000002',
-            'ea10ea10-0000-0000-0000-000000000003')) = 2,
-    'CA-3: claim_ad_reward não grava em ad_rewards';
-  -- ad_rewards e month_ad_rewards ficam sem uso (e continuam existindo: migration aditiva)
-  assert position('month_ad_rewards' in pg_get_functiondef('public.validate_catch()'::regprocedure)) = 0,
-    'CA-3: validate_catch não usa mais month_ad_rewards';
-  assert position('ad_rewards' in pg_get_functiondef('public.claim_ad_reward()'::regprocedure)) = 0,
-    'CA-3: claim_ad_reward não usa mais ad_rewards';
-  assert to_regprocedure('public.month_ad_rewards(uuid)') is not null, 'CA-3: month_ad_rewards continua existindo';
-  assert to_regclass('public.ad_rewards') is not null, 'CA-3: ad_rewards continua existindo';
+  -- a validação do servidor não olha os vídeos
+  assert position('ad_rewards' in pg_get_functiondef('public.validate_catch()'::regprocedure)) = 0,
+    'CA-3: validate_catch não usa ad_rewards nem month_ad_rewards';
   assert has_function_privilege('authenticated', 'public.claim_ad_reward()', 'execute'),
     'CA-3: logado continua executando claim_ad_reward';
   assert not has_function_privilege('anon', 'public.claim_ad_reward()', 'execute'),
@@ -222,10 +249,21 @@ begin
   exception when others then
     if sqlerrm <> 'species_not_found' then raise; end if;
   end;
-  -- não registra em nome de outro
+  -- não registra em nome de outro (42501, como o RLS)
   begin
     insert into public.catches (user_id, species_id, size_cm) values ('ea10ea10-0000-0000-0000-000000000005', 'tilapia', 30);
     raise exception 'CA-4: esperava violação de RLS';
+  exception when insufficient_privilege then null;
+  end;
+  -- e o erro de outra conta não vaza: em nome do banido X ou de D (no teto) dá 42501, não banned/daily_limit_reached
+  begin
+    insert into public.catches (user_id, species_id, size_cm) values ('ea10ea10-0000-0000-0000-000000000004', 'tilapia', 30);
+    raise exception 'CA-4: esperava 42501 em nome do banido';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.catches (user_id, species_id, size_cm) values ('ea10ea10-0000-0000-0000-000000000002', 'tilapia', 30);
+    raise exception 'CA-4: esperava 42501 em nome de quem está no teto';
   exception when insufficient_privilege then null;
   end;
 

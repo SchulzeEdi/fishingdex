@@ -85,23 +85,55 @@ do $$ begin
 end $$;
 commit;
 
--- ===================== Vídeo recompensado acabou (A, Free) — CHG-017 =====================
--- Os apps 1.0/1.1 ainda chamam claim_ad_reward: responde sem erro, não grava e não dá captura.
+-- ===================== Vídeo recompensado (A, Free) — só para os apps 11/16 =====================
+-- CHG-017: o servidor não tem mais cota, mas o app antigo trava no aparelho (3 + vídeos do mês),
+-- então o vídeo segue igual ao CHG-005 até a 1.2.0 (sem efeito na validação do servidor).
 begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
 do $$ begin
-  assert public.claim_ad_reward() = 0, 'vídeo responde sem erro e sem efeito';
-  assert public.claim_ad_reward() = 0, 'chamar de novo em seguida também não dá erro';
+  assert public.claim_ad_reward() = 1, '1º vídeo = +1 (para o app antigo)';
+  begin
+    perform public.claim_ad_reward();
+    raise exception 'esperava ad_reward_too_soon';
+  exception when others then
+    if sqlerrm <> 'ad_reward_too_soon' then raise; end if;
+  end;
   begin
     insert into public.ad_rewards (user_id) values (auth.uid());
     raise exception 'esperava bloqueio de insert direto em ad_rewards';
   exception when insufficient_privilege then null;
   end;
-  assert (select count(*) from public.ad_rewards) = 0, 'nada gravado em ad_rewards';
 end $$;
--- a 5ª captura do mês também passa (não há mais cota)
+-- a 5ª captura do mês passa (sem cota no servidor; o vídeo não muda nada aqui)
 insert into public.catches (species_id, size_cm) values ('pacu', 30);
+commit;
+-- teto de 3 vídeos por mês (volta o relógio entre um e outro)
+update public.ad_rewards set created_at = now() - interval '1 minute';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
+do $$ begin assert public.claim_ad_reward() = 2; end $$;
+commit;
+update public.ad_rewards set created_at = now() - interval '1 minute';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
+do $$ begin assert public.claim_ad_reward() = 3; end $$;
+commit;
+update public.ad_rewards set created_at = now() - interval '1 minute';
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
+do $$ begin
+  begin
+    perform public.claim_ad_reward();
+    raise exception 'esperava ad_reward_limit';
+  exception when others then
+    if sqlerrm <> 'ad_reward_limit' then raise; end if;
+  end;
+  assert (select count(*) from public.ad_rewards) = 3, 'A vê as próprias recompensas';
+end $$;
 commit;
 
 -- ===================== Como B (Pro) =====================
@@ -137,8 +169,8 @@ select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, tr
 select public.set_demo_plan('pro');
 do $$ begin
   assert (select plan from public.users where id = auth.uid()) = 'pro';
-  -- o vídeo acabou para todos: o Pro também recebe resposta sem erro
-  assert public.claim_ad_reward() = 0, 'claim do Pro responde sem erro (sem pro_has_no_limit)';
+  -- Pro: o vídeo devolve 0, sem erro (antes pro_has_no_limit)
+  assert public.claim_ad_reward() = 0, 'claim do Pro devolve 0 sem erro';
   assert (select count(*) from public.get_ranking('all')) = 2, 'agora A (com foto) entra no ranking';
   -- curte a captura de B; não curte em nome de outro
   insert into public.likes (catch_id) select catch_id from public.get_feed() where species_id = 'black-bass';

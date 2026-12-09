@@ -59,8 +59,11 @@ const planHack = await a.sb.from('users').update({ plan: 'pro' }).eq('id', a.uid
 check(!!planHack.error, 'app não consegue se dar Pro direto');
 const feedFree = await a.sb.rpc('get_feed');
 check(!feedFree.error, 'Free vê o feed (modelo híbrido, com anúncios no app)');
+// Vídeo: só para os apps 11/16, que contam os vídeos para a cota no aparelho (sem efeito no servidor).
 const reward = await a.sb.rpc('claim_ad_reward');
-check(!reward.error && reward.data === 0, `vídeo recompensado responde sem erro e sem efeito (${errMsg(reward.error) || 'ok'})`);
+check(reward.data === 1, `vídeo recompensado segue dando +1 ao app antigo (${errMsg(reward.error) || 'ok'})`);
+const tooSoon = await a.sb.rpc('claim_ad_reward');
+check(errMsg(tooSoon.error).includes('ad_reward_too_soon'), 'vídeos com intervalo mínimo no servidor');
 
 // B vira Pro (demo) e publica
 check(!(await b.sb.rpc('set_demo_plan', { p_plan: 'pro' })).error, 'assinatura de demonstração ativa o Pro');
