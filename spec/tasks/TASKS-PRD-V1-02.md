@@ -40,11 +40,11 @@ PRD-V1-01). Nenhuma task nova.
 ## Milestone M1 — Fase A: só banco e site (vale para os apps já publicados, sem build)
 
 ### [T-12] Visibilidade aberta: Free no feed, ranking, ranking do pesqueiro e perfil
-- estado: todo
+- estado: doing
 - camada: DB
 - estimativa: M
 - depende_de: []
-- branch: feature/free-visivel
+- branch: feature/free-visivel · PR: #51
 - decisões: D-15, D-17 · RF-1
 - criterios_de_aceite:
   - [ ] CA-1: Dado um autor Free com captura válida (foto, não privada, sem denúncias acima do
@@ -82,11 +82,13 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA-1..CA-4 com teste passando + PR merge na main (sem aplicar em produção)
 
 ### [T-14] Painel de tração (servidor) + contagem de compartilhamentos
-- estado: todo
+- estado: doing
 - camada: DB
 - estimativa: M
 - depende_de: []
 - branch: feature/tracao-servidor
+- pr: #52 (https://github.com/SchulzeEdi/fishingdex/pull/52) — migration
+  `20261212120200_tracao.sql`; formato de `admin_traction` e janelas documentados no PR
 - decisões: D-22 · RF-4 (contagem) · RF-9 · RNF-4
 - criterios_de_aceite:
   - [ ] CA-1: Coluna `users.is_internal` (default false) que só admin altera
