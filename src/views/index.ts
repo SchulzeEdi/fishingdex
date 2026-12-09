@@ -1,4 +1,5 @@
 export { AdminCatchesScreen } from './admin-catches-screen';
+export { TractionScreen } from './traction-screen';
 export { AuthScreen } from './auth-screen';
 export { CatchScreen, EditCatchScreen } from './catch-screen';
 export { DexScreen } from './dex-screen';
