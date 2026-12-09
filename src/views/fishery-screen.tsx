@@ -15,6 +15,7 @@ import {
   trackFisheryEvent,
   whatsappUrl,
   type FisheryDetail,
+  type FisheryRankingRow,
 } from '@/entities/fishery';
 import { useProfile, useSessionStatus } from '@/entities/user';
 import {
@@ -29,6 +30,7 @@ import {
   hasFisheryRanking,
   type RankingPeriod,
 } from '@/features/ranking';
+import { PlanBadge, withPlanLabel } from '@/features/subscribe-pro';
 import { confirmAction } from '@/shared/device';
 import { formatDate, formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
@@ -104,6 +106,7 @@ function FisheryRanking({ fishery, signedIn, myId }: { fishery: FisheryDetail; s
     return s ? speciesName(s, locale) : id;
   };
   const openProfile = (userId: string) => () => router.push(`/u/${userId}`);
+  const nameOf = (r: FisheryRankingRow) => (r.userId === myId ? t('feed.you') : r.userName);
   return (
     <Section title={t('fishery.rankingTitle')}>
       {board.kind === 'signIn' ? (
@@ -147,8 +150,10 @@ function FisheryRanking({ fishery, signedIn, myId }: { fishery: FisheryDetail; s
             <View>
               <RankingLeader
                 label={t(FISHERY_LEADER_LABEL[board.period])}
-                name={board.leader.userId === myId ? t('feed.you') : board.leader.userName}
+                name={nameOf(board.leader)}
+                accessibilityName={withPlanLabel(nameOf(board.leader), board.leader.userPlan, t)}
                 country={board.leader.userCountry}
+                badge={<PlanBadge plan={board.leader.userPlan} />}
                 speciesName={speciesOf(board.leader.speciesId)}
                 sizeLabel={formatSize(locale, board.leader.sizeCm)}
                 photoUri={board.leader.photoUrl}
@@ -158,8 +163,10 @@ function FisheryRanking({ fishery, signedIn, myId }: { fishery: FisheryDetail; s
                 <RankingRow
                   key={r.catchId}
                   position={r.position}
-                  name={r.userId === myId ? t('feed.you') : r.userName}
+                  name={nameOf(r)}
+                  accessibilityName={withPlanLabel(nameOf(r), r.userPlan, t)}
                   country={r.userCountry}
+                  badge={<PlanBadge plan={r.userPlan} />}
                   speciesName={speciesOf(r.speciesId)}
                   sizeLabel={formatSize(locale, r.sizeCm)}
                   photoUri={r.photoUrl}

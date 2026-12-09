@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, Flag, Icon, Photo, radius, spacing, textStyles, useTheme } from '@/shared/ui';
@@ -7,7 +8,11 @@ interface RankingLeaderProps {
   label: string;
   /** Nome exibido (pode ser "Você"). */
   name: string;
+  /** Nome para o leitor de tela (padrão: name), ex.: com o selo ("Paulo, assinante Pro"). */
+  accessibilityName?: string;
   country?: string | null;
+  /** Selo ao lado do nome (ex.: PlanBadge do Pro, montado pela tela). */
+  badge?: ReactNode;
   speciesName: string;
   sizeLabel: string;
   photoUri?: string | null;
@@ -22,7 +27,9 @@ interface RankingLeaderProps {
 export function RankingLeader({
   label,
   name,
+  accessibilityName,
   country,
+  badge,
   speciesName,
   sizeLabel,
   photoUri,
@@ -35,7 +42,7 @@ export function RankingLeader({
       disabled={!onPress}
       accessible
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={`${label}: ${name}, ${speciesName}, ${sizeLabel}`}
+      accessibilityLabel={`${label}: ${accessibilityName ?? name}, ${speciesName}, ${sizeLabel}`}
       style={({ pressed }) => [
         styles.card,
         { backgroundColor: colors.surface, borderColor: colors.highlight },
@@ -63,6 +70,7 @@ export function RankingLeader({
               {name}
             </AppText>
             {country ? <Flag code={country} /> : null}
+            {badge}
           </View>
           <AppText variant="caption" tone="textMuted" numberOfLines={1}>
             {speciesName}

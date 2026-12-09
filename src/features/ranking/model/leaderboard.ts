@@ -1,3 +1,5 @@
+import type { Plan } from '@/entities/user';
+
 import { periodCutoff, type RankingPeriod } from './period';
 
 /** Uma captura candidata ao ranking (já com autor). */
@@ -10,6 +12,8 @@ export interface LeaderboardEntry {
   sizeCm: number;
   caughtAt: string;
   photoUrl?: string | null;
+  /** Plano do autor, para o selo Pro (T-22). Sem valor = Free. */
+  authorPlan?: Plan;
 }
 
 export interface LeaderboardRow extends LeaderboardEntry {

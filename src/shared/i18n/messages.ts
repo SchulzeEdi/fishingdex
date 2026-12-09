@@ -83,6 +83,7 @@ const pt = {
   'profile.emptyTitle': 'Seu diário está vazio',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
+  'plan.proA11y': 'Assinante Pro',
   'quota.used': '{used} de {limit} capturas grátis usadas este mês',
 
   'paywall.cta': 'Assinar Pro',
@@ -575,6 +576,7 @@ const es: Messages = {
   'profile.emptyTitle': 'Tu diario está vacío',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
+  'plan.proA11y': 'Suscriptor Pro',
   'quota.used': '{used} de {limit} capturas gratis usadas este mes',
 
   'paywall.cta': 'Suscribirse a Pro',
@@ -1067,6 +1069,7 @@ const en: Messages = {
   'profile.emptyTitle': 'Your log is empty',
   'plan.free': 'Free',
   'plan.pro': 'Pro',
+  'plan.proA11y': 'Pro subscriber',
   'quota.used': '{used} of {limit} free catches used this month',
 
   'paywall.cta': 'Go Pro',

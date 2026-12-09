@@ -18,4 +18,5 @@ export {
   syncSubscription,
 } from './api/billing';
 export { LockedContent, PaywallCard, ProCta, QuotaMeter } from './ui/paywall';
+export { planBadgeLabel, showsPlanBadge, withPlanLabel } from './model/plan-badge';
 export { PlanBadge } from './ui/plan-badge';

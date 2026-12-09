@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n';
@@ -16,7 +17,11 @@ import {
 interface RankingRowProps {
   position: number;
   name: string;
+  /** Nome para o leitor de tela (padrão: name), ex.: com o selo ("Paulo, assinante Pro"). */
+  accessibilityName?: string;
   country?: string | null;
+  /** Selo ao lado do nome (ex.: PlanBadge do Pro, montado pela tela). */
+  badge?: ReactNode;
   speciesName: string;
   sizeLabel: string;
   photoUri?: string | null;
@@ -30,7 +35,9 @@ interface RankingRowProps {
 export function RankingRow({
   position,
   name,
+  accessibilityName,
   country,
+  badge,
   speciesName,
   sizeLabel,
   photoUri,
@@ -45,7 +52,7 @@ export function RankingRow({
       disabled={!onPress}
       accessible
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={`${t('ranking.position', { n: position })}: ${name}, ${speciesName}, ${sizeLabel}`}
+      accessibilityLabel={`${t('ranking.position', { n: position })}: ${accessibilityName ?? name}, ${speciesName}, ${sizeLabel}`}
       style={[
         styles.row,
         { borderBottomColor: colors.border },
@@ -69,6 +76,7 @@ export function RankingRow({
             {name}
           </AppText>
           {country ? <Flag code={country} /> : null}
+          {badge}
         </View>
         <AppText variant="caption" tone="textMuted" numberOfLines={1}>
           {speciesName}

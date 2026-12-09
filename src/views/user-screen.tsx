@@ -137,7 +137,7 @@ export function UserScreen({ userId }: { userId: string }) {
           </AppText>
           {p.country ? <Flag code={p.country} /> : null}
         </View>
-        <PlanBadge plan={p.plan} />
+        <PlanBadge plan={p.plan} showFree={p.isMe} />
         <AppText variant="label" tone="textMuted">
           {t('user.followCounts', { followers: p.followers, following: p.following })}
         </AppText>
