@@ -36,6 +36,7 @@ import {
   unregisterPush,
 } from '@/features/push-notifications';
 import { deleteAccount, signOut } from '@/features/session';
+import { showsAdminEntries } from '@/features/traction-admin';
 import { CurrencyPicker, LanguagePicker } from '@/widgets/preferences';
 import { confirmAction, showAlert } from '@/shared/device';
 import { formatRelativeTime, formatSize, useI18n } from '@/shared/i18n';
@@ -222,7 +223,7 @@ export function ProfileScreen() {
             onPress={() => router.push(`/u/${profile.id}`)}
           />
         ) : null}
-        {admin.data ? (
+        {showsAdminEntries(admin.data) ? (
           <>
             <Button
               label={t('admin.title')}
@@ -235,6 +236,12 @@ export function ProfileScreen() {
               variant="secondary"
               block
               onPress={() => router.push('/admin-catches')}
+            />
+            <Button
+              label={t('traction.entry')}
+              variant="secondary"
+              block
+              onPress={() => router.push('/admin-traction')}
             />
           </>
         ) : null}

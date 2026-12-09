@@ -255,11 +255,12 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-24] Tela do painel de tração (admin)
-- estado: todo
+- estado: doing
 - camada: Front
 - estimativa: M
 - depende_de: [T-14]
 - branch: feature/painel-tracao
+- pr: (a abrir)
 - decisões: D-22 · RF-9
 - criterios_de_aceite:
   - [ ] CA-1: Rota só para admin (mesmo padrão de `admin-catches`/`admin-fisheries`), consumindo
