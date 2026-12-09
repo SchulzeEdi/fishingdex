@@ -25,7 +25,7 @@ set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'f')::text, true);
 do $$ begin
   insert into public.follows (follower_id, followee_id) values (auth.uid(), 'a6a6a6a6-0000-0000-0000-000000000002');
-  -- perfil público de P (Pro) aparece com contadores; o de outro Free não
+  -- perfil público de P aparece com contadores (qualquer plano aparece, CHG-017)
   assert (select followers from public.get_public_profile('a6a6a6a6-0000-0000-0000-000000000002')) = 1;
   assert (select i_follow from public.get_public_profile('a6a6a6a6-0000-0000-0000-000000000002'));
   assert (select is_me from public.get_public_profile(auth.uid())), 'o próprio perfil sempre aparece';
@@ -69,7 +69,7 @@ set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'q')::text, true);
 do $$ begin
   assert not exists (select 1 from public.get_feed(50, null, false) where user_id = 'a6a6a6a6-0000-0000-0000-000000000004'),
-    'F (Free) nunca aparece para os outros';
+    'F bloqueou Q: as capturas de F não aparecem para Q';
   assert (select count(*) from public.user_blocks) = 0, 'Q não vê os bloqueios de F';
 end $$;
 commit;

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Animated, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
+import { Animated, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 
 import { catchesThisMonth, useMyCatches, type Catch } from '@/entities/catch';
 import {
@@ -19,6 +19,7 @@ import {
   pickCatchPhoto,
   registerCatch,
   resolvePhotoEdit,
+  saveErrorAlert,
   validateCatchForm,
   type CatchFormErrors,
   type FieldError,
@@ -26,6 +27,7 @@ import {
 } from '@/features/register-catch';
 import { RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
 import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
+import { reloadMyCatches } from '@/features/session';
 import {
   PaywallCard,
   QuotaMeter,
@@ -33,6 +35,7 @@ import {
   freeCatchLimit,
 } from '@/features/subscribe-pro';
 import { toAppError } from '@/shared/api';
+import { showAlert } from '@/shared/device';
 import { useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
@@ -272,7 +275,9 @@ export function RegisterCatchScreen({
   const choosePhoto = async (source: PhotoSource) => {
     const result = await pickCatchPhoto(source);
     if (result.status === 'ok') setPhotoUri(result.uri);
-    if (result.status === 'denied') Alert.alert(t('register.photoAdd'), t('register.photoDenied'));
+    if (result.status === 'denied') showAlert(t('register.photoAdd'), t('register.photoDenied'));
+    if (result.status === 'unsupported')
+      showAlert(t('register.photoAdd'), t('error.photo_unsupported'));
   };
 
   const save = async () => {
@@ -324,13 +329,12 @@ export function RegisterCatchScreen({
         });
       } else if (code === 'free_limit_reached') {
         setLimitReached(true);
-      } else if (code === 'banned') {
-        Alert.alert(t('catch.register'), t('register.banned'));
       } else {
-        Alert.alert(
-          t('error.offlineTitle'),
-          t(code === 'network' ? 'error.network' : 'error.unknown'),
-        );
+        // No site o aviso é o alert() do navegador (BUG-001). save_timeout: pode ter gravado depois do
+        // prazo — recarrega o diário e pede para conferir antes de tentar de novo.
+        const feedback = saveErrorAlert(code, editing);
+        if (feedback.reloadCatches) reloadMyCatches().catch(() => undefined);
+        showAlert(t(feedback.title), t(feedback.message));
       }
     } finally {
       setSaving(false);

@@ -38,6 +38,24 @@ describe('toAppError', () => {
     expect(toAppError(null).code).toBe('unknown');
   });
 
+  it('traduz recusas do Storage para a foto (BUG-001)', () => {
+    // Bucket com file_size_limit de 5 MB: foto original da câmera, sem compressão.
+    expect(
+      toAppError({
+        message: 'The object exceeded the maximum allowed size',
+        status: 413,
+        statusCode: '413',
+      }).code,
+    ).toBe('photo_too_large');
+    expect(toAppError({ message: 'Payload too large', statusCode: '413' }).code).toBe(
+      'photo_too_large',
+    );
+    // Tipo fora de allowed_mime_types (ex.: image/heif).
+    expect(
+      toAppError({ message: 'mime type image/heif is not supported', statusCode: '415' }).code,
+    ).toBe('photo_unsupported');
+  });
+
   it('mantém um AppError como está', () => {
     const e = new AppError('pro_required');
     expect(toAppError(e)).toBe(e);
