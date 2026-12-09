@@ -63,12 +63,13 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA-1..CA-6 com teste passando + PR merge na main (sem aplicar em produção)
 
 ### [T-13] Captura sem cota no servidor + anti-spam de 20 por dia
-- estado: todo
+- estado: doing
 - camada: DB
 - estimativa: P
 - depende_de: []
 - branch: feature/captura-sem-cota
-- decisões: D-16 · RF-2 · RNF-1
+- decisões: D-16 · RF-2 · RNF-1 · CA-2 definido: **últimas 24 h em janela móvel** (não o dia do
+  servidor), pela data da captura, que é sempre a do servidor
 - criterios_de_aceite:
   - [ ] CA-1: Dado um usuário Free com 3 ou mais capturas no mês, quando registra outra, então o
     servidor aceita (sem `free_limit_reached`).

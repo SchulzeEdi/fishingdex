@@ -53,18 +53,14 @@ check(dex.data?.length === 1 && dex.data[0].species_id === 'tilapia', 'desbloque
 await a.sb.from('catches').insert({ species_id: 'dourado', size_cm: 50 });
 await a.sb.from('catches').insert({ species_id: 'traira', size_cm: 30 });
 const fourth = await a.sb.from('catches').insert({ species_id: 'pacu', size_cm: 40 });
-check(errMsg(fourth.error).includes('free_limit_reached'), 'cota Free: 4ª captura do mês barrada');
+check(!fourth.error, `sem cota mensal: 4ª captura do mês aceita (CHG-017) (${errMsg(fourth.error) || 'ok'})`);
 
 const planHack = await a.sb.from('users').update({ plan: 'pro' }).eq('id', a.uid);
 check(!!planHack.error, 'app não consegue se dar Pro direto');
 const feedFree = await a.sb.rpc('get_feed');
 check(!feedFree.error, 'Free vê o feed (modelo híbrido, com anúncios no app)');
 const reward = await a.sb.rpc('claim_ad_reward');
-check(reward.data === 1, `vídeo recompensado dá +1 captura (${errMsg(reward.error) || 'ok'})`);
-const fifth = await a.sb.from('catches').insert({ species_id: 'pacu', size_cm: 40 });
-check(!fifth.error, 'a captura extra do vídeo é aceita');
-const tooSoon = await a.sb.rpc('claim_ad_reward');
-check(errMsg(tooSoon.error).includes('ad_reward_too_soon'), 'vídeos com intervalo mínimo no servidor');
+check(!reward.error && reward.data === 0, `vídeo recompensado responde sem erro e sem efeito (${errMsg(reward.error) || 'ok'})`);
 
 // B vira Pro (demo) e publica
 check(!(await b.sb.rpc('set_demo_plan', { p_plan: 'pro' })).error, 'assinatura de demonstração ativa o Pro');

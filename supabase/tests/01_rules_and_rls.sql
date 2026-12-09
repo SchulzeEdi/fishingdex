@@ -55,25 +55,21 @@ do $$ begin
   end;
 end $$;
 
--- cota Free: 3 por mês
+-- CHG-017: Free sem cota mensal — a 4ª captura do mês passa (anti-spam de 20/dia: 10_captura_sem_cota)
 insert into public.catches (species_id, size_cm) values ('dourado', 50);
 insert into public.catches (species_id, size_cm) values ('tilapia', 40);
+insert into public.catches (species_id, size_cm) values ('traira', 30);
 do $$ begin
-  begin
-    insert into public.catches (species_id, size_cm) values ('traira', 30);
-    raise exception 'esperava free_limit_reached';
-  exception when others then
-    if sqlerrm <> 'free_limit_reached' then raise; end if;
-  end;
-  assert (select count(*) from public.dex_unlocks) = 2, 'dex deveria ter 2 espécies';
+  assert (select count(*) from public.catches) = 4, 'Free registra a 4ª captura do mês (sem free_limit_reached)';
+  assert (select count(*) from public.dex_unlocks) = 3, 'dex deveria ter 3 espécies';
   -- não troca o próprio plano direto
   begin
     update public.users set plan = 'pro' where id = auth.uid();
     raise exception 'esperava permission denied no plano';
   exception when insufficient_privilege then null;
   end;
-  -- modelo híbrido: Free também vê o feed (com anúncios no app); aqui só as próprias
-  assert (select count(*) from public.get_feed()) = 3, 'Free vê o feed (só as próprias por enquanto)';
+  -- modelo híbrido: Free também vê o feed (com anúncios no app); aqui as próprias
+  assert (select count(*) from public.get_feed() where user_id = auth.uid()) = 4, 'Free vê o feed com as próprias';
 end $$;
 
 update public.users set name = 'Ana Souza' where id = auth.uid();
@@ -89,61 +85,23 @@ do $$ begin
 end $$;
 commit;
 
--- ===================== Vídeo recompensado (A, Free) =====================
+-- ===================== Vídeo recompensado acabou (A, Free) — CHG-017 =====================
+-- Os apps 1.0/1.1 ainda chamam claim_ad_reward: responde sem erro, não grava e não dá captura.
 begin;
 set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
 do $$ begin
-  assert public.claim_ad_reward() = 1, '1º vídeo = +1 captura';
-  begin
-    perform public.claim_ad_reward();
-    raise exception 'esperava ad_reward_too_soon';
-  exception when others then
-    if sqlerrm <> 'ad_reward_too_soon' then raise; end if;
-  end;
+  assert public.claim_ad_reward() = 0, 'vídeo responde sem erro e sem efeito';
+  assert public.claim_ad_reward() = 0, 'chamar de novo em seguida também não dá erro';
   begin
     insert into public.ad_rewards (user_id) values (auth.uid());
     raise exception 'esperava bloqueio de insert direto em ad_rewards';
   exception when insufficient_privilege then null;
   end;
+  assert (select count(*) from public.ad_rewards) = 0, 'nada gravado em ad_rewards';
 end $$;
--- a 4ª captura do mês passa graças ao vídeo; a 5ª não
-insert into public.catches (species_id, size_cm) values ('traira', 30);
-do $$ begin
-  begin
-    insert into public.catches (species_id, size_cm) values ('pacu', 30);
-    raise exception 'esperava free_limit_reached';
-  exception when others then
-    if sqlerrm <> 'free_limit_reached' then raise; end if;
-  end;
-end $$;
-commit;
--- teto de 3 vídeos por mês (volta o relógio entre um e outro)
-update public.ad_rewards set created_at = now() - interval '1 minute';
-begin;
-set local role authenticated;
-select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
-do $$ begin assert public.claim_ad_reward() = 2; end $$;
-commit;
-update public.ad_rewards set created_at = now() - interval '1 minute';
-begin;
-set local role authenticated;
-select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
-do $$ begin assert public.claim_ad_reward() = 3; end $$;
-commit;
-update public.ad_rewards set created_at = now() - interval '1 minute';
-begin;
-set local role authenticated;
-select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, true);
-do $$ begin
-  begin
-    perform public.claim_ad_reward();
-    raise exception 'esperava ad_reward_limit';
-  exception when others then
-    if sqlerrm <> 'ad_reward_limit' then raise; end if;
-  end;
-  assert (select count(*) from public.ad_rewards) = 3, 'A vê as próprias recompensas';
-end $$;
+-- a 5ª captura do mês também passa (não há mais cota)
+insert into public.catches (species_id, size_cm) values ('pacu', 30);
 commit;
 
 -- ===================== Como B (Pro) =====================
@@ -177,12 +135,8 @@ select set_config('request.jwt.claims', json_build_object('sub', :'a')::text, tr
 select public.set_demo_plan('pro');
 do $$ begin
   assert (select plan from public.users where id = auth.uid()) = 'pro';
-  begin
-    perform public.claim_ad_reward();
-    raise exception 'esperava pro_has_no_limit';
-  exception when others then
-    if sqlerrm <> 'pro_has_no_limit' then raise; end if;
-  end;
+  -- o vídeo acabou para todos: o Pro também recebe resposta sem erro
+  assert public.claim_ad_reward() = 0, 'claim do Pro responde sem erro (sem pro_has_no_limit)';
   assert (select count(*) from public.get_ranking('all')) = 2, 'agora A (com foto) entra no ranking';
   -- curte a captura de B; não curte em nome de outro
   insert into public.likes (catch_id) select catch_id from public.get_feed() where species_id = 'black-bass';
