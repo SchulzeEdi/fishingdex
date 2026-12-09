@@ -23,6 +23,7 @@ import {
   type ProPeriod,
 } from '../api/billing';
 import { proPriceLabels, resolveCurrency } from '../model/prices';
+import { PRO_BENEFITS } from '../model/pro-benefits';
 
 interface PaywallCardProps {
   icon: IconName;
@@ -157,8 +158,8 @@ export function ProCta({ country }: { country?: string | null }) {
 }
 
 /**
- * Card de venda do Pro: marca, título, frase, 3 benefícios e o CTA (único laranja da tela
- * fora do ranking).
+ * Card de venda do Pro: marca, título, frase, os 4 benefícios (PRO_BENEFITS: sem anúncios,
+ * estatísticas, mapa dos meus pontos e selo) e o CTA (único laranja da tela fora do ranking).
  */
 export function PaywallCard({ icon, title, message, country }: PaywallCardProps) {
   const { colors, shadow } = useTheme();
@@ -182,16 +183,14 @@ export function PaywallCard({ icon, title, message, country }: PaywallCardProps)
         {message}
       </AppText>
       <View style={styles.perks}>
-        {(['paywall.perkNoAds', 'paywall.perkUnlimited', 'paywall.perkVisible'] as const).map(
-          (k) => (
-            <View key={k} style={styles.perk}>
-              <Icon name="check" size={18} color={colors.accentInk} />
-              <AppText variant="label" style={styles.perkText}>
-                {t(k)}
-              </AppText>
-            </View>
-          ),
-        )}
+        {PRO_BENEFITS.map((k) => (
+          <View key={k} style={styles.perk}>
+            <Icon name="check" size={18} color={colors.accentInk} />
+            <AppText variant="label" style={styles.perkText}>
+              {t(k)}
+            </AppText>
+          </View>
+        ))}
       </View>
       <ProCta country={country} />
     </View>

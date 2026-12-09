@@ -239,17 +239,19 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-23] Tela /pro e paywall com os 4 benefícios novos
-- estado: todo
+- estado: doing (PR aberto)
 - camada: Front
 - estimativa: P
 - depende_de: []
 - branch: feature/pro-novo-valor
+- pr: (a preencher)
 - decisões: D-19, D-23 · RF-8
 - criterios_de_aceite:
-  - [ ] CA-1: `/pro` lista sem anúncios, estatísticas, mapa dos meus pontos e selo (pt/es/en); saem
+  - [x] CA-1: `/pro` lista sem anúncios, estatísticas, mapa dos meus pontos e selo (pt/es/en); saem
     "capturas ilimitadas" e "aparecer no ranking".
-  - [ ] CA-2: Preços e produtos da loja inalterados (D-23).
-- teste: Vitest da lista de benefícios (CA-1) e dos preços exibidos (CA-2).
+  - [x] CA-2: Preços e produtos da loja inalterados (D-23).
+- teste: Vitest da lista de benefícios (CA-1) e dos preços exibidos (CA-2) —
+  `src/features/subscribe-pro/model/pro-benefits.test.ts`.
 - DoD: build verde + CA com teste + design system + PR merge na main
 
 ### [T-24] Tela do painel de tração (admin)
