@@ -22,17 +22,19 @@
     { "id": "SPRINT-005", "slug": "app-shell", "status": "fechada", "tasks": ["UI-shell"], "retro": "spec/sprints/RETRO-005-app-shell.md", "artifact": "spec/sprints/SPRINT-005-app-shell.md" },
     { "id": "SPRINT-006", "slug": "ui-design-system-android", "status": "fechada", "tasks": ["UI-ds", "T-11"], "retro": "spec/sprints/RETRO-006-ui-design-system-android.md", "artifact": "spec/sprints/SPRINT-006-ui-design-system-android.md" },
     { "id": "SPRINT-007", "slug": "online-supabase", "status": "ativa", "tasks": ["DT-03", "DT-04", "DT-08", "prefs"], "retro": "spec/sprints/RETRO-007-online-supabase.md", "artifact": "spec/sprints/SPRINT-007-online-supabase.md" },
-    { "id": "SPRINT-008", "slug": "tracao", "status": "ativa", "prd": "PRD-V1-02", "tasks": ["T-12", "T-13", "T-14", "T-15", "T-16", "T-17", "T-18", "T-19", "T-20", "T-21", "T-22", "T-23", "T-24", "T-25", "T-26"], "artifact": "spec/sprints/SPRINT-008-tracao.md" }
+    { "id": "SPRINT-008", "slug": "tracao", "status": "ativa", "prd": "PRD-V1-02", "tasks": ["T-12", "T-13", "T-14", "T-15", "T-16", "T-17", "T-18", "T-19", "T-20", "T-21", "T-22", "T-23", "T-24", "T-25", "T-26", "T-28"], "tasksDone": ["T-12", "T-13", "T-14", "T-15", "T-16", "T-17", "T-18", "T-19", "T-20", "T-21", "T-22", "T-23", "T-24"], "deploys": ["DEPLOY-001"], "retro": "spec/sprints/RETRO-008-tracao.md", "artifact": "spec/sprints/SPRINT-008-tracao.md" }
   ],
   "prds": [
     { "id": "PRD-V1-01", "title": "fishingdex MVP", "status": "aprovado", "artifact": "spec/prds/PRD-V1-01.md" },
     { "id": "PRD-V1-02", "title": "Tração — abrir o app para a comunidade", "status": "aprovado", "artifact": "spec/prds/PRD-V1-02.md", "tasks": "spec/tasks/TASKS-PRD-V1-02.md" }
   ],
   "bugs": [
-    { "id": "BUG-001", "slug": "foto-site-nao-envia", "status": "resolvido", "severity": "alta", "origin": "SPRINT-007 / CHG-004", "reported": "2026-12-08", "artifact": "spec/bugs/BUG-001-foto-site-nao-envia.md" },
-    { "id": "BUG-002", "slug": "exif-gps-foto-publica", "status": "aberto", "severity": "alta", "origin": "SPRINT-007 / CHG-004", "reported": "2026-12-09", "artifact": "spec/bugs/BUG-002-exif-gps-foto-publica.md" }
+    { "id": "BUG-001", "slug": "foto-site-nao-envia", "status": "resolvido", "severity": "alta", "origin": "SPRINT-007 / CHG-004", "reported": "2026-12-08", "resolved": "2026-12-09", "fixedIn": "SPRINT-007", "prs": ["#48"], "artifact": "spec/bugs/BUG-001-foto-site-nao-envia.md" },
+    { "id": "BUG-002", "slug": "exif-gps-foto-publica", "status": "resolvido", "severity": "alta", "origin": "SPRINT-007 / CHG-004", "reported": "2026-12-09", "resolved": "2026-12-09", "fixedIn": "SPRINT-008 / DEPLOY-001", "prs": ["#61", "#64"], "adr": "ADR-0011", "followUp": ["DT-19", "DT-20"], "note": "resolvido no servidor; limpeza no aparelho no app 1.2.0 (DT-20)", "artifact": "spec/bugs/BUG-002-exif-gps-foto-publica.md" }
   ],
-  "deploys": [],
+  "deploys": [
+    { "id": "DEPLOY-001", "slug": "release-fase-a", "env": "producao", "date": "2026-12-09", "sha": "507b566", "result": "ok", "origin": "SPRINT-008 / PRD-V1-02", "tasks": ["T-16"], "migrations": 9, "artifact": "spec/deploys/DEPLOY-001-release-fase-a.md" }
+  ],
   "loadtests": [],
   "changes": [
     { "id": "CHG-001", "artifact": "constitution", "type": "emenda", "summary": "Stack de UI/deploy: Next.js web -> React Native + Expo", "date": "2026-09-19" },
@@ -40,7 +42,18 @@
     { "id": "CHG-003", "artifact": "design-tokens", "type": "emenda", "summary": "Design system v2 (Claude Design) no app + Expo SDK 58 (targetSdk 36) para a Google Play", "date": "2026-11-27" },
     { "id": "CHG-004", "artifact": "architecture", "type": "emenda", "summary": "App online direto no Supabase (RLS + RPC, ADR-0008); feed da comunidade Pro; moderação por denúncia; exclusão de conta", "date": "2026-11-27" },
     { "id": "CHG-005", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Modelo híbrido: Free vê feed/ranking com anúncios (AdMob) e ganha capturas com vídeo; Pro sem anúncios", "date": "2026-11-29" },
-    { "id": "CHG-017", "artifact": "PRD-V1-01", "type": "emenda", "summary": "PRD-V1-02 (tração): Free visível e sem cota, ranking do pesqueiro aberto, compartilhar captura, Pro com estatísticas/mapa/selo, painel de tração", "date": "2026-12-09" }
+    { "id": "CHG-006", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação", "date": "2026-12-02" },
+    { "id": "CHG-007", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Ranking por pesqueiro (benefício do Parceiro) + denúncia de pesqueiro (UGC)", "date": "2026-12-02" },
+    { "id": "CHG-008", "artifact": "design-system", "type": "emenda", "summary": "Aba Pesqueiros com Lista/Mapa (MapLibre + OpenFreeMap, ADR-0009)", "date": "2026-12-02" },
+    { "id": "CHG-009", "artifact": "design-system", "type": "emenda", "summary": "Coleção com fotos reais das espécies e capa à escolha (ADR-0010)", "date": "2026-12-07" },
+    { "id": "CHG-010", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Editar e excluir a própria captura", "date": "2026-12-08" },
+    { "id": "CHG-011", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Perfil público, seguir, bloquear e moderação de capturas", "date": "2026-12-09" },
+    { "id": "CHG-012", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Esqueci minha senha (código de 6 dígitos) e login com Google", "date": "2026-12-09" },
+    { "id": "CHG-013", "artifact": "constitution", "type": "emenda", "summary": "Relatório de travamentos (Sentry), ligado só com DSN no build", "date": "2026-12-10" },
+    { "id": "CHG-014", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Notificações push (curtida, seguidor, ranking, pesqueiro aprovado)", "date": "2026-12-10" },
+    { "id": "CHG-015", "artifact": "CHG-006", "type": "emenda", "summary": "Plano Parceiro assinado pelo site (Stripe) e ativado/renovado pelo webhook", "date": "2026-12-11" },
+    { "id": "CHG-016", "artifact": "CHG-001", "type": "emenda", "summary": "Preparo do iPhone: config iOS, Entrar com Apple, cobrança App Store e AdMob iOS", "date": "2026-12-11" },
+    { "id": "CHG-017", "artifact": "PRD-V1-01", "type": "emenda", "summary": "PRD-V1-02 (tração): Free visível e sem cota, ranking do pesqueiro aberto, compartilhar captura, Pro com estatísticas/mapa/selo, painel de tração", "date": "2026-12-09", "impact": "Fase A em produção (DEPLOY-001, 9 migrations); Fase B (T-17..T-24) mergeada para o app 1.2.0; decisões D-25..D-28 na execução" }
   ],
   "logbook": { "interactions": 2, "tokensIn": 0, "tokensOut": 0, "costUsd": 0, "timeMin": 55 },
   "experiments": []
