@@ -1,6 +1,10 @@
 # BUG-002: Fotos no bucket público podem levar o GPS do EXIF (vaza o local da pesca)
 
-- **Estado:** em correcao (PR #61 com os ajustes da revisão, aguardando nova revisão/merge; aplicar em produção pelo guia antes da release da Fase A — T-16)
+- **Estado:** resolvido no servidor (PR #61 + PR #64, em produção pelo
+  [DEPLOY-001](../deploys/DEPLOY-001-release-fase-a.md) em 2026-12-09). Pendente só a limpeza no
+  aparelho no app 1.2.0 (DT-20), que fecha a janela da CDN de vez; retentativa da limpeza no
+  servidor no DT-19.
+- **Resolvido em:** 2026-12-09 · SPRINT-008 (pré-requisito da release da Fase A — T-16)
 - **Severidade:** alta
 - **Reportado em:** 2026-12-09 (achado na correção do BUG-001 / revisão do PR #48)
 - **Origem (rastreavel):** SPRINT-007 / CHG-004 — foto enviada direto para os buckets públicos
@@ -89,25 +93,47 @@ mandando EXIF até a 1.2.0, a correção principal é no servidor, valendo para 
     - Guia: medir a janela da CDN (URL normal x `?nocache=`, `cf-cache-status`/`age`), ordem na
       troca de segredo (secrets set antes do Vault, com o anterior aceito durante a troca) e a
       mitigação de reserva (esconder dos outros, na primeira hora, a foto de captura com "Local
-      privado" — não implementada).
+      privado" — implementada depois no PR #64, ver abaixo).
     - ADR-0011 registrado.
+  - **PR #64 (fix/foto-privada-cdn) — mitigação da janela da CDN, medida na release:**
+    - Medido no DEPLOY-001: depois da limpeza, a CDN do Storage serviu a cópia antiga (com EXIF)
+      mesmo em download autenticado sem parâmetro anti-cache (até o `max-age` de 3600 s).
+    - `get_feed` (migration `20261212120900_foto_privada_primeira_hora.sql`) devolve a foto nula
+      para os **outros** quando a captura tem "Local privado" e o objeto no Storage tem menos de
+      65 min (conta pela criação do objeto, então cobre a troca de foto na edição); o dono sempre
+      vê. Rankings já excluem capturas privadas; o perfil público usa o `get_feed`. Decisão: D-27.
+    - Script de limpeza baixa com parâmetro anti-cache (a cópia da CDN dava falso "a limpar").
+    - Limite de 1 s nos testes de tempo do HEIC hostil (206 ms no CI com cobertura dava falso
+      alarme; o caso hostil levava > 20 s).
+    - Teste: `supabase/tests/16_foto_privada_primeira_hora.sql` (CA-1..CA-5).
 - **Teste que cobre o bug:** `supabase/functions/_shared/exif.test.ts` — JPEG com GPS no EXIF
   (little e big-endian) sai sem APP1 e igual byte a byte ao JPEG sem metadados; XMP/MPF/IPTC/COM e
   imagem secundária depois do EOI saem; ICC/Adobe ficam; orientação 6 vira EXIF mínimo sem o IFD do
   GPS; segunda passada = `clean`; PNG/WebP/HEIC equivalentes; arquivo sem metadados passa igual;
   arquivo cortado em qualquer ponto ou com qualquer byte trocado não lança; HEIC hostil de 3–4 MB
   (iloc com tamanhos 0, milhares de itens Exif, trechos demais ou maiores que o arquivo) termina em
-  menos de 200 ms. Antes do fix falhavam (módulo inexistente). `supabase/tests/15_exif_limpeza.sql`
+  menos de 1 s (limite do PR #64). Antes do fix falhavam (módulo inexistente). `supabase/tests/15_exif_limpeza.sql`
   (CI `integration`): gatilho instalado, só AFTER INSERT, `security definer` com `search_path` vazio
   e fora do alcance do app; sem pg_net/Vault/segredo não chama; foto de captura (via RLS) e de
   pesqueiro chamam com URL/segredo do Vault; outro bucket não chama; a regravação pelo upsert do
   storage-api (`on conflict do update`) não chama de novo, e o mesmo upsert num caminho novo chama;
   erro no pg_net não barra o envio. O script foi exercitado contra um mock local do Storage
   (simulação sem gravar, `--apply`, segunda rodada sem regravar, `--since`, opções inválidas).
-- **PR / commit:** [PR #61](https://github.com/SchulzeEdi/fishingdex/pull/61) · commits `c87d464` (correção) e os ajustes da revisão
-- **Corrigido em:** _a definir_ (merge + produção pelo guia)
-- **Próximo passo (fora deste PR):** app 1.2.0 tira o EXIF já no aparelho antes do envio (fecha a
-  janela entre o envio e a limpeza no servidor, inclusive o cache da CDN).
+- **PR / commit:** [PR #61](https://github.com/SchulzeEdi/fishingdex/pull/61) · commits `c87d464` (correção) e os ajustes da revisão (merge `cb40584`) ·
+  [PR #64](https://github.com/SchulzeEdi/fishingdex/pull/64) (merge `d97a71f`)
+- **Corrigido em:** SPRINT-008 — em produção pelo [DEPLOY-001](../deploys/DEPLOY-001-release-fase-a.md)
+  (2026-12-09, main `507b566`):
+  - segredo `EXIF_STRIP_SECRET` (fora do repositório), Edge Function `strip-exif` publicada com
+    `--no-verify-jwt` (com segredo → `not_found`; sem segredo → 401), Vault `exif_strip_url` +
+    `exif_strip_secret`;
+  - fotos existentes: 1 foto; simulação → `--apply` → limpa (EXIF removido, sem GPS);
+  - `db push --remote` com `20261212120600_exif_limpeza` e `20261212120900_foto_privada_primeira_hora`;
+    gatilho `objects_strip_exif` ativo.
+- **Próximos passos (débitos, não reabrem o bug):**
+  - **DT-20** — app 1.2.0 tira o EXIF já no aparelho antes do envio (fecha a janela entre o envio e
+    a limpeza no servidor, inclusive o cache da CDN, e o GPS de captura pública).
+  - **DT-19** — retentativa da limpeza no servidor (o `pg_net` não repete): pg_cron horário ou
+    script com `--since` depois de cada release.
 
 ---
 **Gate para fechar:** teste que reproduzia o bug passa; origem registrada; STATUS atualizado.

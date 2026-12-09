@@ -1,6 +1,8 @@
 # BUG-001: No site, salvar captura com foto real não envia (fica carregando)
 
-- **Estado:** resolvido (PR #48 aguardando revisão/merge; validar no site após o deploy)
+- **Estado:** resolvido (PR #48 mergeado na main em 2026-12-09, merge `346ab90`; o site publica a
+  main pela Vercel)
+- **Resolvido em:** 2026-12-09 · SPRINT-007 (corrigido em paralelo à SPRINT-008)
 - **Severidade:** alta
 - **Reportado em:** 2026-12-08 (pelo dono, testando no navegador)
 - **Origem (rastreavel):** SPRINT-007 / CHG-004 — upload da foto direto no Supabase Storage
@@ -86,8 +88,11 @@ dono — a reprodução é pelos testes abaixo, que simulam o fluxo do site com 
   Ajustes da revisão: prazo por plataforma em `storage.test.ts` (90 s não derruba o envio no app),
   `src/shared/device/confirm.test.ts`, `src/features/register-catch/api/register.api.test.ts`
   (30 s → `save_timeout`) e `src/features/register-catch/model/save-error.test.ts`.
-- **PR / commit:** [PR #48](https://github.com/SchulzeEdi/fishingdex/pull/48) · commit `08174f3`
+- **PR / commit:** [PR #48](https://github.com/SchulzeEdi/fishingdex/pull/48) · commit `08174f3` ·
+  merge na main `346ab90` (2026-12-09)
 - **Corrigido em:** SPRINT-007
+- **Ainda aberto (débitos, não reabrem o bug):** DT-14, DT-15 e DT-17 (ver STATUS). O achado de
+  privacidade virou o BUG-002, resolvido no servidor no DEPLOY-001.
 
 ---
 **Gate para fechar:** teste que reproduzia o bug passa; origem registrada; STATUS atualizado.
