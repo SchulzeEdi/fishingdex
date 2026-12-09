@@ -12,6 +12,7 @@ import {
   SegmentedControl,
   radius,
   spacing,
+  textStyles,
   useTheme,
   type IconName,
 } from '@/shared/ui';
@@ -25,6 +26,9 @@ import {
 } from '../api/billing';
 import { proPriceLabels, resolveCurrency } from '../model/prices';
 import { PRO_BENEFITS } from '../model/pro-benefits';
+
+/** Check dos benefícios: 18 (ícone dentro de texto/botão, ver Icon). */
+const PERK_ICON_SIZE = 18;
 
 interface PaywallCardProps {
   icon: IconName;
@@ -186,7 +190,9 @@ export function PaywallCard({ icon, title, message, country }: PaywallCardProps)
       <View style={styles.perks}>
         {PRO_BENEFITS.map((k) => (
           <View key={k} style={styles.perk}>
-            <Icon name="check" size={18} color={colors.accentInk} />
+            <View style={styles.perkIcon}>
+              <Icon name="check" size={PERK_ICON_SIZE} color={colors.accentInk} />
+            </View>
             <AppText variant="label" style={styles.perkText}>
               {t(k)}
             </AppText>
@@ -285,7 +291,9 @@ const styles = StyleSheet.create({
   },
   message: { marginTop: spacing.xs, marginBottom: spacing.lg },
   perks: { gap: spacing.sm, marginBottom: spacing.lg },
-  perk: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  // Benefício longo quebra em 2 linhas (360 px): o check fica alinhado à 1ª linha, não ao meio.
+  perk: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  perkIcon: { marginTop: (textStyles.label.lineHeight - PERK_ICON_SIZE) / 2 },
   perkText: { flex: 1 },
   storeCta: { gap: spacing.sm },
   restore: { alignSelf: 'center', marginTop: spacing.xs },
