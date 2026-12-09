@@ -80,7 +80,7 @@ await a.sb.rpc('set_demo_plan', { p_plan: 'pro' });
 const feedB2 = await b.sb.rpc('get_feed');
 check(feedB2.data?.some((c) => c.user_id === a.uid && c.user_plan === 'pro'), 'Pro aparece no feed dos outros, com o plano');
 // O servidor pode ter capturas reais: olha só as das contas de teste.
-const rank = await b.sb.rpc('get_ranking', { p_period: 'all' });
+const rank = await b.sb.rpc('get_ranking', { p_period: 'all', p_limit: 100 });
 const ours = (rank.data ?? []).filter((r) => r.user_id === a.uid || r.user_id === b.uid);
 check(
   !rank.error && ours.length === 2 && ours[0].size_cm === 61 && ours[0].rank_position < ours[1].rank_position,
