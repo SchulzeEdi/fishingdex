@@ -63,19 +63,23 @@ PRD-V1-01). Nenhuma task nova.
 - DoD: build verde + CA-1..CA-6 com teste passando + PR merge na main (sem aplicar em produção)
 
 ### [T-13] Captura sem cota no servidor + anti-spam de 20 por dia
-- estado: todo
+- estado: doing
 - camada: DB
 - estimativa: P
 - depende_de: []
-- branch: feature/captura-sem-cota
-- decisões: D-16 · RF-2 · RNF-1
+- branch: feature/captura-sem-cota · PR: #54
+- decisões: D-16 · RF-2 · RNF-1 · CA-2 definido: **últimas 24 h em janela móvel** (não o dia do
+  servidor), pela data da captura, que é sempre a do servidor
 - criterios_de_aceite:
   - [ ] CA-1: Dado um usuário Free com 3 ou mais capturas no mês, quando registra outra, então o
     servidor aceita (sem `free_limit_reached`).
   - [ ] CA-2: Dado qualquer usuário (Free ou Pro) com 20 capturas nas últimas 24 h (ou no dia, a
     definir e documentar), quando registra a 21ª, então recebe `daily_limit_reached`.
-  - [ ] CA-3: `claim_ad_reward` continua existindo e responde sem erro (apps 1.0/1.1), sem efeito
-    sobre a cota; `month_ad_rewards` e `ad_rewards` ficam sem uso.
+  - [ ] CA-3: `claim_ad_reward` segue funcionando para os apps 11/16, que travam a cota no aparelho
+    (Free: grava em `ad_rewards`, até 3 por mês, um a cada 30 s; Pro: devolve 0 sem erro), sem efeito
+    na validação do servidor (`validate_catch` ignora `ad_rewards`); some do app na 1.2.0 (T-17).
+    *(Ajustado na revisão do PR #54: antes dizia "ad_rewards fica sem uso", o que fazia o vídeo dos
+    apps 11/16 prometer +1 sem entregar.)*
   - [ ] CA-4: As demais validações de `validate_catch` (tetos por espécie D-13, banido, foto)
     seguem iguais.
 - teste: SQL em `supabase/tests/10_captura_sem_cota.sql`.
