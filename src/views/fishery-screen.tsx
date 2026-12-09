@@ -17,7 +17,18 @@ import {
   type FisheryDetail,
 } from '@/entities/fishery';
 import { useProfile, useSessionStatus } from '@/entities/user';
-import { RankingRow } from '@/features/ranking';
+import {
+  DEFAULT_FISHERY_RANKING_PERIOD,
+  FISHERY_EMPTY_TITLE,
+  FISHERY_LEADER_LABEL,
+  FISHERY_RANKING_PERIODS,
+  RankingLeader,
+  RankingRow,
+  RankingRowSkeleton,
+  fisheryBoard,
+  hasFisheryRanking,
+  type RankingPeriod,
+} from '@/features/ranking';
 import { confirmAction } from '@/shared/device';
 import { formatDate, formatSize, useI18n } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
@@ -31,6 +42,7 @@ import {
   FilterChip,
   Photo,
   Screen,
+  SegmentedControl,
   Skeleton,
   radius,
   size,
@@ -42,6 +54,11 @@ import { BackButton } from './back-button';
 
 const SPECIES = new Map(SPECIES_SEED.map((s) => [s.id, s]));
 const PARTNERS_PAGE = 'https://fishingdex.app/parceiros.html';
+const PERIOD_LABEL = {
+  month: 'ranking.periodMonth',
+  year: 'ranking.periodYear',
+  all: 'ranking.periodAll',
+} as const satisfies Record<RankingPeriod, string>;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -66,53 +83,94 @@ function PriceRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Maiores peixes marcados no pesqueiro (Parceiro; dono/admin veem a prévia no Básico). */
+/**
+ * Ranking do pesqueiro (D-17): todo pesqueiro aprovado, Básico ou Parceiro, para quem entrou.
+ * Recortes mês (padrão), ano e sempre; o 1º do recorte em destaque e convite quando vazio.
+ */
 function FisheryRanking({ fishery, signedIn, myId }: { fishery: FisheryDetail; signedIn: boolean; myId?: string }) {
   const router = useRouter();
   const { t, locale } = useI18n();
-  const visible = fishery.status === 'approved' && (fishery.isPartner || fishery.isMine);
+  const [period, setPeriod] = useState<RankingPeriod>(DEFAULT_FISHERY_RANKING_PERIOD);
+  const visible = hasFisheryRanking(fishery);
   const ranking = useAsync(
-    () => fetchFisheryRanking(fishery.id),
-    `fishery-ranking:${fishery.id}:${myId ?? 'anon'}`,
+    () => fetchFisheryRanking(fishery.id, { period }).then((rows) => ({ period, rows })),
+    `fishery-ranking:${fishery.id}:${myId ?? 'anon'}:${period}`,
     signedIn && visible,
   );
   if (!visible) return null;
-  const rows = ranking.data ?? [];
+  const board = fisheryBoard({ signedIn, period, status: ranking.status, data: ranking.data });
+  const speciesOf = (id: string) => {
+    const s = SPECIES.get(id);
+    return s ? speciesName(s, locale) : id;
+  };
+  const openProfile = (userId: string) => () => router.push(`/u/${userId}`);
   return (
     <Section title={t('fishery.rankingTitle')}>
-      {!signedIn ? (
+      {board.kind === 'signIn' ? (
         <>
           <AppText variant="label" tone="textMuted">
             {t('fishery.rankingSignIn')}
           </AppText>
           <Button label={t('auth.signIn')} variant="secondary" onPress={() => router.push('/auth')} />
         </>
-      ) : rows.length === 0 ? (
-        <AppText variant="label" tone="textMuted">
-          {ranking.status === 'loading' ? t('register.fisheryLoading') : t('fishery.rankingEmpty')}
-        </AppText>
       ) : (
-        rows.map((r) => {
-          const s = SPECIES.get(r.speciesId);
-          return (
-            <RankingRow
-              key={r.catchId}
-              position={r.position}
-              name={r.userId === myId ? t('feed.you') : r.userName}
-              country={r.userCountry}
-              speciesName={s ? speciesName(s, locale) : r.speciesId}
-              sizeLabel={formatSize(locale, r.sizeCm)}
-              photoUri={r.photoUrl}
-              isMe={r.userId === myId}
+        <>
+          <SegmentedControl
+            accessibilityLabel={t('ranking.period')}
+            stretch
+            value={period}
+            onChange={setPeriod}
+            options={FISHERY_RANKING_PERIODS.map((p) => ({ value: p, label: t(PERIOD_LABEL[p]) }))}
+          />
+          {board.kind === 'loading' ? (
+            <View>
+              <RankingRowSkeleton />
+              <RankingRowSkeleton />
+              <RankingRowSkeleton />
+            </View>
+          ) : board.kind === 'error' ? (
+            <>
+              <AppText variant="label" tone="textMuted">
+                {t('error.loadRanking')}
+              </AppText>
+              <Button label={t('error.retry')} variant="secondary" onPress={ranking.refresh} />
+            </>
+          ) : board.kind === 'empty' ? (
+            <EmptyState
+              icon="trophy"
+              title={t(FISHERY_EMPTY_TITLE[board.period])}
+              message={t('fishery.rankingEmpty')}
+              actionLabel={t('catch.register')}
+              onAction={() => router.push('/register')}
             />
-          );
-        })
+          ) : (
+            <View>
+              <RankingLeader
+                label={t(FISHERY_LEADER_LABEL[board.period])}
+                name={board.leader.userId === myId ? t('feed.you') : board.leader.userName}
+                country={board.leader.userCountry}
+                speciesName={speciesOf(board.leader.speciesId)}
+                sizeLabel={formatSize(locale, board.leader.sizeCm)}
+                photoUri={board.leader.photoUrl}
+                onPress={openProfile(board.leader.userId)}
+              />
+              {board.others.map((r) => (
+                <RankingRow
+                  key={r.catchId}
+                  position={r.position}
+                  name={r.userId === myId ? t('feed.you') : r.userName}
+                  country={r.userCountry}
+                  speciesName={speciesOf(r.speciesId)}
+                  sizeLabel={formatSize(locale, r.sizeCm)}
+                  photoUri={r.photoUrl}
+                  isMe={r.userId === myId}
+                  onPress={openProfile(r.userId)}
+                />
+              ))}
+            </View>
+          )}
+        </>
       )}
-      {fishery.isMine && !fishery.isPartner ? (
-        <AppText variant="caption" tone="textMuted">
-          {t('fishery.rankingPreview')}
-        </AppText>
-      ) : null}
     </Section>
   );
 }

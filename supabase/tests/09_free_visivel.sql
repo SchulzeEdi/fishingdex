@@ -178,6 +178,8 @@ do $$ begin
 end $$;
 
 -- CA-5: contrato das colunas — tudo o que os apps 11/16 leem, na mesma ordem, e `user_plan` no fim
+-- (o T-18 acrescentou `p_period text default 'all'` no fim do get_fishery_ranking; a chamada
+-- antiga sem ele segue igual — ver 14_ranking_pesqueiro_periodo.sql)
 do $$ begin
   assert pg_get_function_result('public.get_feed(integer, timestamptz, boolean, uuid)'::regprocedure)
     = 'TABLE(catch_id uuid, user_id uuid, user_name text, user_country text, species_id text, '
@@ -188,10 +190,10 @@ do $$ begin
     = 'TABLE(rank_position bigint, catch_id uuid, user_id uuid, user_name text, user_country text, '
       'species_id text, size_cm real, photo_url text, caught_at timestamp with time zone, user_plan text)',
     'CA-5: colunas do get_ranking: ' || pg_get_function_result('public.get_ranking(text, text, text, integer)'::regprocedure);
-  assert pg_get_function_result('public.get_fishery_ranking(uuid, integer)'::regprocedure)
+  assert pg_get_function_result('public.get_fishery_ranking(uuid, integer, text)'::regprocedure)
     = 'TABLE(rank_position bigint, catch_id uuid, user_id uuid, user_name text, user_country text, '
       'species_id text, size_cm real, photo_url text, caught_at timestamp with time zone, user_plan text)',
-    'CA-5: colunas do get_fishery_ranking: ' || pg_get_function_result('public.get_fishery_ranking(uuid, integer)'::regprocedure);
+    'CA-5: colunas do get_fishery_ranking: ' || pg_get_function_result('public.get_fishery_ranking(uuid, integer, text)'::regprocedure);
   -- mesmos parâmetros (o app chama por nome) e mesmos grants: só usuário logado executa
   assert (select (proargnames)[1:4] from pg_proc
           where oid = 'public.get_feed(integer, timestamptz, boolean, uuid)'::regprocedure)
@@ -200,13 +202,13 @@ do $$ begin
           where oid = 'public.get_ranking(text, text, text, integer)'::regprocedure)
     = array['p_period', 'p_country', 'p_species', 'p_limit'], 'CA-5: parâmetros do get_ranking';
   assert (select (proargnames)[1:2] from pg_proc
-          where oid = 'public.get_fishery_ranking(uuid, integer)'::regprocedure)
+          where oid = 'public.get_fishery_ranking(uuid, integer, text)'::regprocedure)
     = array['p_id', 'p_limit'], 'CA-5: parâmetros do get_fishery_ranking';
   assert has_function_privilege('authenticated', 'public.get_feed(integer, timestamptz, boolean, uuid)', 'execute'),
     'CA-5: logado executa get_feed';
   assert has_function_privilege('authenticated', 'public.get_ranking(text, text, text, integer)', 'execute'),
     'CA-5: logado executa get_ranking';
-  assert has_function_privilege('authenticated', 'public.get_fishery_ranking(uuid, integer)', 'execute'),
+  assert has_function_privilege('authenticated', 'public.get_fishery_ranking(uuid, integer, text)', 'execute'),
     'CA-5: logado executa get_fishery_ranking';
   assert has_function_privilege('authenticated', 'public.get_public_profile(uuid)', 'execute'),
     'CA-5: logado executa get_public_profile';
@@ -214,7 +216,7 @@ do $$ begin
     'CA-5: anon não executa get_feed';
   assert not has_function_privilege('anon', 'public.get_ranking(text, text, text, integer)', 'execute'),
     'CA-5: anon não executa get_ranking';
-  assert not has_function_privilege('anon', 'public.get_fishery_ranking(uuid, integer)', 'execute'),
+  assert not has_function_privilege('anon', 'public.get_fishery_ranking(uuid, integer, text)', 'execute'),
     'CA-5: anon não executa get_fishery_ranking';
   assert not has_function_privilege('anon', 'public.get_public_profile(uuid)', 'execute'),
     'CA-5: anon não executa get_public_profile';

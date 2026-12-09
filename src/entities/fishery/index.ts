@@ -20,6 +20,7 @@ export {
   parseCoordinates,
   type Coordinates,
 } from './model/contact';
+export type { FisheryRankingPeriod } from './model/ranking-period';
 export { formatDistance, formatMoney, formatPlace } from './lib/format';
 export { directionsUrl, fisheryShareUrl, instagramUrl, whatsappUrl } from './lib/links';
 export {

@@ -189,7 +189,7 @@ const pt = {
   'partner.subscribeOnWeb':
     'Para virar Parceiro, entre em fishingdex.app pelo navegador com esta conta e abra Meu pesqueiro.',
   'partner.offer':
-    'Plano Parceiro: topo da busca, selo, preços, estrutura, mais fotos e ranking do pesqueiro.',
+    'Plano Parceiro: topo da busca, selo, preços, estrutura, mais fotos e espécies.',
   'partner.monthly': 'Assinar mensal',
   'partner.yearly': 'Assinar anual',
   'partner.activationNote':
@@ -310,9 +310,13 @@ const pt = {
   'fishery.close': 'Fechar',
   'fishery.rankingTitle': 'Maiores peixes do pesqueiro',
   'fishery.rankingSignIn': 'Entre para ver o ranking do pesqueiro.',
-  'fishery.rankingEmpty':
-    'Ninguém no ranking ainda. Registre uma captura com foto e marque este pesqueiro.',
-  'fishery.rankingPreview': 'Prévia: o ranking aparece para os pescadores no plano Parceiro.',
+  'fishery.rankingEmpty': 'Registre uma captura com foto e marque este pesqueiro para entrar.',
+  'fishery.rankingEmptyMonth': 'Ninguém no ranking do mês ainda',
+  'fishery.rankingEmptyYear': 'Ninguém no ranking do ano ainda',
+  'fishery.rankingEmptyAll': 'Ninguém no ranking ainda',
+  'fishery.leaderMonth': 'Maior do mês',
+  'fishery.leaderYear': 'Maior do ano',
+  'fishery.leaderAll': 'Recorde do pesqueiro',
   'fishery.report': 'Denunciar pesqueiro',
   'fishery.reportTitle': 'Denunciar este pesqueiro?',
   'fishery.reportMessage':
@@ -408,7 +412,8 @@ const pt = {
   'myFisheries.emptyTitle': 'Cadastre seu pesqueiro',
   'myFisheries.emptyMessage': 'É grátis. Pescadores da região encontram você e chamam no WhatsApp.',
   'myFisheries.howTitle': 'Como funciona',
-  'myFisheries.how1': 'Cadastro grátis: nome, tipo, local, WhatsApp e camping aparecem para todos.',
+  'myFisheries.how1':
+    'Cadastro grátis: nome, tipo, local, WhatsApp, camping e o ranking do mês aparecem para todos.',
   'myFisheries.how2': 'Todo cadastro passa por análise antes de aparecer na busca.',
   'myFisheries.how3':
     'O plano Parceiro coloca o pesqueiro no topo, com selo, fotos, preços, estrutura e espécies.',
@@ -678,7 +683,7 @@ const es: Messages = {
   'partner.subscribeOnWeb':
     'Para ser Socio, entra en fishingdex.app desde el navegador con esta cuenta y abre Mi pesquero.',
   'partner.offer':
-    'Plan Socio: arriba en la búsqueda, sello, precios, estructura, más fotos y ranking del pesquero.',
+    'Plan Socio: arriba en la búsqueda, sello, precios, estructura, más fotos y especies.',
   'partner.monthly': 'Suscribir mensual',
   'partner.yearly': 'Suscribir anual',
   'partner.activationNote':
@@ -799,10 +804,13 @@ const es: Messages = {
   'fishery.close': 'Cerrar',
   'fishery.rankingTitle': 'Los peces más grandes del pesquero',
   'fishery.rankingSignIn': 'Inicia sesión para ver el ranking del pesquero.',
-  'fishery.rankingEmpty':
-    'Todavía nadie en el ranking. Registra una captura con foto y marca este pesquero.',
-  'fishery.rankingPreview':
-    'Vista previa: el ranking se muestra a los pescadores con el plan Socio.',
+  'fishery.rankingEmpty': 'Registra una captura con foto y marca este pesquero para entrar.',
+  'fishery.rankingEmptyMonth': 'Nadie en el ranking del mes todavía',
+  'fishery.rankingEmptyYear': 'Nadie en el ranking del año todavía',
+  'fishery.rankingEmptyAll': 'Nadie en el ranking todavía',
+  'fishery.leaderMonth': 'El más grande del mes',
+  'fishery.leaderYear': 'El más grande del año',
+  'fishery.leaderAll': 'Récord del pesquero',
   'fishery.report': 'Denunciar pesquero',
   'fishery.reportTitle': '¿Denunciar este pesquero?',
   'fishery.reportMessage':
@@ -900,7 +908,7 @@ const es: Messages = {
     'Es gratis. Los pescadores de la zona te encuentran y te escriben por WhatsApp.',
   'myFisheries.howTitle': 'Cómo funciona',
   'myFisheries.how1':
-    'Registro gratis: nombre, tipo, ubicación, WhatsApp y camping se muestran a todos.',
+    'Registro gratis: nombre, tipo, ubicación, WhatsApp, camping y el ranking del mes se muestran a todos.',
   'myFisheries.how2': 'Cada registro pasa por revisión antes de aparecer en la búsqueda.',
   'myFisheries.how3':
     'El plan Socio pone el pesquero arriba, con sello, fotos, precios, servicios y especies.',
@@ -1165,7 +1173,7 @@ const en: Messages = {
   'partner.subscribeOnWeb':
     'To become a Partner, open fishingdex.app in a browser with this account and go to My fishing spot.',
   'partner.offer':
-    'Partner plan: top of search, badge, prices, amenities, more photos and the spot ranking.',
+    'Partner plan: top of search, badge, prices, amenities, more photos and species.',
   'partner.monthly': 'Subscribe monthly',
   'partner.yearly': 'Subscribe yearly',
   'partner.activationNote':
@@ -1286,8 +1294,13 @@ const en: Messages = {
   'fishery.close': 'Close',
   'fishery.rankingTitle': 'Biggest fish at this spot',
   'fishery.rankingSignIn': 'Sign in to see this spot’s ranking.',
-  'fishery.rankingEmpty': 'No one in the ranking yet. Log a catch with a photo and tag this spot.',
-  'fishery.rankingPreview': 'Preview: anglers see the ranking on the Partner plan.',
+  'fishery.rankingEmpty': 'Log a catch with a photo and tag this spot to get in.',
+  'fishery.rankingEmptyMonth': 'No one in this month’s ranking yet',
+  'fishery.rankingEmptyYear': 'No one in this year’s ranking yet',
+  'fishery.rankingEmptyAll': 'No one in the ranking yet',
+  'fishery.leaderMonth': 'Biggest this month',
+  'fishery.leaderYear': 'Biggest this year',
+  'fishery.leaderAll': 'Spot record',
   'fishery.report': 'Report fishing spot',
   'fishery.reportTitle': 'Report this fishing spot?',
   'fishery.reportMessage':
@@ -1383,7 +1396,7 @@ const en: Messages = {
   'myFisheries.emptyMessage': "It's free. Local anglers find you and message you on WhatsApp.",
   'myFisheries.howTitle': 'How it works',
   'myFisheries.how1':
-    'Free listing: name, type, location, WhatsApp and camping are shown to everyone.',
+    'Free listing: name, type, location, WhatsApp, camping and the monthly ranking are shown to everyone.',
   'myFisheries.how2': 'Every listing is reviewed before it shows up in search.',
   'myFisheries.how3':
     'The Partner plan puts your spot on top, with a badge, photos, prices, amenities and species.',
