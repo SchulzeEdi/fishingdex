@@ -8,7 +8,7 @@
 | Tier | USD | BRL | Limites/recursos |
 |---|---|---|---|
 | Free | $0 | R$0 | Registrar até **3 capturas/mês**, isolado: não vê feed/ranking e não é visto (D-9). Dex própria visível. |
-| Pescador Pro | **$6,99/mês** (ou $49,99/ano) | **R$19,90/mês** (ou R$149/ano) | Capturas ilimitadas, feed, ranking, seguir/curtir, histórico, estatísticas, mapa detalhado, Dex completa. |
+| Pescador Pro | **$6,99/mês** (ou $49,99/ano) | **R$19,90/mês** (ou R$149/ano) | ~~Capturas ilimitadas, feed, ranking~~ → **sem anúncios, estatísticas do pescador, mapa dos meus pontos e selo Pro** (CHG-017; o Free registra sem cota e aparece no feed/ranking). |
 | Pesqueiro Básico (B2B) | grátis | grátis | Cadastro moderado: nome, tipo, local, WhatsApp e camping aparecem na busca (CHG-006). |
 | Pesqueiro Parceiro (B2B) | **$29/mês** | **R$79/mês** | Topo da busca com selo, fotos, preços, estrutura, espécies ("Onde pescar") (CHG-006). |
 
