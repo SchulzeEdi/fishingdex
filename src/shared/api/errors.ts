@@ -19,6 +19,8 @@ export type AppErrorCode =
   | 'banned'
   | 'invalid_code'
   | 'same_password'
+  | 'photo_too_large'
+  | 'photo_unsupported'
   | 'network'
   | 'unknown';
 
@@ -48,6 +50,7 @@ interface ErrorLike {
   message?: unknown;
   code?: unknown;
   status?: unknown;
+  statusCode?: unknown;
   name?: unknown;
 }
 
@@ -92,6 +95,17 @@ export function toAppError(error: unknown): AppError {
     e.status === 429
   ) {
     return new AppError('rate_limited', message);
+  }
+  // Storage: arquivo acima do file_size_limit do bucket (413) ou tipo fora de allowed_mime_types.
+  const statusCode = String(e.statusCode ?? e.status ?? '');
+  if (
+    statusCode === '413' ||
+    /exceeded the maximum allowed size|payload too large/i.test(message)
+  ) {
+    return new AppError('photo_too_large', message);
+  }
+  if (statusCode === '415' || /mime type .* is not supported|invalid_mime_type/i.test(message)) {
+    return new AppError('photo_unsupported', message);
   }
   if (/network request failed|failed to fetch|fetch failed|network/i.test(message)) {
     return new AppError('network', message);

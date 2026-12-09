@@ -26,7 +26,9 @@
   "prds": [
     { "id": "PRD-V1-01", "title": "fishingdex MVP", "status": "aprovado", "artifact": "spec/prds/PRD-V1-01.md" }
   ],
-  "bugs": [],
+  "bugs": [
+    { "id": "BUG-001", "slug": "foto-site-nao-envia", "status": "em correcao", "severity": "alta", "origin": "SPRINT-007 / CHG-004", "reported": "2026-12-08", "artifact": "spec/bugs/BUG-001-foto-site-nao-envia.md" }
+  ],
   "deploys": [],
   "loadtests": [],
   "changes": [

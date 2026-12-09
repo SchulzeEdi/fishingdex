@@ -2,3 +2,4 @@
 // domínio, que rodam em Node.
 export { getDeviceLocation, type LocationResult } from './location';
 export { confirmAction } from './confirm';
+export { showAlert } from './alert';

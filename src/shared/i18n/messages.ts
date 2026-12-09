@@ -282,6 +282,9 @@ const pt = {
   'error.name_required': 'Informe seu nome',
   'error.rate_limited': 'Muitas tentativas. Espere um pouco e tente de novo.',
   'error.network': 'Sem conexão. Confira a internet.',
+  'error.photo_too_large': 'A foto é grande demais para enviar. Escolha outra.',
+  'error.photo_unsupported':
+    'Não deu para abrir esta foto neste navegador. Escolha outra (JPG ou PNG).',
   'error.unknown': 'Algo deu errado. Tente de novo.',
   'error.offlineTitle': 'Sem conexão',
   'error.retry': 'Tentar de novo',
@@ -766,6 +769,9 @@ const es: Messages = {
   'error.name_required': 'Indica tu nombre',
   'error.rate_limited': 'Demasiados intentos. Espera un poco e intenta de nuevo.',
   'error.network': 'Sin conexión. Revisa internet.',
+  'error.photo_too_large': 'La foto es demasiado grande para enviar. Elige otra.',
+  'error.photo_unsupported':
+    'No se pudo abrir esta foto en este navegador. Elige otra (JPG o PNG).',
   'error.unknown': 'Algo salió mal. Intenta de nuevo.',
   'error.offlineTitle': 'Sin conexión',
   'error.retry': 'Intentar de nuevo',
@@ -1248,6 +1254,9 @@ const en: Messages = {
   'error.name_required': 'Enter your name',
   'error.rate_limited': 'Too many attempts. Wait a bit and try again.',
   'error.network': 'No connection. Check your internet.',
+  'error.photo_too_large': 'This photo is too large to upload. Pick another one.',
+  'error.photo_unsupported':
+    "Couldn't open this photo in this browser. Pick another one (JPG or PNG).",
   'error.unknown': 'Something went wrong. Try again.',
   'error.offlineTitle': 'No connection',
   'error.retry': 'Try again',

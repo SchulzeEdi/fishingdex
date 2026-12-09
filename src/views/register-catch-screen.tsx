@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Animated, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
+import { Animated, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 
 import { catchesThisMonth, useMyCatches, type Catch } from '@/entities/catch';
 import {
@@ -32,8 +32,9 @@ import {
   canRegisterCatch,
   freeCatchLimit,
 } from '@/features/subscribe-pro';
-import { toAppError } from '@/shared/api';
-import { useI18n } from '@/shared/i18n';
+import { toAppError, type AppErrorCode } from '@/shared/api';
+import { showAlert } from '@/shared/device';
+import { useI18n, type Messages } from '@/shared/i18n';
 import { useAsync } from '@/shared/lib';
 import {
   AppText,
@@ -52,6 +53,15 @@ import {
 } from '@/shared/ui';
 
 type Saved = { entry: Catch; species: FishSpecies; unlocked: boolean };
+
+/** Mensagem do aviso quando salvar falha (no site o aviso é o alert() do navegador — BUG-001). */
+function saveErrorKey(code: AppErrorCode): keyof Messages {
+  if (code === 'banned') return 'register.banned';
+  if (code === 'network') return 'error.network';
+  if (code === 'photo_too_large') return 'error.photo_too_large';
+  if (code === 'photo_unsupported') return 'error.photo_unsupported';
+  return 'error.unknown';
+}
 
 /** Momento de desbloqueio: a foto da espécie ganha cor (CHG-009; respeita "reduzir movimento"). */
 function UnlockMoment({
@@ -272,7 +282,9 @@ export function RegisterCatchScreen({
   const choosePhoto = async (source: PhotoSource) => {
     const result = await pickCatchPhoto(source);
     if (result.status === 'ok') setPhotoUri(result.uri);
-    if (result.status === 'denied') Alert.alert(t('register.photoAdd'), t('register.photoDenied'));
+    if (result.status === 'denied') showAlert(t('register.photoAdd'), t('register.photoDenied'));
+    if (result.status === 'unsupported')
+      showAlert(t('register.photoAdd'), t('error.photo_unsupported'));
   };
 
   const save = async () => {
@@ -324,12 +336,12 @@ export function RegisterCatchScreen({
         });
       } else if (code === 'free_limit_reached') {
         setLimitReached(true);
-      } else if (code === 'banned') {
-        Alert.alert(t('catch.register'), t('register.banned'));
       } else {
-        Alert.alert(
-          t('error.offlineTitle'),
-          t(code === 'network' ? 'error.network' : 'error.unknown'),
+        showAlert(
+          code === 'network'
+            ? t('error.offlineTitle')
+            : t(editing ? 'catch.edit' : 'catch.register'),
+          t(saveErrorKey(code)),
         );
       }
     } finally {

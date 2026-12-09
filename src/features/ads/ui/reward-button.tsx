@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useRewardedAd } from 'react-native-google-mobile-ads';
 
+import { showAlert } from '@/shared/device';
 import { useI18n } from '@/shared/i18n';
 import { AppText, Button, spacing } from '@/shared/ui';
 
@@ -39,12 +40,12 @@ export function RewardButton({ earned, onGranted }: RewardButtonProps) {
       .then(({ outcome, total }) => {
         if (outcome === 'granted') {
           onGranted(total);
-          Alert.alert(t('ads.rewardTitle'), t('ads.rewardEarned'));
+          showAlert(t('ads.rewardTitle'), t('ads.rewardEarned'));
         } else {
-          Alert.alert(t('ads.rewardTitle'), t(outcome === 'limit' ? 'ads.rewardLimit' : 'ads.rewardTooSoon'));
+          showAlert(t('ads.rewardTitle'), t(outcome === 'limit' ? 'ads.rewardLimit' : 'ads.rewardTooSoon'));
         }
       })
-      .catch(() => Alert.alert(t('ads.rewardTitle'), t('error.unknown')))
+      .catch(() => showAlert(t('ads.rewardTitle'), t('error.unknown')))
       .finally(() => setClaiming(false));
   }, [earnedReward, onGranted, t]);
 

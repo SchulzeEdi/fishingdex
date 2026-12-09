@@ -84,7 +84,7 @@
 
 ## Bugs
 **Em aberto:**
-- BUG-NNN: <descricao> (origem: SPRINT-NNN / T-NN · severidade)
+- BUG-001: no site, salvar captura com foto real não envia e fica carregando (origem: SPRINT-007 / CHG-004 · alta) — `spec/bugs/BUG-001-foto-site-nao-envia.md`
 
 **Resolvidos:**
 - BUG-NNN: <descricao> (corrigido em SPRINT-NNN · fix/<slug>)
