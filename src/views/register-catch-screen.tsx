@@ -28,6 +28,7 @@ import {
 import { RewardButton, fetchMonthAdRewards, showsAds } from '@/features/ads';
 import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
 import { reloadMyCatches } from '@/features/session';
+import { ShareCatchButton } from '@/features/share-catch';
 import {
   PaywallCard,
   QuotaMeter,
@@ -54,7 +55,8 @@ import {
   useTheme,
 } from '@/shared/ui';
 
-type Saved = { entry: Catch; species: FishSpecies; unlocked: boolean };
+/** `fisheryName`: pesqueiro marcado no registro (vai para o card de compartilhar). */
+type Saved = { entry: Catch; species: FishSpecies; unlocked: boolean; fisheryName?: string };
 
 /** Momento de desbloqueio: a foto da espécie ganha cor (CHG-009; respeita "reduzir movimento"). */
 function UnlockMoment({
@@ -178,12 +180,19 @@ function UnlockMoment({
 
         <View style={styles.momentActions}>
           {saved.unlocked ? <Button label={t('unlock.viewDex')} block onPress={onDex} /> : null}
+          {/* T-19: um primário por tela — "Ver na coleção" no desbloqueio, senão "Compartilhar". */}
+          <ShareCatchButton
+            entry={saved.entry}
+            speciesName={name}
+            anglerName={profile?.name}
+            fisheryName={saved.fisheryName}
+            variant={saved.unlocked ? 'secondary' : 'primary'}
+          />
           <Button
             label={t('unlock.continue')}
-            variant={saved.unlocked ? 'ghost' : 'primary'}
-            block={!saved.unlocked}
+            variant="ghost"
             onPress={onDone}
-            style={saved.unlocked ? styles.centerSelf : undefined}
+            style={styles.centerSelf}
           />
         </View>
       </View>
@@ -312,7 +321,7 @@ export function RegisterCatchScreen({
         place: place.trim() || undefined,
         fisheryId: isPrivate ? undefined : fishery?.id,
       });
-      setSaved({ entry, species, unlocked });
+      setSaved({ entry, species, unlocked, fisheryName: isPrivate ? undefined : fishery?.name });
     } catch (e) {
       // O servidor é a autoridade: mesmas regras da tela, mais a cota do mês.
       const code = toAppError(e).code;

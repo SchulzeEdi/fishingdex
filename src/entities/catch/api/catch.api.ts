@@ -13,10 +13,11 @@ interface CatchRow {
   photo_url: string | null;
   bait: string | null;
   place: string | null;
+  fishery_id: string | null;
 }
 
 const CATCH_COLUMNS =
-  'id, user_id, species_id, size_cm, weight_kg, caught_at, is_private, photo_url, bait, place';
+  'id, user_id, species_id, size_cm, weight_kg, caught_at, is_private, photo_url, bait, place, fishery_id';
 
 export function toCatch(row: CatchRow): Catch {
   return {
@@ -30,6 +31,7 @@ export function toCatch(row: CatchRow): Catch {
     photoUrl: row.photo_url,
     bait: row.bait ?? undefined,
     place: row.place ?? undefined,
+    fisheryId: row.fishery_id ?? undefined,
   };
 }
 

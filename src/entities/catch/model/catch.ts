@@ -16,6 +16,8 @@ export interface Catch {
   bait?: string;
   /** Nome do local (nunca exibido se privado). */
   place?: string;
+  /** Pesqueiro marcado (ranking do local). O servidor tira de captura com local privado. */
+  fisheryId?: string;
 }
 
 /** Captura de outro pescador como aparece no feed/ranking. */
