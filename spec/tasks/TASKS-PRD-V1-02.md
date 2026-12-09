@@ -67,7 +67,7 @@ PRD-V1-01). Nenhuma task nova.
 - camada: DB
 - estimativa: P
 - depende_de: []
-- branch: feature/captura-sem-cota
+- branch: feature/captura-sem-cota · PR: #54
 - decisões: D-16 · RF-2 · RNF-1 · CA-2 definido: **últimas 24 h em janela móvel** (não o dia do
   servidor), pela data da captura, que é sempre a do servidor
 - criterios_de_aceite:
