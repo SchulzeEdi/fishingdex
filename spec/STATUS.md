@@ -2,7 +2,7 @@
 
 > **Fonte da verdade** do estado atual, do comeco ao fim do projeto.
 > Toda skill atualiza este arquivo ao concluir (ver `reference/documentation-standards.md`).
-> Fase atual: loop de entrega (SPRINT-008) · Ultima atualizacao: 2026-12-09
+> Fase atual: loop de entrega (SPRINT-008) · Ultima atualizacao: 2026-12-18
 
 <!-- AUTO:START — gerado por scripts/render-status.mjs; nao editar a mao -->
 **Fase atual:** loop · **Proximo:** rode sdd-sprint / sdd-implement
@@ -22,9 +22,9 @@
 <!-- AUTO:END -->
 
 ## Resumo executivo
-- **Fase atual:** loop de entrega — SPRINT-008 (tração, PRD-V1-02). **Fase A em produção** desde 2026-12-09 ([DEPLOY-001](deploys/DEPLOY-001-release-fase-a.md), main `507b566`): Free visível no feed/rankings/perfil e sem cota (anti-spam 20 em 24 h), painel de tração no servidor, Termos/Privacidade novos, limpeza do EXIF das fotos no servidor (ADR-0011). Fase B (T-17..T-24) mergeada na main, aguardando o app 1.2.0.
-- **Proximo passo:** fechar T-28 (local opcional + vara/molinete/linha) e T-25 (landing/ficha/notas) → build 1.2.0 (T-26: `npx expo install --fix`, APK preview no emulador com o roteiro nativo do T-19, AAB) → envio à Play → **dia 0 da meta** de 60 dias (T-27). Seguem pendentes antes de escalar: Play Billing via RevenueCat (DT-07) e SMTP próprio (DT-09).
-- **Online:** Supabase `fishingdex` (`mfikwhzvkwdthfraghad`, sa-east-1) — Auth, Postgres com RLS, Storage (EXIF limpo por gatilho → Edge Function `strip-exif`). Ver ADR-0008 e ADR-0011. Login com Google com a marca "fishingdex" verificada e publicada no Google Auth Platform (2026-12-09).
+- **Fase atual:** loop de entrega — SPRINT-008 (tração, PRD-V1-02). **Fase A em produção** desde 2026-12-09 ([DEPLOY-001](deploys/DEPLOY-001-release-fase-a.md), main `507b566`): Free visível no feed/rankings/perfil e sem cota (anti-spam 20 em 24 h), painel de tração no servidor, Termos/Privacidade novos, limpeza do EXIF das fotos no servidor (ADR-0011). Fase B (T-17..T-24) e T-25/T-28 mergeadas na main; AAB 1.2.0 (versionCode 17, EAS `0285d403`) gerado em 2026-12-09.
+- **Proximo passo:** confirmar o envio do AAB 1.2.0 à Play (T-26) → **dia 0 da meta** de 60 dias (T-27). Antes: refazer o projeto e o token do SonarCloud (DT-16) e decidir o Supabase Pro (DT-27). Seguem pendentes antes de escalar: Play Billing via RevenueCat (DT-07) e SMTP próprio (DT-09).
+- **Online:** Supabase `fishingdex` (`mfikwhzvkwdthfraghad`, sa-east-1) — Auth, Postgres com RLS, Storage (EXIF limpo por gatilho → Edge Function `strip-exif`). Ver ADR-0008 e ADR-0011. Login com Google com a marca "fishingdex" verificada e publicada no Google Auth Platform (2026-12-09). **Plano Free:** pausou por inatividade e derrubou app e site até 2026-12-18 ([BUG-003](bugs/BUG-003-supabase-pausado.md)); reativado e com keep-alive diário (`.github/workflows/keepalive.yml`, runbook em `docs/release/supabase-pausa.md`).
 - **Catálogo:** 113 espécies esportivas (BR 81 · AR 39 · US 65), doce e salgada.
 - **Saude da doc:** ok
 - **Arquitetura:** Feature-Sliced Design (FSD) — ver `docs/architecture/feature-sliced-design.md` e `CLAUDE.md` (override do default Modular Monolith do harness).
@@ -49,8 +49,8 @@
 ## Sprint atual
 - **SPRINT-008 (tracao)** — PRD-V1-02 / CHG-017: Free visível e sem cota (Fase A, banco + Termos), app 1.2.0 com ranking do mês em todo pesqueiro, compartilhar captura e Pro com estatísticas/mapa/selo (Fase B). Tasks T-12..T-26 + T-28. Ver `spec/sprints/SPRINT-008-tracao.md` · retro parcial `spec/sprints/RETRO-008-tracao.md`.
   - **done (2026-12-09):** T-12 (PR #51 + #57) · T-13 (#54) · T-14 (#52) · T-15 (#50) · **T-16 (DEPLOY-001)** · T-17 (#60) · T-18 (#58) · T-19 (#62; roteiro nativo CA-1/CA-4 no APK preview da 1.2.0) · T-20 (#56) · T-21 (#55) · T-22 (#63) · T-23 (#53) · T-24 (#59)
-  - **doing:** T-25 (`docs/landing-tracao`) · T-28 (`feature/local-e-equipamento`, D-28)
-  - **todo:** T-26 (release 1.2.0; depende de T-25 e T-28) · T-27 (60 dias, fora da sprint)
+  - **done (2026-12-09, depois):** T-25 (#66) · T-28 (#67, D-28) · T-26 em parte (#68: versão 1.2.0 + `expo install --fix`; AAB versionCode 17 gerado no EAS)
+  - **a confirmar:** envio do AAB 1.2.0 à Play (fecha a T-26) · T-27 (60 dias, fora da sprint) começa no envio
 - **SPRINT-007 (online-supabase)** — contas reais, regras no banco (RLS/triggers/RPC), feed e ranking entre usuários, exclusão de conta, denúncia, termos, preferências de idioma/moeda. Ver `spec/sprints/SPRINT-007-online-supabase.md`.
 - **SPRINT-006 (ui-design-system-android)** — design system v2 em todas as telas, fluxos do MVP no app com dados locais, Expo SDK 58 (targetSdk 36) e Android pronto para a Play (EAS apk/aab, ícones, ficha da loja, política de privacidade). Ver `spec/sprints/SPRINT-006-ui-design-system-android.md`.
 
@@ -59,7 +59,7 @@
 - **Testes:** `npm test` (unidade/domínio) e `npm run test:integration` (contra o DB). ~33 unidade + 22 integração.
 - **Features:** auth local (bcrypt+JWT) · registrar captura + desbloqueio Dex + anti-cheat · ranking + denúncia · feed/seguir/curtir · pesqueiros por raio (PostGIS) · gating Free/Pro + assinatura.
 - **Supabase (produção):** regras em `supabase/migrations/` (última aplicada: `20261212120900`, DEPLOY-001) com testes SQL em `supabase/tests/` (00–16); Edge Functions `revenuecat-webhook`, `stripe-webhook`, `sync-subscription` e `strip-exif`.
-- **CI:** gates + job `integration` (serviço PostGIS) + SonarCloud — o job `security` (SonarCloud) responde 403 desde o PR #45 (DT-16).
+- **CI:** gates + job `integration` (serviço PostGIS) + SonarCloud — o job `security` (SonarCloud) responde 403 desde o PR #45 (DT-16). Workflow `keepalive` diário: mantém o Supabase acordado e avisa por e-mail se ele ou o site caírem (BUG-003).
 
 ## Historico de sprints
 | Sprint | Retro | Resultado | Debitos gerados |
@@ -71,7 +71,7 @@
 | SPRINT-005 (app-shell) | RETRO-005 | ✅ abas + telas (Feed/Ranking/Dex/Perfil) | DT-06 |
 | SPRINT-006 (ui-design-system-android) | RETRO-006 (parcial) | ✅ UI v2 + fluxos + Android/EAS (PR #16) | DT-07, DT-08 |
 | SPRINT-007 (online-supabase) | RETRO-007 (parcial) | 🔄 ativa: Supabase + login + social real (BUG-001 resolvido no PR #48; fechamento a decidir) | DT-09, DT-10, DT-11, DT-14..DT-17 |
-| SPRINT-008 (tracao) | RETRO-008 (parcial) | 🔄 ativa: Fase A em produção (DEPLOY-001); T-12..T-24 done; faltam T-25, T-28, T-26 | DT-18..DT-24 |
+| SPRINT-008 (tracao) | RETRO-008 (parcial) | 🔄 ativa: Fase A em produção (DEPLOY-001); T-12..T-25 e T-28 done; T-26 com AAB gerado, falta confirmar o envio à Play; BUG-003 (PR #70) | DT-18..DT-24, DT-27, DT-28 |
 
 ## Indice de decisoes (ADRs + D-N)
 > Toda decisao de arquitetura vira ADR e aparece aqui. Decisoes de produto (D-N) do PRD entram quando relevantes.
@@ -122,6 +122,7 @@
 **Em aberto:** nenhum.
 
 **Resolvidos:**
+- BUG-003: Supabase (plano Free) pausado por inatividade derrubou app e site inteiros (origem: SPRINT-007 / CHG-004 / ADR-0008 · crítica) → **resolvido em 2026-12-18**: projeto reativado pela Management API e keep-alive diário no GitHub Actions (PR #70); decisão do plano Pro no DT-27 — `spec/bugs/BUG-003-supabase-pausado.md`
 - BUG-002: fotos no bucket público podiam levar o GPS do EXIF — fotos antigas do site e todas do app Android (origem: SPRINT-007 / CHG-004 · alta) → **resolvido no servidor** em SPRINT-008 (fix/exif-gps-servidor PR #61 + fix/foto-privada-cdn PR #64, ADR-0011, em produção pelo DEPLOY-001 em 2026-12-09). Próximo passo: limpeza no aparelho no app 1.2.0 (DT-20) e retentativa no servidor (DT-19) — `spec/bugs/BUG-002-exif-gps-foto-publica.md`
 - BUG-001: no site, salvar captura com foto real não envia e fica carregando (corrigido em SPRINT-007 · fix/foto-site-nao-envia · PR #48, mergeado em 2026-12-09) — `spec/bugs/BUG-001-foto-site-nao-envia.md`
 
@@ -143,7 +144,7 @@
 | DT-13 | ✅ Ranking por pesqueiro (captura marcada no pesqueiro) — feito no CHG-007 | CHG-006 | — |
 | DT-14 | Timeout libera o botão mas não cancela a requisição; idempotência da captura com id gerado no cliente (23505/409 como sucesso) | BUG-001 / PR #48 | media |
 | DT-15 | `editCatch` sem timeout no update (no erro ele apaga a foto nova; com timeout poderia apagar a de um update que gravou) | BUG-001 / PR #48 | baixa |
-| DT-16 | SonarCloud responde 403 (SONAR_TOKEN/permissão): job `security` vermelho e `deploy` do CI pulado desde o PR #45 — **segue aberto** (confirmado na SPRINT-008) | CI / PR #45 | alta |
+| DT-16 | SonarCloud responde 403: job `security` vermelho e `deploy` do CI pulado desde o PR #45. Em 2026-12-18: `SONAR_TOKEN` inválido e o projeto não existe mais na organização `schulzeedi`; actions do CI atualizadas (scan v9, Node 24) no BUG-003. **Falta o dono** refazer projeto + token (`docs/ci/sonarcloud-setup.md`, seção 403) | CI / PR #45 | alta |
 | DT-17 | Erros de salvar (unknown, timeouts, photo_*) não vão para o Sentry | BUG-001 / PR #48 | media |
 | DT-18 | Atualizar Zod para ^4.6.7 (alerta do `npm audit`); hoje só valida a resposta da própria RPC | SPRINT-008 | baixa |
 | DT-19 | EXIF: retentativa da limpeza no servidor (o `pg_net` não repete) — pg_cron horário ou `strip-exif-existing.mjs --since` depois de cada release | BUG-002 / DEPLOY-001 | media |
@@ -152,6 +153,8 @@
 | DT-22 | `spec/monetization.md` (linha do Free: "3 capturas/mês, isolado") e `docs/release/admob-setup.md` (diz que o Free não aparece no feed) desatualizados frente ao CHG-017 | CHG-017 / SPRINT-008 | media |
 | DT-23 | `npx expo install --fix` antes do build 1.2.0 (react-native 0.88.1 vs 0.88.2 e outros desalinhados) | SPRINT-008 / T-26 | alta |
 | DT-24 | `log_catch_share` recusa captura privada alheia que o feed mostra — decidir antes de levar o botão de compartilhar para capturas alheias | T-14 / T-19 | baixa |
+| DT-27 | Supabase no plano Free pausa por inatividade (BUG-003): o keep-alive evita a pausa, mas sem backup diário nem SLA. Decidir o Pro (US$ 25/mês) antes de haver assinantes | BUG-003 | alta |
+| DT-28 | `www.fishingdex.app` aponta para a Vercel mas não está no projeto: o navegador mostra erro de certificado. Adicionar o domínio no projeto `fishingdex` redirecionando para `fishingdex.app` | BUG-003 (verificação) | media |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |
