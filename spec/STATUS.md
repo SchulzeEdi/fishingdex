@@ -59,7 +59,7 @@
 - **Testes:** `npm test` (unidade/domínio) e `npm run test:integration` (contra o DB). ~33 unidade + 22 integração.
 - **Features:** auth local (bcrypt+JWT) · registrar captura + desbloqueio Dex + anti-cheat · ranking + denúncia · feed/seguir/curtir · pesqueiros por raio (PostGIS) · gating Free/Pro + assinatura.
 - **Supabase (produção):** regras em `supabase/migrations/` (última aplicada: `20261212120900`, DEPLOY-001) com testes SQL em `supabase/tests/` (00–16); Edge Functions `revenuecat-webhook`, `stripe-webhook`, `sync-subscription` e `strip-exif`.
-- **CI:** gates (com `npm audit` informativo) + job `integration` (serviço PostGIS); SonarCloud removido no CHG-018 (ADR-0012). Workflow `keepalive` diário: mantém o Supabase acordado e avisa por e-mail se ele ou o site caírem (BUG-003).
+- **CI:** gates (com scan de segredos, que reprova o PR, e `npm audit` informativo) + job `integration` (serviço PostGIS); SonarCloud removido no CHG-018 (ADR-0012). Workflow `keepalive` diário: mantém o Supabase acordado e avisa por e-mail se ele ou o site caírem (BUG-003).
 
 ## Historico de sprints
 | Sprint | Retro | Resultado | Debitos gerados |
