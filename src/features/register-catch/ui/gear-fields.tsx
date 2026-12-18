@@ -50,6 +50,7 @@ export function GearFields({ value, onChange, errors = {} }: GearFieldsProps) {
             onChangeText={(text) => onChange(field, text)}
             placeholder={t(PLACEHOLDER[field])}
             maxLength={GEAR_MAX_LENGTH}
+            autoComplete="off"
             error={error ? t(error.key, error.params) : undefined}
           />
         );

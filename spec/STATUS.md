@@ -123,6 +123,7 @@
 **Em aberto:** nenhum.
 
 **Resolvidos:**
+- BUG-004: preenchimento automático do Android punha o nome da conta na vara e no molinete do registro (origem: SPRINT-008 / T-28 · baixa) → corrigido no código em 2026-12-18 (`autoComplete="off"` nos campos de equipamento); entra no próximo build do app — `spec/bugs/BUG-004-autofill-equipamento.md`
 - BUG-003: Supabase (plano Free) pausado por inatividade derrubou app e site inteiros (origem: SPRINT-007 / CHG-004 / ADR-0008 · crítica) → **resolvido em 2026-12-18**: projeto reativado pela Management API e keep-alive diário no GitHub Actions (PR #70); decisão do plano Pro no DT-27 — `spec/bugs/BUG-003-supabase-pausado.md`
 - BUG-002: fotos no bucket público podiam levar o GPS do EXIF — fotos antigas do site e todas do app Android (origem: SPRINT-007 / CHG-004 · alta) → **resolvido no servidor** em SPRINT-008 (fix/exif-gps-servidor PR #61 + fix/foto-privada-cdn PR #64, ADR-0011, em produção pelo DEPLOY-001 em 2026-12-09). Próximo passo: limpeza no aparelho no app 1.2.0 (DT-20) e retentativa no servidor (DT-19) — `spec/bugs/BUG-002-exif-gps-foto-publica.md`
 - BUG-001: no site, salvar captura com foto real não envia e fica carregando (corrigido em SPRINT-007 · fix/foto-site-nao-envia · PR #48, mergeado em 2026-12-09) — `spec/bugs/BUG-001-foto-site-nao-envia.md`
