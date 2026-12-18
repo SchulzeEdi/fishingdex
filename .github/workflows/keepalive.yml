@@ -1,0 +1,45 @@
+# Keep-alive do Supabase + alarme de queda (BUG-003).
+# O plano Free do Supabase pausa o projeto depois de ~7 dias sem atividade, e com ele pausado o app
+# e o site param de vez (login, feed, ranking, fotos). Uma leitura leve por dia conta como
+# atividade. Se a leitura ou o site falharem, o run fica vermelho e o GitHub avisa o dono por
+# e-mail. Como reativar um projeto pausado: docs/release/supabase-pausa.md.
+name: keepalive
+
+on:
+  schedule:
+    - cron: '17 11 * * *' # todo dia, 08:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # A URL e a chave publicável do Supabase saem do eas.json (são públicas: vão no app e no site).
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: eas.json
+          sparse-checkout-cone-mode: false
+      - name: Supabase — lê o catálogo de espécies (conta como atividade)
+        run: |
+          url=$(jq -r '.build.production.env.EXPO_PUBLIC_SUPABASE_URL' eas.json)
+          key=$(jq -r '.build.production.env.EXPO_PUBLIC_SUPABASE_KEY' eas.json)
+          code=$(curl -s -o body.json -w '%{http_code}' --retry 3 --retry-delay 20 --retry-all-errors \
+            --max-time 30 "$url/rest/v1/fish_species?select=id&limit=1" -H "apikey: $key" || true)
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase não respondeu (HTTP $code) — projeto pausado? Ver docs/release/supabase-pausa.md"
+            exit 1
+          fi
+      - name: Site — fishingdex.app no ar
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 --retry-all-errors \
+            --max-time 30 -L https://fishingdex.app || true)
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::fishingdex.app respondeu HTTP $code"
+            exit 1
+          fi

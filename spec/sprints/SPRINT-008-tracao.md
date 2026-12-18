@@ -8,6 +8,9 @@
 - **Situação em 2026-12-09:** Fase A em produção ([DEPLOY-001](../deploys/DEPLOY-001-release-fase-a.md),
   main `507b566`); T-12..T-24 mergeadas; faltam T-25 e T-28 (em andamento) e a T-26 (build 1.2.0).
   Retro parcial: [RETRO-008](RETRO-008-tracao.md).
+- **Situação em 2026-12-18:** T-25 (#66) e T-28 (#67) mergeadas; T-26 com a versão 1.2.0 na main
+  (#68) e o AAB versionCode 17 gerado no EAS (`0285d403`) — falta confirmar o envio à Play. Entre
+  uma data e outra o Supabase Free pausou por inatividade e derrubou app e site (BUG-003, resolvido).
 
 ## Tasks incluídas
 | Task | Camada | Branch | Estado |
@@ -25,25 +28,25 @@
 | T-22 Selo Pro no feed/ranking/perfil | Front | feature/selo-pro | done · PR #63 |
 | T-23 Tela /pro com os 4 benefícios | Front | feature/pro-novo-valor | done · PR #53 |
 | T-24 Tela do painel de tração (admin) | Front | feature/painel-tracao | done · PR #59 |
-| T-25 Landing, ficha da Play e notas da 1.2.0 | Site | docs/landing-tracao | doing |
-| T-28 Localização opcional + vara/molinete/linha (D-28) | Full | feature/local-e-equipamento | doing |
-| T-26 Release do app 1.2.0 | Ops | chore/release-1-2-0 | todo |
+| T-25 Landing, ficha da Play e notas da 1.2.0 | Site | docs/landing-tracao | done · PR #66 |
+| T-28 Localização opcional + vara/molinete/linha (D-28) | Full | feature/local-e-equipamento | done · PR #67 |
+| T-26 Release do app 1.2.0 | Ops | chore/release-1-2-0 | doing · PR #68 + AAB vc17 (EAS `0285d403`); envio à Play a confirmar |
 
 T-27 (60 dias de operação) começa quando a T-26 fechar e fica fora desta sprint.
 
-Fora das tasks, também nesta sprint: BUG-001 (PR #48), BUG-002 (PR #61 + #64, ADR-0011) e o
+Fora das tasks, também nesta sprint: BUG-001 (PR #48), BUG-002 (PR #61 + #64, ADR-0011), BUG-003 (fix/supabase-pausado) e o
 plano do PRD-V1-02 (PR #49).
 
 ## Ondas de execução
 1. **Onda 1 (paralelo):** T-12, T-13, T-14, T-15, T-20, T-21, T-23 — sem dependências entre si. ✅
 2. **Onda 2:** T-17 (após T-13), T-18 e T-22 (após T-12), T-19 e T-24 (após T-14), T-25 (após T-23).
-   ✅ menos a T-25 (em andamento).
-3. **Acréscimo (D-28):** T-28 (após T-20 e T-21) — em andamento.
+   ✅
+3. **Acréscimo (D-28):** T-28 (após T-20 e T-21) ✅
 4. **Releases:** T-16 assim que a onda 1 de banco/site estiver na main (**aplicar em produção só com
    aprovação do fundador**) ✅ DEPLOY-001; T-26 depois da T-25 e da T-28.
 
 ## Critério de "sprint pronta"
-- [ ] T-12..T-26 e T-28 `done` (ou repactuadas com motivo) — faltam T-25, T-26 e T-28
+- [ ] T-12..T-26 e T-28 `done` (ou repactuadas com motivo) — falta só o envio da T-26 à Play
 - [ ] Tudo mergeado na `main` via PR, com review (`sdd-reviewer`) antes de cada merge — PRs #48..#64
   mergeados via PR; conferir o registro de review de cada um ao fechar a sprint
 - [x] Fase A aplicada em produção e Termos/Privacidade no ar no mesmo dia (DEPLOY-001, 2026-12-09)
