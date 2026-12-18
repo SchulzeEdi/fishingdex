@@ -1,6 +1,6 @@
 # ADR-0006: CI/CD — GitHub Actions + SonarCloud + Vercel/EAS
 
-- **Status:** aceito
+- **Status:** substituído pelo ADR-0012 (CHG-018, 2026-12-18) — SonarCloud e o job `deploy` saíram do CI
 - **Data:** 2026-09-20
 
 ## Contexto

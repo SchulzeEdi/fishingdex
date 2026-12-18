@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Scan de seguranca: segredos hardcoded (fatal) + deps com CVE (npm audit).
-# Segredo encontrado => sai !=0 (nunca pode ir pro repo). npm audit => advisory (nao bloqueia; gate de codigo = SonarCloud no CI).
+# Segredo encontrado => sai !=0 (nunca pode ir pro repo). npm audit => advisory (nao bloqueia; o CI repete como aviso no job gates).
 set -uo pipefail
 fail=0
 
@@ -21,7 +21,7 @@ fi
 if [ -f package.json ]; then
   echo "» npm audit (advisory — high/critical avisam, nao bloqueiam)"
   npm audit --audit-level=high || echo "  ⚠ deps com CVE high (revisar; costuma ser tooling de build)"
-  npm audit --audit-level=critical >/dev/null 2>&1 || echo "  ⚠ deps com CVE CRITICO (advisory; NAO bloqueia — ver SonarCloud/CI)"
+  npm audit --audit-level=critical >/dev/null 2>&1 || echo "  ⚠ deps com CVE CRITICO (advisory; NAO bloqueia — o CI mostra o mesmo aviso)"
 fi
 
 [ "$fail" -eq 0 ] && echo "SECURITY OK ✓" || echo "SECURITY: achados ✗"

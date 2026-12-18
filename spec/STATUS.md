@@ -15,7 +15,7 @@
 | Bugs em aberto | 0 |
 | Deploys | 1 |
 | Load tests | 0 |
-| Emendas (CHG) | 17 |
+| Emendas (CHG) | 18 |
 | Logbook — interacoes | 2 |
 | Logbook — custo USD | 0 |
 | Logbook — tempo (min) | 55 |
@@ -23,7 +23,7 @@
 
 ## Resumo executivo
 - **Fase atual:** loop de entrega — SPRINT-008 (tração, PRD-V1-02). **Fase A em produção** desde 2026-12-09 ([DEPLOY-001](deploys/DEPLOY-001-release-fase-a.md), main `507b566`): Free visível no feed/rankings/perfil e sem cota (anti-spam 20 em 24 h), painel de tração no servidor, Termos/Privacidade novos, limpeza do EXIF das fotos no servidor (ADR-0011). Fase B (T-17..T-24) e T-25/T-28 mergeadas na main; AAB 1.2.0 (versionCode 17, EAS `0285d403`) gerado em 2026-12-09.
-- **Proximo passo:** confirmar o envio do AAB 1.2.0 à Play (T-26) → **dia 0 da meta** de 60 dias (T-27). Antes: refazer o projeto e o token do SonarCloud (DT-16) e decidir o Supabase Pro (DT-27). Seguem pendentes antes de escalar: Play Billing via RevenueCat (DT-07) e SMTP próprio (DT-09).
+- **Proximo passo:** confirmar o envio do AAB 1.2.0 à Play (T-26) → **dia 0 da meta** de 60 dias (T-27). Antes: decidir o Supabase Pro (DT-27). Seguem pendentes antes de escalar: Play Billing via RevenueCat (DT-07) e SMTP próprio (DT-09).
 - **Online:** Supabase `fishingdex` (`mfikwhzvkwdthfraghad`, sa-east-1) — Auth, Postgres com RLS, Storage (EXIF limpo por gatilho → Edge Function `strip-exif`). Ver ADR-0008 e ADR-0011. Login com Google com a marca "fishingdex" verificada e publicada no Google Auth Platform (2026-12-09). **Plano Free:** pausou por inatividade e derrubou app e site até 2026-12-18 ([BUG-003](bugs/BUG-003-supabase-pausado.md)); reativado e com keep-alive diário (`.github/workflows/keepalive.yml`, runbook em `docs/release/supabase-pausa.md`).
 - **Catálogo:** 113 espécies esportivas (BR 81 · AR 39 · US 65), doce e salgada.
 - **Saude da doc:** ok
@@ -38,7 +38,7 @@
 - **Fase 4 — Architect:** ✅ aprovada. App Expo + backend Vercel + Supabase, FSD, B2C (nao multi-tenant). 7 ADRs. Artefato: `spec/architecture.md`.
 - **Fase 5 — Monetize:** ✅ aprovada. Tiers USD/BRL; RevenueCat/IAP p/ Pro + Stripe (USD e BRL/Pix) p/ listagem; camada `PaymentProvider`. Artefato: `spec/monetization.md`.
 - **Fase 6 — Tasks:** ✅ aprovada. PRD quebrado em T-01..T-11 (M0 fundação, M1 MVP pagável, M2 publicação). Artefato: `spec/tasks/TASKS-PRD-V1-01.md`.
-- **Infra do trabalho:** repo GitHub + pipeline GitHub Actions (gates) + SonarCloud (scanner) verdes; deploy Vercel não-bloqueante (pendência: escopo do token — ver `docs/ci/sonarcloud-setup.md`).
+- **Infra do trabalho:** repo GitHub + pipeline GitHub Actions (gates + integração com o banco) verdes; o site é publicado pela integração Git da Vercel. O SonarCloud e o job `deploy` do CI saíram no CHG-018 (ADR-0012) — ver `docs/ci/pipeline.md`.
 
 ## PRDs
 | PRD | Titulo | Status |
@@ -59,7 +59,7 @@
 - **Testes:** `npm test` (unidade/domínio) e `npm run test:integration` (contra o DB). ~33 unidade + 22 integração.
 - **Features:** auth local (bcrypt+JWT) · registrar captura + desbloqueio Dex + anti-cheat · ranking + denúncia · feed/seguir/curtir · pesqueiros por raio (PostGIS) · gating Free/Pro + assinatura.
 - **Supabase (produção):** regras em `supabase/migrations/` (última aplicada: `20261212120900`, DEPLOY-001) com testes SQL em `supabase/tests/` (00–16); Edge Functions `revenuecat-webhook`, `stripe-webhook`, `sync-subscription` e `strip-exif`.
-- **CI:** gates + job `integration` (serviço PostGIS) + SonarCloud — o job `security` (SonarCloud) responde 403 desde o PR #45 (DT-16). Workflow `keepalive` diário: mantém o Supabase acordado e avisa por e-mail se ele ou o site caírem (BUG-003).
+- **CI:** gates (com scan de segredos, que reprova o PR, e `npm audit` informativo) + job `integration` (serviço PostGIS); SonarCloud removido no CHG-018 (ADR-0012). Workflow `keepalive` diário: mantém o Supabase acordado e avisa por e-mail se ele ou o site caírem (BUG-003).
 
 ## Historico de sprints
 | Sprint | Retro | Resultado | Debitos gerados |
@@ -83,12 +83,13 @@
 | ADR-0003 | Auth Supabase (e-mail+Google+Apple) | architect | aceito |
 | ADR-0004 | Pagamentos IAP (RevenueCat) p/ Pro + Stripe p/ listagem | architect | aceito |
 | ADR-0005 | B2C sem multi-tenant; isolamento por dono + RLS | architect | aceito |
-| ADR-0006 | CI/CD GitHub Actions + SonarCloud + Vercel/EAS | architect | aceito |
+| ADR-0006 | CI/CD GitHub Actions + SonarCloud + Vercel/EAS | architect | substituído (ADR-0012) |
 | ADR-0007 | PostGIS para dados espaciais (raio/mapa) | architect / CHG-002 | aceito |
 | ADR-0008 | App direto no Supabase (RLS + RPC); Vercel para web e webhooks | SPRINT-007 / CHG-004 | aceito |
 | ADR-0009 | Mapa com MapLibre GL em WebView + OpenFreeMap (sem Google Maps) | CHG-008 | aceito |
 | ADR-0010 | Fotos reais das espécies (iNaturalist/Wikimedia, licença livre) servidas pelo site | CHG-009 | aceito |
 | ADR-0011 | Limpeza do EXIF/GPS das fotos públicas no servidor (gatilho `objects_strip_exif` → `pg_net` → Edge Function `strip-exif`) — `spec/adr/0011-limpeza-exif-no-servidor.md` | BUG-002 / T-16 | aceito (em produção pelo DEPLOY-001) |
+| ADR-0012 | CI sem SonarCloud; site publicado pela integração Git da Vercel (job `deploy` do CI removido) — `spec/adr/0012-ci-sem-sonarcloud.md` | CHG-018 | aceito |
 | D-1 | Plataforma React Native + Expo (app nas lojas) | PRD-V1-01 / CHG-001 | vigente |
 | D-2 | Identificacao de especie manual na V1 (IA depois) | PRD-V1-01 | vigente |
 | D-3 | App trilingue pt/es/en desde a V1 | PRD-V1-01 | vigente |
@@ -130,7 +131,7 @@
 | ID | Descricao | Origem | Prioridade |
 |----|-----------|--------|-----------|
 | DT-01 | Sem testes de UI (componente/e2e) das telas RN | SPRINT-001 | media |
-| DT-02 | Deploy Vercel não-bloqueante (token sem escopo do time) | SPRINT-001 | media |
+| DT-02 | ✅ Encerrado no CHG-018: o job `deploy` do CI (falhou nas 14 vezes que rodou) saiu; o site é publicado pela integração Git da Vercel | SPRINT-001 | — |
 | DT-03 | ✅ RLS por auth.uid() no Postgres — feito na SPRINT-007 | SPRINT-002 | — |
 | DT-04 | ✅ Acesso a dados via RLS + RPC no Supabase (ADR-0008) — SPRINT-007 | SPRINT-003 | — |
 | DT-05 | Adapters RevenueCat/Stripe + checkout real | SPRINT-004 | alta |
@@ -144,7 +145,7 @@
 | DT-13 | ✅ Ranking por pesqueiro (captura marcada no pesqueiro) — feito no CHG-007 | CHG-006 | — |
 | DT-14 | Timeout libera o botão mas não cancela a requisição; idempotência da captura com id gerado no cliente (23505/409 como sucesso) | BUG-001 / PR #48 | media |
 | DT-15 | `editCatch` sem timeout no update (no erro ele apaga a foto nova; com timeout poderia apagar a de um update que gravou) | BUG-001 / PR #48 | baixa |
-| DT-16 | SonarCloud responde 403: job `security` vermelho e `deploy` do CI pulado desde o PR #45. Em 2026-12-18: `SONAR_TOKEN` inválido e o projeto não existe mais na organização `schulzeedi`; actions do CI atualizadas (scan v9, Node 24) no BUG-003. **Falta o dono** refazer projeto + token (`docs/ci/sonarcloud-setup.md`, seção 403) | CI / PR #45 | alta |
+| DT-16 | ✅ Encerrado no CHG-018: SonarCloud removido do pipeline por decisão do fundador (o 403 vinha do `SONAR_TOKEN` inválido e do projeto apagado na organização) | CI / PR #45 | — |
 | DT-17 | Erros de salvar (unknown, timeouts, photo_*) não vão para o Sentry | BUG-001 / PR #48 | media |
 | DT-18 | Atualizar Zod para ^4.6.7 (alerta do `npm audit`); hoje só valida a resposta da própria RPC | SPRINT-008 | baixa |
 | DT-19 | EXIF: retentativa da limpeza no servidor (o `pg_net` não repete) — pg_cron horário ou `strip-exif-existing.mjs --since` depois de cada release | BUG-002 / DEPLOY-001 | media |
@@ -155,6 +156,9 @@
 | DT-24 | `log_catch_share` recusa captura privada alheia que o feed mostra — decidir antes de levar o botão de compartilhar para capturas alheias | T-14 / T-19 | baixa |
 | DT-27 | Supabase no plano Free pausa por inatividade (BUG-003): o keep-alive evita a pausa, mas sem backup diário nem SLA. Decidir o Pro (US$ 25/mês) antes de haver assinantes | BUG-003 | alta |
 | DT-28 | `www.fishingdex.app` aponta para a Vercel mas não está no projeto: o navegador mostra erro de certificado. Adicionar o domínio no projeto `fishingdex` redirecionando para `fishingdex.app` | BUG-003 (verificação) | media |
+| DT-29 | `npm audit`: 5 CVEs críticos em ferramentas de desenvolvimento (não vão para o app nem para o site): vitest 1.6, vite, tinypool e coverage-v8 saem com o vitest 5.x; o `cross-spawn` 7.0.6 (via eslint, `@expo/cli` e vitest) sai com `npm audit fix`, sem quebra. A P6 da constitution pede deps sem CVE crítico | CHG-018 (verificação) | media |
+| DT-30 | Sem análise estática de segurança (SAST) depois do CHG-018: o CodeQL (default setup) é grátis em repositório público e liga em Settings → Code security, sem conta externa — decidir com o fundador | CHG-018 (revisão) | media |
+| DT-31 | `main` sem proteção: o merge não exige o CI verde e a Vercel publica produção no merge. Tornar `gates` e `integration` checks obrigatórios (Settings → Rules) | CHG-018 (revisão) | media |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |
@@ -182,6 +186,7 @@
 | CHG-015 | CHG-006 + monetização B2B + ADR-0004 | Plano Parceiro assinado pelo site (Stripe) e ativado/renovado sozinho pelo webhook | migration `partner_billing`, função `stripe-webhook`, links públicos (docs/release/parceiro-stripe.md). Ver `spec/changes/CHG-015-*.md` |
 | CHG-016 | CHG-001 + ADR-0004 + D-5 | Preparo do iPhone: config iOS, Entrar com Apple, cobrança App Store (RevenueCat) e AdMob iOS | expo-apple-authentication; falta conta Apple (docs/release/ios.md). Ver `spec/changes/CHG-016-*.md` |
 | CHG-017 | PRD-V1-01 (D-9, RF-7) + CHG-005 + CHG-007 + monetization | PRD-V1-02 (tração): Free visível e sem cota, ranking do pesqueiro aberto, compartilhar captura, Pro com estatísticas/mapa/selo, painel de tração | Fase A (banco + Termos/Privacidade, vale para os apps publicados) e Fase B (app 1.2.0). Tasks em `spec/tasks/TASKS-PRD-V1-02.md`. **Impacto real (2026-12-09):** Fase A em produção pelo DEPLOY-001 (9 migrations, 4 contas internas, Termos/Privacidade no site); T-17..T-24 mergeadas para o 1.2.0; pré-requisito novo BUG-002 → ADR-0011 (PR #61) + mitigação da CDN (PR #64); decisões D-25..D-28 na execução (D-26 corrige o "ad_rewards sem uso"; D-28 acrescenta a T-28); DT-18..DT-24. Ver `spec/changes/CHG-017-*.md` |
+| CHG-018 | ADR-0006 (substituído pelo ADR-0012) + architecture (CI/CD) | Fundador não quer o SonarCloud (403 desde o PR #45); o job `deploy` do CI, que só falhava, sai junto | Sem tasks nem fases reabertas; DT-16 e DT-02 encerrados, DT-29..DT-31 novos; CI = gates (com scan de segredos) + integração; site pela integração Git da Vercel. Ver `spec/changes/CHG-018-remover-sonarcloud.md` |
 | CHG-007 | PRD-V1-01 (RF-6, D-6) + CHG-006 | Ranking por pesqueiro (captura marcada no pesqueiro, benefício do Parceiro) + denúncia de pesqueiro (UGC) + links legais em fishingdex.app | Migration `fishery_ranking_reports`; seletor de pesqueiro no registro. Ver `spec/changes/CHG-007-*.md` |
 | CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |

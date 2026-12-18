@@ -45,7 +45,8 @@ avisasse o dono da queda. Nenhum aviso do Supabase foi visto antes da pausa.
   - No mesmo PR, o CI ganhou as actions atuais (checkout/setup-node/upload-artifact v7, que rodam
     em Node 24, e `sonarqube-scan-action` v9, sem a vulnerabilidade da v4). O 403 do SonarCloud
     continua dependendo do dono (DT-16: o projeto sumiu da organização `schulzeedi` e o
-    `SONAR_TOKEN` é inválido).
+    `SONAR_TOKEN` é inválido). **Atualização (mesmo dia):** o fundador decidiu tirar o SonarCloud;
+    saiu do pipeline no CHG-018 (ADR-0012).
 - **Teste que garante:** o próprio `keepalive` (roda todo dia e falha alto se o backend cair).
   Conferência manual de 2026-12-18 depois da reativação: `auth/v1/health` 200, REST 200, serviços
   `db`/`auth`/`rest`/`storage`/`pooler` saudáveis, e, com a conta interna de revisão da Play

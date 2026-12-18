@@ -1,8 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
-// Testes de domínio (TypeScript puro, sem React Native) — rodam em Node e geram
-// coverage/lcov.info para o SonarCloud. UI em React Native é testada à parte.
+// Testes de domínio (TypeScript puro, sem React Native) — rodam em Node e geram o relatório de
+// cobertura em coverage/. UI em React Native é testada à parte.
 export default defineConfig({
   test: {
     environment: 'node',

@@ -54,7 +54,8 @@
     { "id": "CHG-014", "artifact": "PRD-V1-01", "type": "emenda", "summary": "Notificações push (curtida, seguidor, ranking, pesqueiro aprovado)", "date": "2026-12-10" },
     { "id": "CHG-015", "artifact": "CHG-006", "type": "emenda", "summary": "Plano Parceiro assinado pelo site (Stripe) e ativado/renovado pelo webhook", "date": "2026-12-11" },
     { "id": "CHG-016", "artifact": "CHG-001", "type": "emenda", "summary": "Preparo do iPhone: config iOS, Entrar com Apple, cobrança App Store e AdMob iOS", "date": "2026-12-11" },
-    { "id": "CHG-017", "artifact": "PRD-V1-01", "type": "emenda", "summary": "PRD-V1-02 (tração): Free visível e sem cota, ranking do pesqueiro aberto, compartilhar captura, Pro com estatísticas/mapa/selo, painel de tração", "date": "2026-12-09", "impact": "Fase A em produção (DEPLOY-001, 9 migrations); Fase B (T-17..T-24) mergeada para o app 1.2.0; decisões D-25..D-28 na execução" }
+    { "id": "CHG-017", "artifact": "PRD-V1-01", "type": "emenda", "summary": "PRD-V1-02 (tração): Free visível e sem cota, ranking do pesqueiro aberto, compartilhar captura, Pro com estatísticas/mapa/selo, painel de tração", "date": "2026-12-09", "impact": "Fase A em produção (DEPLOY-001, 9 migrations); Fase B (T-17..T-24) mergeada para o app 1.2.0; decisões D-25..D-28 na execução" },
+    { "id": "CHG-018", "artifact": "ADR-0006", "type": "supersede", "summary": "Remover o SonarCloud do pipeline; o job deploy do CI sai junto (site pela integração Git da Vercel) — ADR-0012", "date": "2026-12-18", "impact": "sem tasks/fases reabertas; DT-16 e DT-02 encerrados; DT-29..DT-31 novos; scan de segredos passa a rodar no CI" }
   ],
   "logbook": { "interactions": 2, "tokensIn": 0, "tokensOut": 0, "costUsd": 0, "timeMin": 55 },
   "experiments": []
