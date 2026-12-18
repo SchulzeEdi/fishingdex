@@ -23,7 +23,7 @@
 
 ## Resumo executivo
 - **Fase atual:** loop de entrega — SPRINT-008 (tração, PRD-V1-02). **Fase A em produção** desde 2026-12-09 ([DEPLOY-001](deploys/DEPLOY-001-release-fase-a.md), main `507b566`): Free visível no feed/rankings/perfil e sem cota (anti-spam 20 em 24 h), painel de tração no servidor, Termos/Privacidade novos, limpeza do EXIF das fotos no servidor (ADR-0011). Fase B (T-17..T-24) e T-25/T-28 mergeadas na main; AAB 1.2.0 (versionCode 17, EAS `0285d403`) gerado em 2026-12-09.
-- **Proximo passo:** confirmar o envio do AAB 1.2.0 à Play (T-26) → **dia 0 da meta** de 60 dias (T-27). Antes: decidir o Supabase Pro (DT-27). Seguem pendentes antes de escalar: Play Billing via RevenueCat (DT-07) e SMTP próprio (DT-09).
+- **Proximo passo:** completar o questionário de Segurança dos dados na Play (rascunho incompleto, botão de envio desativado — a 1.2.0 coleta localização precisa opcional) → enviar o AAB 1.2.0 (versionCode 17; **nunca foi enviado**: a produção é a versão 14 / 1.1.0, publicada em 2026-12-11) → **dia 0 da meta** de 60 dias (T-27). Em 2026-12-18 não há nenhum usuário externo (5 contas, todas internas). Antes de escalar: decidir o Supabase Pro (DT-27) e SMTP próprio (DT-09).
 - **Online:** Supabase `fishingdex` (`mfikwhzvkwdthfraghad`, sa-east-1) — Auth, Postgres com RLS, Storage (EXIF limpo por gatilho → Edge Function `strip-exif`). Ver ADR-0008 e ADR-0011. Login com Google com a marca "fishingdex" verificada e publicada no Google Auth Platform (2026-12-09). **Plano Free:** pausou por inatividade e derrubou app e site até 2026-12-18 ([BUG-003](bugs/BUG-003-supabase-pausado.md)); reativado e com keep-alive diário (`.github/workflows/keepalive.yml`, runbook em `docs/release/supabase-pausa.md`).
 - **Catálogo:** 113 espécies esportivas (BR 81 · AR 39 · US 65), doce e salgada.
 - **Saude da doc:** ok
@@ -136,7 +136,7 @@
 | DT-04 | ✅ Acesso a dados via RLS + RPC no Supabase (ADR-0008) — SPRINT-007 | SPRINT-003 | — |
 | DT-05 | Adapters RevenueCat/Stripe + checkout real | SPRINT-004 | alta |
 | DT-06 | ✅ UI dos fluxos — pesqueiros feitos no CHG-006 (busca, ficha, cadastro do dono, moderação) | SPRINT-003/004 | — |
-| DT-07 | Cobrança real: **código pronto** (RevenueCat no app + webhook/sync no Supabase); falta configurar Play Console + RevenueCat (`docs/release/revenuecat-setup.md`) e desligar a demo | SPRINT-006 | alta |
+| DT-07 | ✅ Cobrança real validada ponta a ponta em 2026-12-18: compra de teste (testador de licença) no app 1.1.0 instalado da Play → RevenueCat → webhook (a renovação automática das 19:05 UTC gravou o evento sozinha) → Supabase → selo PRO no app | SPRINT-006 | — |
 | DT-08 | ✅ Feed/ranking reais (sem exemplos locais) — SPRINT-007 | SPRINT-006 | — |
 | DT-09 | SMTP próprio (confirmação de cadastro, esqueci a senha) | SPRINT-007 | alta |
 | DT-10 | ✅ Seguir pescadores — feito no CHG-011 (perfil público + aba Seguindo) | SPRINT-007 | — |
@@ -155,10 +155,12 @@
 | DT-23 | `npx expo install --fix` antes do build 1.2.0 (react-native 0.88.1 vs 0.88.2 e outros desalinhados) | SPRINT-008 / T-26 | alta |
 | DT-24 | `log_catch_share` recusa captura privada alheia que o feed mostra — decidir antes de levar o botão de compartilhar para capturas alheias | T-14 / T-19 | baixa |
 | DT-27 | Supabase no plano Free pausa por inatividade (BUG-003): o keep-alive evita a pausa, mas sem backup diário nem SLA. Decidir o Pro (US$ 25/mês) antes de haver assinantes | BUG-003 | alta |
-| DT-28 | `www.fishingdex.app` aponta para a Vercel mas não está no projeto: o navegador mostra erro de certificado. Adicionar o domínio no projeto `fishingdex` redirecionando para `fishingdex.app` | BUG-003 (verificação) | media |
+| DT-28 | ✅ `www.fishingdex.app` adicionado ao projeto da Vercel em 2026-12-18 com redirecionamento 308 para `fishingdex.app` (sem a opção "raiz → www", que quebraria `app-ads.txt`, links da Play e OAuth) | BUG-003 (verificação) | — |
 | DT-29 | `npm audit`: 5 CVEs críticos em ferramentas de desenvolvimento (não vão para o app nem para o site): vitest 1.6, vite, tinypool e coverage-v8 saem com o vitest 5.x; o `cross-spawn` 7.0.6 (via eslint, `@expo/cli` e vitest) sai com `npm audit fix`, sem quebra. A P6 da constitution pede deps sem CVE crítico | CHG-018 (verificação) | media |
 | DT-30 | Sem análise estática de segurança (SAST) depois do CHG-018: o CodeQL (default setup) é grátis em repositório público e liga em Settings → Code security, sem conta externa — decidir com o fundador | CHG-018 (revisão) | media |
 | DT-31 | `main` sem proteção: o merge não exige o CI verde e a Vercel publica produção no merge. Tornar `gates` e `integration` checks obrigatórios (Settings → Rules) | CHG-018 (revisão) | media |
+| DT-32 | `sync-subscription` apaga o `last_event_id` gravado pelo webhook (`saveSubscription` sem `eventId` grava `null`): perde o rastro do último evento da RevenueCat, sem efeito no plano. Gravar o campo só quando houver evento | Compra de teste (2026-12-18) | baixa |
+| DT-33 | Contas externas pendentes do dono: Vercel com endereço de cobrança incompleto (a renovação do domínio `fishingdex.app`, comprado lá, depende dele) e 2FA obrigatório até 2027-01-20; AdMob vinculado à ficha da Play em 2026-12-18, em revisão (2–3 dias; veiculação limitada até lá) | Verificação de produção (2026-12-18) | alta |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |
