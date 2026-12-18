@@ -4,9 +4,10 @@ O CI fica em `.github/workflows/ci.yml` e roda em todo PR para a `main` e em tod
 Decisão: ADR-0012 (substitui o ADR-0006).
 
 ## Jobs
-1. **gates** — `npm audit` (informativo: deixa um aviso no run, não bloqueia), typecheck, lint
-   (inclui as fronteiras do FSD), testes com cobertura (Vitest), build do site e os checks do
-   harness (`validate-state`, `check-docs`). O relatório de cobertura fica no artefato `coverage`.
+1. **gates** — scan de segredos (reprova o PR se achar segredo), `npm audit` (informativo: deixa
+   um aviso no run, não bloqueia), typecheck, lint (inclui as fronteiras do FSD), testes com
+   cobertura (Vitest), build do site e os checks do harness (`validate-state`, `check-docs`). O
+   relatório de cobertura fica no artefato `coverage`.
 2. **integration** — sobe um Postgres/PostGIS, roda migrations + seed e os testes de integração, e
    aplica as migrations do Supabase com os testes SQL de regras e RLS (`supabase/tests/`).
 
@@ -22,10 +23,13 @@ workflow*): mantém o Supabase acordado e confere o site. Ver `docs/release/supa
   `docs/release/android-play-store.md`).
 
 ## Segurança
-- **Segredos no código:** `scripts/sdd/security-scan.sh` (harness) roda no gate de pre-push e barra
-  o push se achar segredo.
-- **Dependências:** `npm audit` no job `gates` e no mesmo scan do harness (os dois só avisam).
+- **Segredos no código:** `scripts/sdd/security-scan.sh` (harness) roda no job `gates` e reprova o
+  PR se achar segredo. O hook de pre-push do harness roda uma cópia desse script que fica no plugin,
+  e só quando quem faz o push é o agente; não há git hook no repositório.
+- **Dependências:** `npm audit` no job `gates` (só avisa; o scan do harness também avisa).
 - **Regras do banco:** testes SQL de RLS no job `integration`.
+- **O que não há:** análise estática de segurança (SAST) e proteção da `main` exigindo o CI verde
+  (DT-30 e DT-31).
 
 ## Histórico
 Até 2026-12-18 havia um job `security` com SonarCloud (scan + Quality Gate) e um job `deploy` com

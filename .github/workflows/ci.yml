@@ -20,6 +20,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Antes do build/cobertura, para não varrer artefatos gerados. Segredo no código reprova o PR.
+      - name: segredos no código (harness, bloqueia)
+        run: bash scripts/sdd/security-scan.sh
       - name: npm audit (informativo, não bloqueia)
         run: npm audit --audit-level=high || echo "::warning::npm audit achou vulnerabilidade alta ou crítica — ver o log deste passo"
       - name: typecheck
