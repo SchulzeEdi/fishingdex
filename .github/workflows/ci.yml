@@ -1,5 +1,6 @@
-# CI/CD do fishingdex — gates da constitution + scanner de segurança (SonarQube/SonarCloud)
-# Ver ADR-0006. Roda em PR e no push para main.
+# CI do fishingdex — gates da constitution + integração com o banco. Ver ADR-0012 (substitui o ADR-0006).
+# Roda em PR e no push para main. Quem publica o site é a integração Git da Vercel (preview em cada
+# PR, produção no merge da main); o app sai pelo EAS.
 name: ci
 
 on:
@@ -19,11 +20,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: npm audit (informativo, não bloqueia)
+        run: npm audit --audit-level=high || echo "::warning::npm audit achou vulnerabilidade alta ou crítica — ver o log deste passo"
       - name: typecheck
         run: npm run --if-present typecheck
       - name: lint (inclui fronteiras FSD)
         run: npm run --if-present lint
-      - name: test (com cobertura p/ Sonar)
+      - name: test (com cobertura)
         run: npm run --if-present test:coverage
       - name: build
         run: npm run --if-present build
@@ -39,7 +42,7 @@ jobs:
           path: coverage
           if-no-files-found: ignore
 
-  # 1b) Integração: camada de dados contra Postgres/PostGIS real (migrations + repos)
+  # 2) Integração: camada de dados contra Postgres/PostGIS real (migrations + repos)
   integration:
     runs-on: ubuntu-latest
     services:
@@ -74,57 +77,3 @@ jobs:
             psql -h localhost -U fishingdex -d fd_supabase -v ON_ERROR_STOP=1 -q -f "$f" > /dev/null
           done
           echo "OK: migrations e RLS do Supabase"
-
-  # 2) Segurança: dependências (npm audit) + scanner SonarQube/SonarCloud com Quality Gate
-  security:
-    runs-on: ubuntu-latest
-    needs: gates
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # Sonar precisa do histórico p/ blame/novos códigos
-      - uses: actions/setup-node@v7
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - name: npm audit (high+)
-        run: npm audit --audit-level=high
-        continue-on-error: true # audit não bloqueia; o gate de segurança é o Sonar
-      - name: test:coverage (gera lcov p/ Sonar)
-        run: npm run --if-present test:coverage
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0 (fixado por SHA: recebe o SONAR_TOKEN)
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          # Para SonarCloud, deixe assim. Para SonarQube self-hosted, troque pelo secret SONAR_HOST_URL.
-          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
-      # O Quality Gate bloqueia no PR (antes do merge). Na main o gate já foi validado
-      # no PR — lá só rodamos o scan + deploy (evita 403 da API de branch e não trava o deploy).
-      - name: SonarQube Quality Gate (bloqueia se reprovar) — só no PR
-        if: github.event_name == 'pull_request'
-        uses: SonarSource/sonarqube-quality-gate-action@v1
-        timeout-minutes: 5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-
-  # 3) Deploy na Vercel — só no push para main (produção), depois que gates + segurança passam
-  deploy:
-    runs-on: ubuntu-latest
-    needs: [gates, integration, security]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    # Não bloqueia o pipeline: enquanto o token/escopo da Vercel não estiver 100%,
-    # o deploy pode falhar sem derrubar gates+scanner. Ver docs/ci/sonarcloud-setup.md.
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: { node-version: 22 }
-      - name: Deploy Vercel (produção)
-        run: |
-          npm i -g vercel
-          vercel pull --yes --environment=production --scope="$VERCEL_ORG_ID" --token=$VERCEL_TOKEN
-          vercel build --prod --token=$VERCEL_TOKEN
-          vercel deploy --prebuilt --prod --scope="$VERCEL_ORG_ID" --token=$VERCEL_TOKEN
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

@@ -8,7 +8,7 @@ App de pesca esportiva: diário de capturas, **coleção de espécies estilo Pok
 - **Arquitetura:** Feature-Sliced Design (ver `docs/architecture/feature-sliced-design.md` e `CLAUDE.md`).
 - **Backend/infra:** Vercel + Supabase (Postgres/Auth/Storage) — ver `spec/architecture.md` e ADRs.
 - **Qualidade:** TypeScript strict, ESLint (com fronteiras FSD), Prettier, Vitest (cobertura).
-- **CI/CD:** GitHub Actions + SonarCloud (scanner) + deploy Vercel — ver `docs/ci/sonarcloud-setup.md`.
+- **CI/CD:** GitHub Actions (gates + integração com o banco) e deploy pela integração Git da Vercel; app pelo EAS — ver `docs/ci/pipeline.md`.
 
 ## Estrutura (FSD)
 ```
@@ -28,7 +28,7 @@ npm install
 npm run start          # Expo dev
 npm run typecheck      # tsc --noEmit
 npm run lint           # ESLint (inclui fronteiras FSD)
-npm run test:coverage  # Vitest + cobertura (coverage/lcov.info p/ Sonar)
+npm run test:coverage  # Vitest + cobertura (relatório em coverage/)
 npm run build          # expo export web -> dist/
 
 # Android / Google Play (EAS Build) — guia: docs/release/android-play-store.md

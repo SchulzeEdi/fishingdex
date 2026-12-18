@@ -66,6 +66,8 @@ plano do PRD-V1-02 (PR #49).
   Management API e PR #70 (keep-alive diário + actions do CI atualizadas). Revisão do
   `sdd-reviewer`: aprovado sem bloqueantes; as sugestões (falhar com catálogo vazio, `jq -e`,
   timeout de 10 min, action do Sonar fixada por SHA, rastreabilidade) entraram no próprio PR.
+- 2026-12-18 — CHG-018: SonarCloud e o job `deploy` do CI removidos por decisão do fundador
+  (ADR-0012 substitui o ADR-0006); DT-16 e DT-02 encerrados.
 
 ---
 Ao fechar: completar [RETRO-008](RETRO-008-tracao.md) e atualizar `spec/STATUS.md`.

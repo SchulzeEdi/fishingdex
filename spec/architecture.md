@@ -66,7 +66,7 @@ Auth: JWT do Supabase Auth no header; Zod valida todo payload.
 - **Banco/Auth/Storage:** Supabase (projeto prod + branch/preview).
 - **App:** EAS build — canal `preview` (TestFlight / Play Internal) + `production` (lojas).
 - **Ambientes:** local (Supabase local ou Docker Postgres + API `vercel dev`) → preview (Vercel + Supabase branch) → produção. Config por env vars; segredos no Vercel/EAS, nunca no repo.
-- **CI/CD:** GitHub Actions (gates + **SonarCloud** como scanner de segurança) → deploy Vercel; EAS para o app (ADR-0006).
+- **CI/CD:** GitHub Actions (gates + integração com o banco); o site é publicado pela integração Git da Vercel e o app pelo EAS (ADR-0012, que substitui o ADR-0006 — CHG-018).
 
 ## Escala — "o que quebra com 10x usuários?"
 - **Conexões de banco** (serverless no Vercel abre muitas): usar o **connection pooler do Supabase (Supavisor/pgBouncer)** em modo transaction. Gargalo #1.
@@ -81,8 +81,9 @@ Auth: JWT do Supabase Auth no header; Zod valida todo payload.
 - ADR-0003 — Auth: Supabase Auth (e-mail + Google + Apple)
 - ADR-0004 — Pagamentos: IAP (RevenueCat) para Pro + Stripe para listagem
 - ADR-0005 — B2C sem multi-tenant; isolamento por dono + RLS
-- ADR-0006 — CI/CD: GitHub Actions + SonarCloud + Vercel/EAS
+- ADR-0006 — CI/CD: GitHub Actions + SonarCloud + Vercel/EAS (substituído pelo ADR-0012)
 - ADR-0007 — PostGIS para dados espaciais (pesqueiros/locais por raio)
+- ADR-0012 — CI sem SonarCloud; site publicado pela integração Git da Vercel (CHG-018)
 
 ---
 **Gate:**
