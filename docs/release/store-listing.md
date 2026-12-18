@@ -154,6 +154,7 @@ Pro plan: no ads, angler stats (the species, lure, time of day and fishing spot 
 | O app coleta ou compartilha dados do usuário? | **Coleta: sim. Compartilha: sim** — com o Google (AdMob) para publicidade. O Supabase e o RevenueCat são operadores. |
 | Dados criptografados em trânsito? | **Sim** (HTTPS) |
 | O usuário pode pedir exclusão? | **Sim** — no app (Perfil › Excluir conta) e por e-mail |
+| Métodos de criação de conta | **Nome de usuário e senha** (e-mail) + **OAuth** (Entrar com Google — site e app 1.2.0) |
 | URL de exclusão de conta (exigida pela Play) | https://fishingdex.app/privacy.html#5-seus-direitos-e-exclusao-da-conta |
 | Política de privacidade | https://fishingdex.app/privacy.html (Termos: https://fishingdex.app/terms.html). Geradas de `docs/legal/*.md` por `scripts/legal/render-legal-pages.mjs` — o GitHub devolveu 503 ao verificador da Play. |
 
@@ -164,6 +165,9 @@ Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicaçã
 |---|---|---|
 | Informações pessoais | Nome | Exibido no perfil/feed/ranking |
 | Informações pessoais | Endereço de e-mail | Login |
+| Informações pessoais | IDs de usuários | Id da conta (Supabase/RevenueCat) |
+| Informações pessoais | Número de telefone | Opcional — WhatsApp do pesqueiro (dono do pesqueiro) |
+| Informações financeiras | Histórico de compras | Exigido pela RevenueCat (assinatura Pro): coletado, **não compartilhado** (RevenueCat é operador), não temporário, **opcional** (só existe para quem assina), finalidade **Funcionalidade do app**. A RevenueCat sugere também **Análise** — ajuste opcional numa próxima revisão |
 | Fotos e vídeos | Fotos | Opcional (foto da captura) |
 | Atividade no app | Outro conteúdo gerado pelo usuário | Capturas, curtidas |
 | Local | Local aproximado | **Sim, coletado e compartilhado pelo SDK do AdMob** (estimado pelo IP) — Publicidade e marketing; também **Funcionalidade do app** (no Android 12+ o usuário pode liberar só a aproximada). Processado de forma temporária: **Não**. |
@@ -171,6 +175,10 @@ Tipos de dados a marcar (todos **coletados**, **obrigatórios** salvo indicaçã
 | Identificadores do dispositivo ou outros | ID de publicidade | Coletado e **compartilhado** (AdMob) — finalidade: publicidade e marketing, prevenção de fraudes |
 | Atividade no app | Interações no app | Coletado e compartilhado (AdMob) — publicidade, análise |
 | Informações e desempenho do app | Registros de falhas, diagnósticos | Coletado e compartilhado (AdMob) — análise |
+
+> **Estado (2026-12-18):** questionário conferido item a item na Play Console contra esta tabela,
+> com OAuth acrescentado, salvo e **enviado para revisão** (Visão geral da publicação ›
+> "Alterações em análise").
 
 > **1.2.0 (T-26):** com a T-28 a captura pode guardar o ponto onde foi pescada (opcional, só o
 > dono vê; com "Local privado" continua oculto). Na Play Console › Segurança dos dados › Local,
