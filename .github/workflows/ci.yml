@@ -92,7 +92,7 @@ jobs:
       - name: test:coverage (gera lcov p/ Sonar)
         run: npm run --if-present test:coverage
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v9
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0 (fixado por SHA: recebe o SONAR_TOKEN)
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           # Para SonarCloud, deixe assim. Para SonarQube self-hosted, troque pelo secret SONAR_HOST_URL.

@@ -1,7 +1,7 @@
 # BUG-003: Supabase pausado por inatividade derrubou o app e o site inteiros
 
 - **Estado:** resolvido em 2026-12-18 — projeto reativado (13:29 → `ACTIVE_HEALTHY` às 13:33,
-  horário de Brasília) e keep-alive diário no GitHub Actions (branch `fix/supabase-pausado`).
+  horário de Brasília) e keep-alive diário no GitHub Actions (PR #70, branch `fix/supabase-pausado`).
 - **Severidade:** crítica (tudo fora do ar: login, feed, ranking, coleção, fotos, webhooks)
 - **Reportado em:** 2026-12-18 pelo fundador ("deu um monte de pau em tudo")
 - **Origem (rastreavel):** SPRINT-007 / CHG-004 / ADR-0008 — o app e o site falam direto com o
@@ -39,7 +39,8 @@ avisasse o dono da queda. Nenhum aviso do Supabase foi visto antes da pausa.
     "Restore project"), mesma versão do Postgres (17.12.0.002). Dados, Storage, Auth, Edge
     Functions e segredos voltaram como estavam.
   - `.github/workflows/keepalive.yml`: todo dia lê o catálogo de espécies (conta como atividade)
-    e confere `fishingdex.app`; se falhar, o run fica vermelho e o GitHub manda e-mail.
+    e confere `fishingdex.app`; se falhar (HTTP diferente de 200, catálogo vazio ou site fora), o
+    run fica vermelho e o GitHub manda e-mail.
   - `docs/release/supabase-pausa.md`: como reconhecer, reativar e evitar.
   - No mesmo PR, o CI ganhou as actions atuais (checkout/setup-node/upload-artifact v7, que rodam
     em Node 24, e `sonarqube-scan-action` v9, sem a vulnerabilidade da v4). O 403 do SonarCloud
@@ -49,7 +50,7 @@ avisasse o dono da queda. Nenhum aviso do Supabase foi visto antes da pausa.
   Conferência manual de 2026-12-18 depois da reativação: `auth/v1/health` 200, REST 200, serviços
   `db`/`auth`/`rest`/`storage`/`pooler` saudáveis, e, com a conta interna de revisão da Play
   (só leitura), login, perfil, feed, ranking, coleção, catálogo (113 espécies) e foto do Storage OK.
-- **Merge:** PR do `fix/supabase-pausado`
+- **Merge:** PR #70 (`fix/supabase-pausado`), aprovado na revisão do `sdd-reviewer` em 2026-12-18
 
 ## Pendências
 - **DT-27:** decidir o plano Pro do Supabase (US$ 25/mês, não pausa, backup diário) antes de haver

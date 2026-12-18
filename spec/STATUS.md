@@ -71,7 +71,7 @@
 | SPRINT-005 (app-shell) | RETRO-005 | ✅ abas + telas (Feed/Ranking/Dex/Perfil) | DT-06 |
 | SPRINT-006 (ui-design-system-android) | RETRO-006 (parcial) | ✅ UI v2 + fluxos + Android/EAS (PR #16) | DT-07, DT-08 |
 | SPRINT-007 (online-supabase) | RETRO-007 (parcial) | 🔄 ativa: Supabase + login + social real (BUG-001 resolvido no PR #48; fechamento a decidir) | DT-09, DT-10, DT-11, DT-14..DT-17 |
-| SPRINT-008 (tracao) | RETRO-008 (parcial) | 🔄 ativa: Fase A em produção (DEPLOY-001); T-12..T-25 e T-28 done; T-26 com AAB gerado, falta confirmar o envio à Play | DT-18..DT-24 |
+| SPRINT-008 (tracao) | RETRO-008 (parcial) | 🔄 ativa: Fase A em produção (DEPLOY-001); T-12..T-25 e T-28 done; T-26 com AAB gerado, falta confirmar o envio à Play; BUG-003 (PR #70) | DT-18..DT-24, DT-27, DT-28 |
 
 ## Indice de decisoes (ADRs + D-N)
 > Toda decisao de arquitetura vira ADR e aparece aqui. Decisoes de produto (D-N) do PRD entram quando relevantes.
@@ -122,7 +122,7 @@
 **Em aberto:** nenhum.
 
 **Resolvidos:**
-- BUG-003: Supabase (plano Free) pausado por inatividade derrubou app e site inteiros (origem: SPRINT-007 / CHG-004 / ADR-0008 · crítica) → **resolvido em 2026-12-18**: projeto reativado pela Management API e keep-alive diário no GitHub Actions (fix/supabase-pausado); decisão do plano Pro no DT-27 — `spec/bugs/BUG-003-supabase-pausado.md`
+- BUG-003: Supabase (plano Free) pausado por inatividade derrubou app e site inteiros (origem: SPRINT-007 / CHG-004 / ADR-0008 · crítica) → **resolvido em 2026-12-18**: projeto reativado pela Management API e keep-alive diário no GitHub Actions (PR #70); decisão do plano Pro no DT-27 — `spec/bugs/BUG-003-supabase-pausado.md`
 - BUG-002: fotos no bucket público podiam levar o GPS do EXIF — fotos antigas do site e todas do app Android (origem: SPRINT-007 / CHG-004 · alta) → **resolvido no servidor** em SPRINT-008 (fix/exif-gps-servidor PR #61 + fix/foto-privada-cdn PR #64, ADR-0011, em produção pelo DEPLOY-001 em 2026-12-09). Próximo passo: limpeza no aparelho no app 1.2.0 (DT-20) e retentativa no servidor (DT-19) — `spec/bugs/BUG-002-exif-gps-foto-publica.md`
 - BUG-001: no site, salvar captura com foto real não envia e fica carregando (corrigido em SPRINT-007 · fix/foto-site-nao-envia · PR #48, mergeado em 2026-12-09) — `spec/bugs/BUG-001-foto-site-nao-envia.md`
 

@@ -34,7 +34,7 @@
 
 T-27 (60 dias de operação) começa quando a T-26 fechar e fica fora desta sprint.
 
-Fora das tasks, também nesta sprint: BUG-001 (PR #48), BUG-002 (PR #61 + #64, ADR-0011), BUG-003 (fix/supabase-pausado) e o
+Fora das tasks, também nesta sprint: BUG-001 (PR #48), BUG-002 (PR #61 + #64, ADR-0011), BUG-003 (PR #70) e o
 plano do PRD-V1-02 (PR #49).
 
 ## Ondas de execução
@@ -62,6 +62,10 @@ plano do PRD-V1-02 (PR #49).
 - Decisões tomadas durante a sprint: D-25 (anti-spam em janela móvel de 24 h), D-26
   (`claim_ad_reward` segue para os apps 1.0/1.1), D-27 (foto privada escondida dos outros na primeira
   hora) e D-28 (T-28). Ver o índice de decisões do STATUS.
+- 2026-12-18 — BUG-003 (Supabase Free pausado derrubou app e site): projeto reativado pela
+  Management API e PR #70 (keep-alive diário + actions do CI atualizadas). Revisão do
+  `sdd-reviewer`: aprovado sem bloqueantes; as sugestões (falhar com catálogo vazio, `jq -e`,
+  timeout de 10 min, action do Sonar fixada por SHA, rastreabilidade) entraram no próprio PR.
 
 ---
 Ao fechar: completar [RETRO-008](RETRO-008-tracao.md) e atualizar `spec/STATUS.md`.
