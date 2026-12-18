@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { StyleSheet, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
 
 import { Icon } from './icon/icon';
 import type { IconName } from './icon/icons';
@@ -27,6 +27,11 @@ interface TextFieldProps {
   secureTextEntry?: boolean;
   /** Texto longo (descrição): caixa de várias linhas. */
   multiline?: boolean;
+  /**
+   * Preenchimento automático do sistema. Sem valor, só senha e e-mail o usam; passe 'off' em
+   * campos que não são dado pessoal (o Android chegou a pôr o nome da conta na vara/molinete).
+   */
+  autoComplete?: TextInputProps['autoComplete'];
 }
 
 /** Campo com label sempre visível. Foco: borda primary + halo accent. */
@@ -46,6 +51,7 @@ export function TextField({
   returnKeyType,
   secureTextEntry,
   multiline,
+  autoComplete,
 }: TextFieldProps) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
@@ -81,7 +87,10 @@ export function TextField({
             secureTextEntry={secureTextEntry}
             multiline={multiline}
             textAlignVertical={multiline ? 'top' : undefined}
-            autoComplete={secureTextEntry ? 'password' : keyboardType === 'email-address' ? 'email' : undefined}
+            autoComplete={
+              autoComplete ??
+              (secureTextEntry ? 'password' : keyboardType === 'email-address' ? 'email' : undefined)
+            }
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             accessibilityLabel={label}
