@@ -23,7 +23,7 @@
 
 ## Resumo executivo
 - **Fase atual:** loop de entrega — SPRINT-008 (tração, PRD-V1-02). **Fase A em produção** desde 2026-12-09 ([DEPLOY-001](deploys/DEPLOY-001-release-fase-a.md), main `507b566`): Free visível no feed/rankings/perfil e sem cota (anti-spam 20 em 24 h), painel de tração no servidor, Termos/Privacidade novos, limpeza do EXIF das fotos no servidor (ADR-0011). Fase B (T-17..T-24) e T-25/T-28 mergeadas na main; AAB 1.2.0 (versionCode 17, EAS `0285d403`) gerado em 2026-12-09.
-- **Proximo passo:** Segurança dos dados conferida, com OAuth e histórico de compras, e **enviada para revisão em 2026-12-18** (até 7 dias) → enviar o AAB 1.2.0 (versionCode 17; **nunca foi enviado**: a produção é a versão 14 / 1.1.0, publicada em 2026-12-11) → **dia 0 da meta** de 60 dias (T-27). Em 2026-12-18 não há nenhum usuário externo (5 contas, todas internas). Antes de escalar: decidir o Supabase Pro (DT-27) e SMTP próprio (DT-09).
+- **Proximo passo:** **app 1.2.0 (versionCode 17) enviado à Play em 2026-12-18**, depois de testado no emulador (sem crash; BUG-004 achado e corrigido para o próximo build). A Segurança dos dados foi aprovada e publicada no mesmo dia. Agora: aprovação da Google (até 7 dias; publica sozinho, publicação gerenciada desligada) → **dia 0 da meta** de 60 dias (T-27) na data da publicação. Em 2026-12-18 há 0 usuários externos e 0 pesqueiros cadastrados. Antes de escalar: decidir o Supabase Pro (DT-27) e o SMTP próprio (DT-09).
 - **Online:** Supabase `fishingdex` (`mfikwhzvkwdthfraghad`, sa-east-1) — Auth, Postgres com RLS, Storage (EXIF limpo por gatilho → Edge Function `strip-exif`). Ver ADR-0008 e ADR-0011. Login com Google com a marca "fishingdex" verificada e publicada no Google Auth Platform (2026-12-09). **Plano Free:** pausou por inatividade e derrubou app e site até 2026-12-18 ([BUG-003](bugs/BUG-003-supabase-pausado.md)); reativado e com keep-alive diário (`.github/workflows/keepalive.yml`, runbook em `docs/release/supabase-pausa.md`).
 - **Catálogo:** 113 espécies esportivas (BR 81 · AR 39 · US 65), doce e salgada.
 - **Saude da doc:** ok
@@ -50,7 +50,7 @@
 - **SPRINT-008 (tracao)** — PRD-V1-02 / CHG-017: Free visível e sem cota (Fase A, banco + Termos), app 1.2.0 com ranking do mês em todo pesqueiro, compartilhar captura e Pro com estatísticas/mapa/selo (Fase B). Tasks T-12..T-26 + T-28. Ver `spec/sprints/SPRINT-008-tracao.md` · retro parcial `spec/sprints/RETRO-008-tracao.md`.
   - **done (2026-12-09):** T-12 (PR #51 + #57) · T-13 (#54) · T-14 (#52) · T-15 (#50) · **T-16 (DEPLOY-001)** · T-17 (#60) · T-18 (#58) · T-19 (#62; roteiro nativo CA-1/CA-4 no APK preview da 1.2.0) · T-20 (#56) · T-21 (#55) · T-22 (#63) · T-23 (#53) · T-24 (#59)
   - **done (2026-12-09, depois):** T-25 (#66) · T-28 (#67, D-28) · T-26 em parte (#68: versão 1.2.0 + `expo install --fix`; AAB versionCode 17 gerado no EAS)
-  - **a confirmar:** envio do AAB 1.2.0 à Play (fecha a T-26) · T-27 (60 dias, fora da sprint) começa no envio
+  - **done (2026-12-18):** T-26 — AAB 1.2.0 (vc17) testado no emulador e enviado à Play (em revisão) · T-27 (60 dias, fora da sprint) começa no dia da publicação
 - **SPRINT-007 (online-supabase)** — contas reais, regras no banco (RLS/triggers/RPC), feed e ranking entre usuários, exclusão de conta, denúncia, termos, preferências de idioma/moeda. Ver `spec/sprints/SPRINT-007-online-supabase.md`.
 - **SPRINT-006 (ui-design-system-android)** — design system v2 em todas as telas, fluxos do MVP no app com dados locais, Expo SDK 58 (targetSdk 36) e Android pronto para a Play (EAS apk/aab, ícones, ficha da loja, política de privacidade). Ver `spec/sprints/SPRINT-006-ui-design-system-android.md`.
 
@@ -71,7 +71,7 @@
 | SPRINT-005 (app-shell) | RETRO-005 | ✅ abas + telas (Feed/Ranking/Dex/Perfil) | DT-06 |
 | SPRINT-006 (ui-design-system-android) | RETRO-006 (parcial) | ✅ UI v2 + fluxos + Android/EAS (PR #16) | DT-07, DT-08 |
 | SPRINT-007 (online-supabase) | RETRO-007 (parcial) | 🔄 ativa: Supabase + login + social real (BUG-001 resolvido no PR #48; fechamento a decidir) | DT-09, DT-10, DT-11, DT-14..DT-17 |
-| SPRINT-008 (tracao) | RETRO-008 (parcial) | 🔄 ativa: Fase A em produção (DEPLOY-001); T-12..T-25 e T-28 done; T-26 com AAB gerado, falta confirmar o envio à Play; BUG-003 (PR #70) | DT-18..DT-24, DT-27, DT-28 |
+| SPRINT-008 (tracao) | RETRO-008 (parcial) | 🔄 ativa: Fase A em produção (DEPLOY-001); T-12..T-25 e T-28 done; T-26 enviada à Play em 2026-12-18 (em revisão); BUG-003 (PR #70) | DT-18..DT-24, DT-27, DT-28 |
 
 ## Indice de decisoes (ADRs + D-N)
 > Toda decisao de arquitetura vira ADR e aparece aqui. Decisoes de produto (D-N) do PRD entram quando relevantes.
@@ -162,6 +162,7 @@
 | DT-31 | `main` sem proteção: o merge não exige o CI verde e a Vercel publica produção no merge. Tornar `gates` e `integration` checks obrigatórios (Settings → Rules) | CHG-018 (revisão) | media |
 | DT-32 | `sync-subscription` apaga o `last_event_id` gravado pelo webhook (`saveSubscription` sem `eventId` grava `null`): perde o rastro do último evento da RevenueCat, sem efeito no plano. Gravar o campo só quando houver evento | Compra de teste (2026-12-18) | baixa |
 | DT-33 | Contas externas pendentes do dono: Vercel com endereço de cobrança incompleto (a renovação do domínio `fishingdex.app`, comprado lá, depende dele) e 2FA obrigatório até 2027-01-20; AdMob vinculado à ficha da Play em 2026-12-18, em revisão (2–3 dias; veiculação limitada até lá) | Verificação de produção (2026-12-18) | alta |
+| DT-34 | A Play recomenda "otimização do R8" para a versão 14 (Produção › Painel da versão): o R8 roda (encolhe e ofusca), mas a otimização pode estar desligada por alguma regra de biblioteca (`-dontoptimize`). Investigar no build e decidir o PR #69 (que partiu da premissa de "R8 desligado"); prazo da Google para DEX > 10 MB: 2027-02-15 | Play Console (2026-12-18) | alta |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |

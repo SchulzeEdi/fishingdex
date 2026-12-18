@@ -9,7 +9,7 @@
   main `507b566`); T-12..T-24 mergeadas; faltam T-25 e T-28 (em andamento) e a T-26 (build 1.2.0).
   Retro parcial: [RETRO-008](RETRO-008-tracao.md).
 - **Situação em 2026-12-18:** T-25 (#66) e T-28 (#67) mergeadas; T-26 com a versão 1.2.0 na main
-  (#68) e o AAB versionCode 17 gerado no EAS (`0285d403`) — falta confirmar o envio à Play. Entre
+  (#68) e o AAB versionCode 17 gerado no EAS (`0285d403`) — enviado à Play no mesmo dia, depois do teste no emulador. Entre
   uma data e outra o Supabase Free pausou por inatividade e derrubou app e site (BUG-003, resolvido).
 
 ## Tasks incluídas
@@ -30,7 +30,7 @@
 | T-24 Tela do painel de tração (admin) | Front | feature/painel-tracao | done · PR #59 |
 | T-25 Landing, ficha da Play e notas da 1.2.0 | Site | docs/landing-tracao | done · PR #66 |
 | T-28 Localização opcional + vara/molinete/linha (D-28) | Full | feature/local-e-equipamento | done · PR #67 |
-| T-26 Release do app 1.2.0 | Ops | chore/release-1-2-0 | doing · PR #68 + AAB vc17 (EAS `0285d403`); envio à Play a confirmar |
+| T-26 Release do app 1.2.0 | Ops | chore/release-1-2-0 | done · PR #68 + AAB vc17 (EAS `0285d403`) testado no emulador e enviado à Play em 2026-12-18 (em revisão) |
 
 T-27 (60 dias de operação) começa quando a T-26 fechar e fica fora desta sprint.
 
@@ -46,11 +46,11 @@ plano do PRD-V1-02 (PR #49).
    aprovação do fundador**) ✅ DEPLOY-001; T-26 depois da T-25 e da T-28.
 
 ## Critério de "sprint pronta"
-- [ ] T-12..T-26 e T-28 `done` (ou repactuadas com motivo) — falta só o envio da T-26 à Play
+- [x] T-12..T-26 e T-28 `done` (T-26 enviada à Play em 2026-12-18)
 - [ ] Tudo mergeado na `main` via PR, com review (`sdd-reviewer`) antes de cada merge — PRs #48..#64
   mergeados via PR; conferir o registro de review de cada um ao fechar a sprint
 - [x] Fase A aplicada em produção e Termos/Privacidade no ar no mesmo dia (DEPLOY-001, 2026-12-09)
-- [ ] App 1.2.0 enviado à Play; dia 0 da meta registrado
+- [ ] App 1.2.0 enviado à Play ✅ (2026-12-18); dia 0 da meta = data da publicação (aguardando a revisão da Google)
 
 ## Notas de execução
 - Migrations com timestamps distintos por task (`2026121212NNNN_*`) para as ondas paralelas não
