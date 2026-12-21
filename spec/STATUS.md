@@ -168,6 +168,7 @@
 | DT-33 | Contas externas pendentes do dono: Vercel com endereço de cobrança incompleto (a renovação do domínio `fishingdex.app`, comprado lá, depende dele) e 2FA obrigatório até 2027-01-20; AdMob vinculado à ficha da Play em 2026-12-18, em revisão (2–3 dias; veiculação limitada até lá) | Verificação de produção (2026-12-18) | alta |
 | DT-34 | A Play recomenda "otimização do R8" para a versão 14 (Produção › Painel da versão): o R8 roda (encolhe e ofusca), mas a otimização pode estar desligada por alguma regra de biblioteca (`-dontoptimize`). Investigar no build e decidir o PR #69 (que partiu da premissa de "R8 desligado"); prazo da Google para DEX > 10 MB: 2027-02-15 | Play Console (2026-12-18) | alta |
 | DT-35 | `fishery-edit-screen` (cadastro de pesqueiro) ainda usa os botões "Tirar foto" e "Galeria"; levar para o padrão do registro (tocar na foto abre a escolha, BUG-006) | Revisão do PR #76 | baixa |
+| DT-36 | Autocompletar da cidade (T-29): conferir no APK do próximo build se o teclado esconde a lista de sugestões (fica abaixo do campo; a tela só rola até o campo) e, se esconder, rolar a tela até a lista ou mostrá-la acima | Revisão do PR #79 | media |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |

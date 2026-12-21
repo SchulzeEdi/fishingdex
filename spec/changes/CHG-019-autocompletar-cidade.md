@@ -19,6 +19,10 @@
   `PlaceField` em `features/register-catch`. O app baixa só a lista do país do pescador
   (32 KB comprimido no BR; 149 KB nos EUA), uma vez, e busca no aparelho.
 - **Site:** `vercel.json` com CORS e cache para `/places/*`.
+- **Atualização da lista no aparelho:** baixa de novo a cada 30 dias (se falhar, segue com a
+  salva); mudança de formato exige subir a versão do cache (`places:<país>`, hoje 2) num build.
+- **Atribuição no app:** a lista de sugestões termina com "Fontes: IBGE · Georef · Census", que abre
+  a página de créditos (Georef é CC BY 4.0).
 
 ## Impacto
 - **D-24 (congelamento até ler a meta):** exceção decidida pelo fundador para este item; os outros

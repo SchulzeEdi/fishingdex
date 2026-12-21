@@ -282,7 +282,7 @@ def write_credits_page(data, credits):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Créditos das fotos — fishingdex</title>
+<title>Créditos das fotos e das cidades — fishingdex</title>
 <style>
   :root {{ --primary:#0e4d5c; --ink:#0b1f24; --muted:#5a564c; --sand:#f7f5f0; --line:#e3dfd5; }}
   * {{ box-sizing: border-box; }}

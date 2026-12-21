@@ -6,6 +6,6 @@ export const links = {
   terms: `${SITE_URL}/terms.html`,
   /** Ficha do app na Google Play (o Pro é assinado no app Android). */
   playStore: 'https://play.google.com/store/apps/details?id=com.schulzeedi.fishingdex',
-  /** Créditos das fotos de referência das espécies (CHG-009). */
+  /** Créditos das fotos das espécies (CHG-009) e das listas de cidades do "Local" (CHG-019). */
   photoCredits: `${SITE_URL}/creditos-fotos.html`,
 } as const;

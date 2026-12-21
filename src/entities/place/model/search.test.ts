@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { formatPlace, parsePlaceFile, type Place } from './place';
-import { buildPlaceIndex, normalizePlace, searchPlaces } from './search';
+import { buildPlaceIndex, normalizePlace, placeSuggestions, searchPlaces } from './search';
 
 const PLACES: Place[] = [
   ['Lábrea', 'AM'],
@@ -62,6 +62,36 @@ describe('searchPlaces', () => {
   it('respeita o limite', () => {
     expect(names('a', 5)).toEqual([]);
     expect(names('la', 1)).toEqual(['Lábrea, AM']);
+  });
+});
+
+describe('searchPlaces com muitos acertos', () => {
+  it('guarda só os melhores, na ordem certa, sem ordenar tudo', () => {
+    const many: Place[] = Array.from(
+      { length: 2000 },
+      (_, i) => [`Vila ${String(i).padStart(4, '0')} Anapolis`, 'XX'] as const,
+    );
+    const index = buildPlaceIndex([...many, ['Ana', 'GO'], ['Anápolis', 'GO'], ['Santana', 'AP']]);
+    expect(searchPlaces(index, 'ana', 3).map(formatPlace)).toEqual([
+      'Ana, GO',
+      'Anápolis, GO',
+      'Vila 0000 Anapolis, XX',
+    ]);
+    expect(searchPlaces(index, 'ana', 0)).toEqual([]);
+  });
+});
+
+describe('placeSuggestions', () => {
+  it('esconde a lista quando a única sugestão já é o texto escolhido', () => {
+    expect(placeSuggestions(INDEX, 'Lábrea, AM')).toEqual([]);
+    expect(placeSuggestions(INDEX, 'labrea').map(formatPlace)).toEqual(['Lábrea, AM']);
+  });
+
+  it('mostra no máximo 4 por padrão', () => {
+    const index = buildPlaceIndex(
+      Array.from({ length: 10 }, (_, i) => [`Rio ${i}`, 'XX'] as const),
+    );
+    expect(placeSuggestions(index, 'rio')).toHaveLength(4);
   });
 });
 
