@@ -20,7 +20,7 @@ import {
   useSeenSpecies,
 } from '@/features/dex-collection';
 import { useI18n } from '@/shared/i18n';
-import { Screen, ScreenHeader, SegmentedControl, columnStyle, spacing } from '@/shared/ui';
+import { Screen, ScreenHeader, SegmentedControl, columnStyle, size, spacing } from '@/shared/ui';
 
 import { TAB_BAR_SPACE } from './layout';
 
@@ -32,7 +32,8 @@ export function DexScreen() {
   const catches = useMyCatches();
   const covers = useDexCovers();
   const seen = useSeenSpecies();
-  const { fontScale } = useWindowDimensions();
+  const { width: windowWidth, fontScale } = useWindowDimensions();
+  const [listWidth, setListWidth] = useState(0);
   const [habitat, setHabitat] = useState<Habitat>('freshwater');
 
   const regional = useMemo(
@@ -45,6 +46,12 @@ export function DexScreen() {
 
   // 3 colunas no celular; 2 só com fonte ampliada.
   const columns = fontScale > 1.3 ? 2 : 3;
+  // Largura explícita de cada célula. Com flex + maxWidth em %, as células encolheram a quase zero no
+  // celular do primeiro usuário (BUG-005: a Coleção virou faixas vazias). Mede a lista; até a
+  // primeira medição usa a largura da tela.
+  const cellWidth = Math.floor(
+    (Math.min(listWidth || windowWidth, size.contentMax) - 2 * LIST_PADDING) / columns,
+  );
 
   const header = (
     <View style={styles.header}>
@@ -78,6 +85,7 @@ export function DexScreen() {
     <Screen>
       <FlatList
         key={columns}
+        onLayout={(e) => setListWidth(e.nativeEvent.layout.width)}
         data={dex.entries}
         keyExtractor={(e) => e.species.id}
         numColumns={columns}
@@ -92,7 +100,7 @@ export function DexScreen() {
             ? (coverPhotoUrl(id, catches, covers) ?? speciesPhotoUrl(id))
             : null;
           return (
-            <View style={[styles.cellWrap, { maxWidth: `${100 / columns}%` }]}>
+            <View style={[styles.cellWrap, { width: cellWidth }]}>
               <DexCell
                 number={item.number}
                 name={speciesName(item.species, locale)}
@@ -112,10 +120,11 @@ export function DexScreen() {
 }
 
 const GAP = spacing.md;
+const LIST_PADDING = spacing.lg - GAP / 2;
 
 const styles = StyleSheet.create({
   header: { gap: spacing.lg, marginBottom: spacing.lg, paddingHorizontal: GAP / 2 },
-  list: { paddingHorizontal: spacing.lg - GAP / 2 },
+  list: { paddingHorizontal: LIST_PADDING },
   row: { marginBottom: GAP },
-  cellWrap: { flex: 1, paddingHorizontal: GAP / 2 },
+  cellWrap: { paddingHorizontal: GAP / 2 },
 });

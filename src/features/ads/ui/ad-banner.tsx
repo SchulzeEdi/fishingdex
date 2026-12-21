@@ -18,11 +18,15 @@ export function AdBanner() {
       <BannerAd
         unitId={adUnits.banner}
         size={BannerAdSize.INLINE_ADAPTIVE_BANNER}
+        // Sem teto, o banner adaptativo pode ter a altura da tela (um vídeo ocupou meia Coleção no teste).
+        maxHeight={MAX_HEIGHT}
         onAdFailedToLoad={() => setFailed(true)}
       />
     </View>
   );
 }
+
+const MAX_HEIGHT = 150;
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', overflow: 'hidden' },

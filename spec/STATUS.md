@@ -123,6 +123,8 @@
 **Em aberto:** nenhum.
 
 **Resolvidos:**
+- BUG-005: Coleção (Dex) virava faixas vazias no celular do primeiro usuário — células sem largura (origem: SPRINT-006 / CHG-009 · alta) → corrigido no código em 2026-12-21 (largura explícita por célula + banner com altura máxima); entra no próximo build — `spec/bugs/BUG-005-colecao-celulas-encolhidas.md`
+- BUG-006: "Adicionar foto" parecia botão mas não fazia nada (origem: SPRINT-006 · média) → corrigido no código em 2026-12-21 (o quadro da foto abre câmera/galeria; saem os dois botões); entra no próximo build — `spec/bugs/BUG-006-adicionar-foto-nao-toca.md`
 - BUG-004: preenchimento automático do Android punha o nome da conta na vara e no molinete do registro (origem: SPRINT-008 / T-28 · baixa) → corrigido no código em 2026-12-18 (`autoComplete="off"` nos campos de equipamento); entra no próximo build do app — `spec/bugs/BUG-004-autofill-equipamento.md`
 - BUG-003: Supabase (plano Free) pausado por inatividade derrubou app e site inteiros (origem: SPRINT-007 / CHG-004 / ADR-0008 · crítica) → **resolvido em 2026-12-18**: projeto reativado pela Management API e keep-alive diário no GitHub Actions (PR #70); decisão do plano Pro no DT-27 — `spec/bugs/BUG-003-supabase-pausado.md`
 - BUG-002: fotos no bucket público podiam levar o GPS do EXIF — fotos antigas do site e todas do app Android (origem: SPRINT-007 / CHG-004 · alta) → **resolvido no servidor** em SPRINT-008 (fix/exif-gps-servidor PR #61 + fix/foto-privada-cdn PR #64, ADR-0011, em produção pelo DEPLOY-001 em 2026-12-09). Próximo passo: limpeza no aparelho no app 1.2.0 (DT-20) e retentativa no servidor (DT-19) — `spec/bugs/BUG-002-exif-gps-foto-publica.md`
