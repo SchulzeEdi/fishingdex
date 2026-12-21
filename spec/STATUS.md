@@ -123,6 +123,8 @@
 **Em aberto:** nenhum.
 
 **Resolvidos:**
+- BUG-005: Coleção (Dex) virava faixas vazias no celular do primeiro usuário — células sem largura (origem: SPRINT-006 / CHG-009 · alta) → corrigido no código em 2026-12-21 (largura explícita por célula + banner com altura máxima); entra no próximo build — `spec/bugs/BUG-005-colecao-celulas-encolhidas.md`
+- BUG-006: "Adicionar foto" parecia botão mas não fazia nada (origem: SPRINT-006 · média) → corrigido no código em 2026-12-21 (o quadro da foto abre câmera/galeria; saem os dois botões); entra no próximo build — `spec/bugs/BUG-006-adicionar-foto-nao-toca.md`
 - BUG-004: preenchimento automático do Android punha o nome da conta na vara e no molinete do registro (origem: SPRINT-008 / T-28 · baixa) → corrigido no código em 2026-12-18 (`autoComplete="off"` nos campos de equipamento); entra no próximo build do app — `spec/bugs/BUG-004-autofill-equipamento.md`
 - BUG-003: Supabase (plano Free) pausado por inatividade derrubou app e site inteiros (origem: SPRINT-007 / CHG-004 / ADR-0008 · crítica) → **resolvido em 2026-12-18**: projeto reativado pela Management API e keep-alive diário no GitHub Actions (PR #70); decisão do plano Pro no DT-27 — `spec/bugs/BUG-003-supabase-pausado.md`
 - BUG-002: fotos no bucket público podiam levar o GPS do EXIF — fotos antigas do site e todas do app Android (origem: SPRINT-007 / CHG-004 · alta) → **resolvido no servidor** em SPRINT-008 (fix/exif-gps-servidor PR #61 + fix/foto-privada-cdn PR #64, ADR-0011, em produção pelo DEPLOY-001 em 2026-12-09). Próximo passo: limpeza no aparelho no app 1.2.0 (DT-20) e retentativa no servidor (DT-19) — `spec/bugs/BUG-002-exif-gps-foto-publica.md`
@@ -163,6 +165,7 @@
 | DT-32 | `sync-subscription` apaga o `last_event_id` gravado pelo webhook (`saveSubscription` sem `eventId` grava `null`): perde o rastro do último evento da RevenueCat, sem efeito no plano. Gravar o campo só quando houver evento | Compra de teste (2026-12-18) | baixa |
 | DT-33 | Contas externas pendentes do dono: Vercel com endereço de cobrança incompleto (a renovação do domínio `fishingdex.app`, comprado lá, depende dele) e 2FA obrigatório até 2027-01-20; AdMob vinculado à ficha da Play em 2026-12-18, em revisão (2–3 dias; veiculação limitada até lá) | Verificação de produção (2026-12-18) | alta |
 | DT-34 | A Play recomenda "otimização do R8" para a versão 14 (Produção › Painel da versão): o R8 roda (encolhe e ofusca), mas a otimização pode estar desligada por alguma regra de biblioteca (`-dontoptimize`). Investigar no build e decidir o PR #69 (que partiu da premissa de "R8 desligado"); prazo da Google para DEX > 10 MB: 2027-02-15 | Play Console (2026-12-18) | alta |
+| DT-35 | `fishery-edit-screen` (cadastro de pesqueiro) ainda usa os botões "Tirar foto" e "Galeria"; levar para o padrão do registro (tocar na foto abre a escolha, BUG-006) | Revisão do PR #76 | baixa |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |

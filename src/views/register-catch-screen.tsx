@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Animated, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
+import { Animated, KeyboardAvoidingView, Pressable, StyleSheet, View } from 'react-native';
 
 import { useMyCatches, type Catch } from '@/entities/catch';
 import {
@@ -40,7 +40,7 @@ import { FisheryPicker, type PickedFishery } from '@/features/fishery-search';
 import { reloadMyCatches } from '@/features/session';
 import { ShareCatchButton } from '@/features/share-catch';
 import { toAppError } from '@/shared/api';
-import { showAlert } from '@/shared/device';
+import { chooseOption, showAlert } from '@/shared/device';
 import { useI18n } from '@/shared/i18n';
 import {
   AppText,
@@ -253,6 +253,21 @@ export function RegisterCatchScreen({
     return <UnlockMoment saved={saved} onDex={() => router.dismissTo('/dex')} onDone={close} />;
   }
 
+  // Tocar no quadro da foto abre câmera ou galeria (feedback do primeiro usuário, BUG-006): é o
+  // gesto que os outros apps ensinam. No site vai direto para escolher o arquivo.
+  const askPhoto = async () => {
+    const source = await chooseOption<PhotoSource>({
+      title: photoUri ? t('register.photoChange') : t('register.photoAdd'),
+      options: [
+        { value: 'camera', label: t('register.photoCamera') },
+        { value: 'library', label: t('register.photoLibrary') },
+      ],
+      cancelLabel: t('register.cancel'),
+      webDefault: 'library',
+    });
+    if (source) await choosePhoto(source);
+  };
+
   const choosePhoto = async (source: PhotoSource) => {
     const result = await pickCatchPhoto(source);
     if (result.status === 'ok') setPhotoUri(result.uri);
@@ -337,35 +352,24 @@ export function RegisterCatchScreen({
 
         <View style={styles.gap}>
           <View style={styles.photoBlock}>
-            <Photo
-              uri={photoUri}
+            <Pressable
+              onPress={askPhoto}
+              accessibilityRole="button"
               accessibilityLabel={photoUri ? t('register.photoChange') : t('register.photoAdd')}
+              style={({ pressed }) => pressed && styles.pressed}
             >
-              {!photoUri ? (
+              <Photo
+                uri={photoUri}
+                accessibilityLabel={photoUri ? t('register.photoChange') : t('register.photoAdd')}
+              >
                 <View style={[styles.photoHint, { backgroundColor: colors.surface }]}>
                   <Icon name="camera" size={18} color={colors.primary} />
                   <AppText variant="label" tone="primary">
-                    {t('register.photoAdd')}
+                    {photoUri ? t('register.photoChange') : t('register.photoAdd')}
                   </AppText>
                 </View>
-              ) : null}
-            </Photo>
-            <View style={styles.photoActions}>
-              <Button
-                label={t('register.photoCamera')}
-                variant="secondary"
-                icon="camera"
-                onPress={() => choosePhoto('camera')}
-                style={styles.flexBtn}
-              />
-              <Button
-                label={t('register.photoLibrary')}
-                variant="secondary"
-                icon="plus"
-                onPress={() => choosePhoto('library')}
-                style={styles.flexBtn}
-              />
-            </View>
+              </Photo>
+            </Pressable>
             {photoUri ? (
               <Button
                 label={t('register.photoRemove')}
@@ -495,7 +499,7 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: radius.full,
   },
-  photoActions: { flexDirection: 'row', gap: spacing.sm },
+  pressed: { opacity: 0.85 },
   flexBtn: { flex: 1 },
   pair: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
   moment: { alignItems: 'stretch', gap: spacing.md, paddingTop: spacing.xxl },
