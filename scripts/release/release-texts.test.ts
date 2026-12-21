@@ -93,7 +93,11 @@ const INVENTED: Record<Lang, RegExp[]> = {
     /inteligencia artificial|(identifica|reconoc)\S* (por|con|a partir de) (la )?foto/i,
     /comentario|notificaci/i,
   ],
-  en: [/\bAI\b/, /artificial intelligence|(identif|recogni)\S* .{0,20}photo/i, /comment|notification/i],
+  en: [
+    /\bAI\b/,
+    /artificial intelligence|(identif|recogni)\S* .{0,20}photo/i,
+    /comment|notification/i,
+  ],
 };
 
 // Preços do Pro mantidos (D-23): R$ 19,90/mês ou R$ 149/ano; US$ 6,99/mês ou US$ 49,99/ano.
@@ -337,19 +341,29 @@ describe('T-25 — landing, ficha da Play e notas da 1.2.0 (pt/es/en)', () => {
     },
   );
 
-  it.each(LANGS)('1.2.1: notas (%s) no formato da Play, até 500 caracteres, sem cota nem vídeo', (lang) => {
-    const block = fences(section(NOTES, '1.2.1'))[0] ?? '';
-    expect(block.match(/<[\w-]+>/g)).toEqual(['<pt-BR>', '<es-419>', '<en-US>']);
-    const tag = PLAY[lang];
-    const note = new RegExp(`<${tag}>\\n?([\\s\\S]*?)\\n?</${tag}>`).exec(block)?.[1]?.trim() ?? '';
-    expect(chars(note)).toBeGreaterThan(0);
-    expect(chars(note)).toBeLessThanOrEqual(500);
-    for (const re of GONE) expect(note).not.toMatch(re);
-  });
+  it.each(LANGS.flatMap((lang) => ['1.2.1', '1.2.2'].map((v) => [v, lang] as const)))(
+    '%s: notas (%s) no formato da Play, até 500 caracteres, sem cota nem vídeo',
+    (version, lang) => {
+      const block = fences(section(NOTES, version))[0] ?? '';
+      expect(block.match(/<[\w-]+>/g)).toEqual(['<pt-BR>', '<es-419>', '<en-US>']);
+      const tag = PLAY[lang];
+      const note =
+        new RegExp(`<${tag}>\\n?([\\s\\S]*?)\\n?</${tag}>`).exec(block)?.[1]?.trim() ?? '';
+      expect(chars(note)).toBeGreaterThan(0);
+      expect(chars(note)).toBeLessThanOrEqual(500);
+      for (const re of GONE) expect(note).not.toMatch(re);
+    },
+  );
 
   it('CA-2: os textos de release (ficha, notas e guia da landing) não falam mais na cota nem no vídeo recompensado', () => {
     const docs = [LISTING, NOTES, read('docs/release/landing.md')];
-    const stale = [/3 capturas/i, /3 catches/i, /capturas extra/i, /extra catches/i, /por v[ií]deo/i];
+    const stale = [
+      /3 capturas/i,
+      /3 catches/i,
+      /capturas extra/i,
+      /extra catches/i,
+      /por v[ií]deo/i,
+    ];
     for (const doc of docs) for (const re of stale) expect(doc).not.toMatch(re);
   });
 });

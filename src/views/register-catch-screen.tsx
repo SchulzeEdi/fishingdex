@@ -1,6 +1,13 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { Animated, KeyboardAvoidingView, Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Animated,
+  KeyboardAvoidingView,
+  Pressable,
+  StyleSheet,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import { useMyCatches, type Catch } from '@/entities/catch';
 import {
@@ -238,6 +245,7 @@ export function RegisterCatchScreen({
   const [weight, setWeight] = useState(() => decimalText(original?.weightKg, locale));
   const [bait, setBait] = useState(original?.bait ?? '');
   const [place, setPlace] = useState(original?.place ?? '');
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [isPrivate, setIsPrivate] = useState(original?.isPrivate ?? false);
   const [fishery, setFishery] = useState<PickedFishery | null>(null);
   const [location, setLocation] = useState<LocationField>(() => initialLocation(original));
@@ -344,7 +352,12 @@ export function RegisterCatchScreen({
 
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.fill}>
-      <Screen scroll edges={['top', 'bottom']} keyboardShouldPersistTaps="handled">
+      <Screen
+        scroll
+        edges={['top', 'bottom']}
+        keyboardShouldPersistTaps="handled"
+        scrollRef={scrollRef}
+      >
         <ScreenHeader
           title={t(editing ? 'catch.edit' : 'catch.register')}
           subtitle={t(editing ? 'register.editSubtitle' : 'register.subtitle')}
@@ -435,7 +448,12 @@ export function RegisterCatchScreen({
             placeholder={t('register.baitPlaceholder')}
             maxLength={40}
           />
-          <PlaceField value={place} onChange={setPlace} country={profile?.country ?? 'BR'} />
+          <PlaceField
+            value={place}
+            onChange={setPlace}
+            country={profile?.country ?? 'BR'}
+            scrollRef={scrollRef}
+          />
           <CatchLocationField value={location} onChange={setLocation} />
           <ToggleRow
             label={t('feed.privatePlace')}
