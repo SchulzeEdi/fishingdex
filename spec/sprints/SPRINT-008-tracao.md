@@ -31,6 +31,7 @@
 | T-25 Landing, ficha da Play e notas da 1.2.0 | Site | docs/landing-tracao | done · PR #66 |
 | T-28 Localização opcional + vara/molinete/linha (D-28) | Full | feature/local-e-equipamento | done · PR #67 |
 | T-26 Release do app 1.2.0 | Ops | chore/release-1-2-0 | done · PR #68 + AAB vc17 (EAS `0285d403`) testado no emulador e enviado à Play em 2026-12-18 (em revisão) |
+| T-29 Autocompletar a cidade no "Local" (CHG-019, D-29) | Front + dados | feature/autocompletar-cidade | done · retorno do primeiro pescador; entra no próximo build do app |
 
 T-27 (60 dias de operação) começa quando a T-26 fechar e fica fora desta sprint.
 

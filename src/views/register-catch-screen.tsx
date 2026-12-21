@@ -15,6 +15,7 @@ import { buildDex, formatDexNumber, isFirstCatchOfSpecies } from '@/features/dex
 import {
   CatchLocationField,
   GearFields,
+  PlaceField,
   SpeciesPicker,
   decimalText,
   editCatch,
@@ -434,14 +435,7 @@ export function RegisterCatchScreen({
             placeholder={t('register.baitPlaceholder')}
             maxLength={40}
           />
-          <TextField
-            label={t('register.place')}
-            value={place}
-            onChangeText={setPlace}
-            placeholder={t('register.placePlaceholder')}
-            icon="map-pin"
-            maxLength={60}
-          />
+          <PlaceField value={place} onChange={setPlace} country={profile?.country ?? 'BR'} />
           <CatchLocationField value={location} onChange={setLocation} />
           <ToggleRow
             label={t('feed.privatePlace')}
