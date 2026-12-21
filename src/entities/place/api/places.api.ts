@@ -21,8 +21,8 @@ const lastFailure = new Map<PlaceCountry, number>();
 
 /**
  * Cidades do país, para o autocompletar do "Local" (CHG-019). Baixa do site
- * (fishingdex.app/places/BR.json) e guarda no aparelho; lê do aparelho nas próximas vezes e baixa de
- * novo a cada 30 dias (se falhar, segue com a lista salva). Sem lista e sem rede, rejeita — o campo
+ * (fishingdex.app/places/BR.json) e guarda no aparelho; lê do aparelho nas próximas vezes e, a cada
+ * 30 dias, atualiza em segundo plano (sem fazer esperar). Sem lista e sem rede, rejeita — o campo
  * continua aceitando texto livre — e só tenta de novo depois de 30 s.
  */
 export function loadPlaces(country: PlaceCountry, deps: Deps = {}): Promise<PlaceIndex> {
@@ -54,10 +54,7 @@ async function fetchOrRead(
   });
   await store.hydrate();
   const saved = store.getState();
-  if (saved.places.length > 0 && now() - saved.savedAt < REFRESH_AFTER)
-    return buildPlaceIndex(saved.places);
-
-  try {
+  const download = async (): Promise<Place[]> => {
     // O tempo limite cobre a resposta e o download do arquivo inteiro.
     const places = await withTimeout(
       (async () => {
@@ -69,11 +66,15 @@ async function fetchOrRead(
       () => new Error('places: tempo esgotado'),
     );
     store.setState(() => ({ places, savedAt: now() }));
-    return buildPlaceIndex(places);
-  } catch (error) {
-    if (saved.places.length > 0) return buildPlaceIndex(saved.places);
-    throw error;
+    return places;
+  };
+
+  if (saved.places.length > 0) {
+    // Lista vencida: usa a salva agora e atualiza em segundo plano para a próxima vez.
+    if (now() - saved.savedAt >= REFRESH_AFTER) download().catch(() => undefined);
+    return buildPlaceIndex(saved.places);
   }
+  return buildPlaceIndex(await download());
 }
 
 /** Só para testes: esquece o que já foi carregado e as falhas desta sessão. */

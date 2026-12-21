@@ -68,28 +68,35 @@ describe('loadPlaces', () => {
     expect(index.places).toHaveLength(2);
   });
 
-  it('lista com mais de 30 dias: baixa de novo; se falhar, segue com a salva', async () => {
+  it('lista com mais de 30 dias: usa a salva na hora e atualiza em segundo plano', async () => {
     const old = JSON.stringify({
       v: 2,
       state: { places: [['Antiga', 'XX']], savedAt: NOW - 40 * DAY },
     });
-    const fresh = await loadPlaces('BR', {
-      fetchImpl: ok(FILE),
-      storage: memoryStorage({ 'places:BR': old }),
-      now: () => NOW,
+    const storage = memoryStorage({ 'places:BR': old });
+    const fetchImpl = ok(FILE);
+    const index = await loadPlaces('BR', { fetchImpl, storage, now: () => NOW });
+    expect(index.places).toEqual([['Antiga', 'XX']]);
+    await vi.waitFor(async () => {
+      expect(JSON.parse((await storage.getItem('places:BR'))!).state.places).toEqual(FILE.places);
     });
-    expect(fresh.places).toEqual(FILE.places);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
 
-    resetPlacesCache();
+  it('lista vencida e sem rede: segue com a salva, sem erro', async () => {
+    const old = JSON.stringify({
+      v: 2,
+      state: { places: [['Antiga', 'XX']], savedAt: NOW - 40 * DAY },
+    });
     const down = vi.fn(async () => {
       throw new Error('offline');
     });
-    const stale = await loadPlaces('BR', {
+    const index = await loadPlaces('BR', {
       fetchImpl: down,
       storage: memoryStorage({ 'places:BR': old }),
       now: () => NOW,
     });
-    expect(stale.places).toEqual([['Antiga', 'XX']]);
+    expect(index.places).toEqual([['Antiga', 'XX']]);
   });
 
   it('arquivo em formato inesperado não é guardado', async () => {

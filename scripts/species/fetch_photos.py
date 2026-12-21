@@ -300,7 +300,7 @@ def write_credits_page(data, credits):
 <body>
 <header><a href="/">fishingdex</a></header>
 <main>
-<h1>Créditos das fotos das espécies</h1>
+<h1>Créditos das fotos e das cidades</h1>
 <p>As fotos da Coleção do fishingdex são de fotógrafos do iNaturalist e do Wikimedia Commons,
 usadas sob licenças livres (CC0, CC BY, CC BY-SA ou domínio público). Obrigado a cada um.
 As imagens foram reduzidas e, para as espécies ainda não capturadas, convertidas para tons de

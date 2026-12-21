@@ -110,15 +110,15 @@ export function PlaceField({ value, onChange, country }: PlaceFieldProps) {
             );
           })}
           {/* Atribuição das listas (Georef é CC BY 4.0): abre a página de créditos. */}
-          <AppText
-            variant="caption"
-            tone="textMuted"
+          <Pressable
             accessibilityRole="link"
             onPress={() => Linking.openURL(links.photoCredits)}
             style={styles.sources}
           >
-            {t('register.placeSources')}
-          </AppText>
+            <AppText variant="caption" tone="textMuted">
+              {t('register.placeSources')}
+            </AppText>
+          </Pressable>
         </View>
       ) : null}
     </View>
@@ -137,5 +137,10 @@ const styles = StyleSheet.create({
   },
   name: { flex: 1 },
   title: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
-  sources: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, textAlign: 'right' },
+  sources: {
+    minHeight: 44,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    paddingHorizontal: spacing.md,
+  },
 });
