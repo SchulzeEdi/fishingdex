@@ -1,5 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import {
+  Linking,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  type HostInstance,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import {
   formatPlace,
@@ -17,6 +25,8 @@ interface PlaceFieldProps {
   onChange: (text: string) => void;
   /** País do pescador: a lista de cidades sugeridas. */
   country: PlaceCountry;
+  /** Rolagem da tela: leva o campo ao topo quando as sugestões aparecem (o teclado cobre o fim). */
+  scrollRef?: RefObject<ScrollViewInstance | null>;
 }
 
 /**
@@ -24,12 +34,14 @@ interface PlaceFieldProps {
  * primeiro pescador (CHG-019). Continua aceitando texto livre (nome de rio, lago, pesqueiro).
  * Sem a lista (sem rede), funciona como um campo comum.
  */
-export function PlaceField({ value, onChange, country }: PlaceFieldProps) {
+export function PlaceField({ value, onChange, country, scrollRef }: PlaceFieldProps) {
   const { t } = useI18n();
   const { colors } = useTheme();
   const [index, setIndex] = useState<{ country: PlaceCountry; data: PlaceIndex } | null>(null);
   const [open, setOpen] = useState(false);
   const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wrapRef = useRef<HostInstance>(null);
+  const scrolled = useRef(false);
 
   useEffect(
     () => () => {
@@ -50,6 +62,26 @@ export function PlaceField({ value, onChange, country }: PlaceFieldProps) {
     [open, index, country, value],
   );
 
+  // DT-36: a lista fica abaixo do campo e o teclado cobre o fim da tela. Quando ela aparece, rola
+  // uma vez até o campo ficar no topo (no site não há teclado na tela).
+  const showing = suggestions.length > 0;
+  useEffect(() => {
+    if (!showing) {
+      scrolled.current = false;
+      return;
+    }
+    const scroll = scrollRef?.current;
+    const inner = scroll?.getInnerViewRef();
+    if (scrolled.current || Platform.OS === 'web' || !scroll || !inner || !wrapRef.current) return;
+    scrolled.current = true;
+    wrapRef.current.measureLayout(
+      inner,
+      (_x: number, y: number) =>
+        scroll.scrollTo({ y: Math.max(0, y - spacing.lg), animated: true }),
+      () => undefined,
+    );
+  }, [showing, scrollRef]);
+
   const pick = (text: string) => {
     if (blurTimer.current) clearTimeout(blurTimer.current);
     onChange(text);
@@ -57,7 +89,7 @@ export function PlaceField({ value, onChange, country }: PlaceFieldProps) {
   };
 
   return (
-    <View style={styles.wrap}>
+    <View ref={wrapRef} style={styles.wrap}>
       <TextField
         label={t('register.place')}
         value={value}

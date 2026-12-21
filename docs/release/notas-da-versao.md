@@ -8,6 +8,25 @@ Limite da Play: **500 caracteres por idioma** (o que fica entre as tags). Fale d
 pescador, sem pedir avaliação e sem prometer o que ainda não está no app. O teste
 `scripts/release/release-texts.test.ts` confere o limite e o conteúdo.
 
+## 1.2.2
+
+Autocompletar da cidade no "Local" (CHG-019, T-29), pedido do primeiro pescador.
+
+```text
+<pt-BR>
+• Ao escrever o local da captura, o app sugere a cidade (ex.: Lábrea, AM)
+• Pequenas melhorias e correções
+</pt-BR>
+<es-419>
+• Al escribir el lugar de la captura, la app sugiere la ciudad (ej.: Esquina, Corrientes)
+• Pequeñas mejoras y correcciones
+</es-419>
+<en-US>
+• When typing where you caught it, the app suggests the city (e.g. Orlando, FL)
+• Small improvements and fixes
+</en-US>
+```
+
 ## 1.2.1
 
 Correções do retorno do primeiro pescador (BUG-004, BUG-005, BUG-006), testadas no emulador antes
