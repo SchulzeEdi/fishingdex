@@ -342,6 +342,24 @@ PRD-V1-01). Nenhuma task nova.
   teste de conteúdo das páginas legais (CA-6).
 - DoD: build verde + CA com teste + design system + PR merge na main
 
+### [T-29] Autocompletar a cidade no "Local" da captura (BR/AR/US)
+- estado: done
+- camada: Front + dados do site
+- estimativa: M
+- depende_de: [T-28]
+- branch: feature/autocompletar-cidade
+- decisões: D-29 (CHG-019, exceção do fundador ao D-24) · RF-5 · D-21
+- criterios_de_aceite:
+  - [x] CA-1: digitar 2+ letras no "Local" sugere até 5 cidades do país do pescador, sem acento e
+    sem diferença de maiúscula; "cidade, UF" filtra o estado.
+  - [x] CA-2: tocar numa sugestão preenche "Cidade, UF"; texto livre continua valendo.
+  - [x] CA-3: listas BR (IBGE), AR (Georef) e US (Census) geradas por script, servidas pelo site,
+    sem repetidos e com créditos das fontes.
+  - [x] CA-4: sem rede, o campo funciona como antes (sem sugestões, sem erro na tela).
+- teste: Vitest da busca e do arquivo (`entities/place/model`), do carregamento com cache
+  (`entities/place/api`) e dos dados gerados (`scripts/places/places-data.test.ts`).
+- DoD: build verde + CA com teste + design system + PR merge na main
+
 ### [T-26] Release do app 1.2.0
 - estado: todo
 - camada: Ops

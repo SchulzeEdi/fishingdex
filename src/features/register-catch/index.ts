@@ -34,4 +34,5 @@ export {
 } from './model/catch-location';
 export { CatchLocationField } from './ui/catch-location-field';
 export { GearFields } from './ui/gear-fields';
+export { PlaceField } from './ui/place-field';
 export { SpeciesPicker } from './ui/species-picker';

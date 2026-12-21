@@ -15,7 +15,7 @@
 | Bugs em aberto | 0 |
 | Deploys | 1 |
 | Load tests | 0 |
-| Emendas (CHG) | 18 |
+| Emendas (CHG) | 19 |
 | Logbook — interacoes | 2 |
 | Logbook — custo USD | 0 |
 | Logbook — tempo (min) | 55 |
@@ -51,6 +51,7 @@
   - **done (2026-12-09):** T-12 (PR #51 + #57) · T-13 (#54) · T-14 (#52) · T-15 (#50) · **T-16 (DEPLOY-001)** · T-17 (#60) · T-18 (#58) · T-19 (#62; roteiro nativo CA-1/CA-4 no APK preview da 1.2.0) · T-20 (#56) · T-21 (#55) · T-22 (#63) · T-23 (#53) · T-24 (#59)
   - **done (2026-12-09, depois):** T-25 (#66) · T-28 (#67, D-28) · T-26 em parte (#68: versão 1.2.0 + `expo install --fix`; AAB versionCode 17 gerado no EAS)
   - **done (2026-12-18):** T-26 — AAB 1.2.0 (vc17) testado no emulador e enviado à Play (em revisão) · T-27 (60 dias, fora da sprint) começa no dia da publicação
+  - **done (2026-12-21):** T-29 — autocompletar a cidade no "Local" (CHG-019, D-29), entra no próximo build do app
 - **SPRINT-007 (online-supabase)** — contas reais, regras no banco (RLS/triggers/RPC), feed e ranking entre usuários, exclusão de conta, denúncia, termos, preferências de idioma/moeda. Ver `spec/sprints/SPRINT-007-online-supabase.md`.
 - **SPRINT-006 (ui-design-system-android)** — design system v2 em todas as telas, fluxos do MVP no app com dados locais, Expo SDK 58 (targetSdk 36) e Android pronto para a Play (EAS apk/aab, ícones, ficha da loja, política de privacidade). Ver `spec/sprints/SPRINT-006-ui-design-system-android.md`.
 
@@ -118,6 +119,7 @@
 | D-26 | `claim_ad_reward` continua gravando para os apps 1.0/1.1 (até 3/mês, 30 s; Pro recebe 0) para o vídeo não prometer e não entregar (política do AdMob); sem efeito na validação do servidor; some do app na 1.2.0 | PRD-V1-02 / CHG-017 · SPRINT-008 (T-13, revisão do PR #54) | vigente |
 | D-27 | Foto de captura com "Local privado" escondida dos outros no feed na primeira hora (65 min pela criação do objeto) — mitigação da janela da CDN até o app limpar o EXIF no aparelho | PRD-V1-02 / CHG-017 · SPRINT-008 (BUG-002, PR #64) | vigente (temporária, até DT-20) |
 | D-28 | T-28 aprovada pelo fundador: localização opcional da captura + vara/molinete/linha no registro e na edição | PRD-V1-02 / CHG-017 · SPRINT-008 | vigente (em andamento) |
+| D-29 | Autocompletar a cidade no "Local" da captura (BR/AR/US, listas oficiais IBGE/Georef/Census servidas pelo site); exceção do fundador ao D-24 | PRD-V1-02 / CHG-019 · SPRINT-008 (T-29) | vigente |
 
 ## Bugs
 **Em aberto:** nenhum.
@@ -194,6 +196,7 @@
 | CHG-016 | CHG-001 + ADR-0004 + D-5 | Preparo do iPhone: config iOS, Entrar com Apple, cobrança App Store (RevenueCat) e AdMob iOS | expo-apple-authentication; falta conta Apple (docs/release/ios.md). Ver `spec/changes/CHG-016-*.md` |
 | CHG-017 | PRD-V1-01 (D-9, RF-7) + CHG-005 + CHG-007 + monetization | PRD-V1-02 (tração): Free visível e sem cota, ranking do pesqueiro aberto, compartilhar captura, Pro com estatísticas/mapa/selo, painel de tração | Fase A (banco + Termos/Privacidade, vale para os apps publicados) e Fase B (app 1.2.0). Tasks em `spec/tasks/TASKS-PRD-V1-02.md`. **Impacto real (2026-12-09):** Fase A em produção pelo DEPLOY-001 (9 migrations, 4 contas internas, Termos/Privacidade no site); T-17..T-24 mergeadas para o 1.2.0; pré-requisito novo BUG-002 → ADR-0011 (PR #61) + mitigação da CDN (PR #64); decisões D-25..D-28 na execução (D-26 corrige o "ad_rewards sem uso"; D-28 acrescenta a T-28); DT-18..DT-24. Ver `spec/changes/CHG-017-*.md` |
 | CHG-018 | ADR-0006 (substituído pelo ADR-0012) + architecture (CI/CD) | Fundador não quer o SonarCloud (403 desde o PR #45); o job `deploy` do CI, que só falhava, sai junto | Sem tasks nem fases reabertas; DT-16 e DT-02 encerrados, DT-29..DT-31 novos; CI = gates (com scan de segredos) + integração; site pela integração Git da Vercel. Ver `spec/changes/CHG-018-remover-sonarcloud.md` |
+| CHG-019 | PRD-V1-02 (D-24) + registro de captura | Pedido do primeiro pescador: sugerir a cidade enquanto digita o "Local" | Nova T-29; sem banco nem servidor; listas em `public/places` servidas pelo site; app no próximo build. Ver `spec/changes/CHG-019-autocompletar-cidade.md` |
 | CHG-007 | PRD-V1-01 (RF-6, D-6) + CHG-006 | Ranking por pesqueiro (captura marcada no pesqueiro, benefício do Parceiro) + denúncia de pesqueiro (UGC) + links legais em fishingdex.app | Migration `fishery_ranking_reports`; seletor de pesqueiro no registro. Ver `spec/changes/CHG-007-*.md` |
 | CHG-006 | PRD-V1-01 (RF-6, D-9) + monetization + ADR-0004 | Pesqueiros: pesque-pague/esportiva/camping, Básico grátis + Parceiro pago (fora do app), moderação | Migration `fisheries_marketplace` (corrige ativação sem pagar), slices `fishery*`, `expo-location` (build 1.1 + Segurança dos dados). Ver `spec/changes/CHG-006-*.md` |
 | CHG-004 | architecture (camada de API) + ADR-0008 | App online direto no Supabase; feed da comunidade Pro; moderação; exclusão de conta | DT-03/04/08 resolvidos; DT-09/10/11 novos. Ver `spec/changes/CHG-004-*.md` |

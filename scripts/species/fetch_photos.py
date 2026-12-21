@@ -309,6 +309,13 @@ cinza. Cada linha leva à foto original.</p>
 <tr><th>Espécie</th><th>Autor</th><th>Licença</th><th>Fonte</th></tr>
 {''.join(rows)}
 </table>
+<h2>Nomes de cidades</h2>
+<p>As cidades sugeridas no campo "Local" do registro de captura vêm de listas oficiais e abertas:
+municípios do Brasil do <a href="https://servicodados.ibge.gov.br/api/docs/localidades">IBGE</a>;
+localidades e municípios da Argentina do <a href="https://datosgobar.github.io/georef-ar-api/">Georef — datos.gob.ar</a>
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); e cidades dos EUA do
+<a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">U.S. Census Bureau, Gazetteer 2024</a>
+(domínio público). Os nomes foram só reunidos e padronizados (sem o tipo do lugar, como "city" ou "CDP").</p>
 </main>
 </body>
 </html>

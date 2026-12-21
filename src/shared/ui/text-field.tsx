@@ -32,6 +32,8 @@ interface TextFieldProps {
    * campos que não são dado pessoal (o Android chegou a pôr o nome da conta na vara/molinete).
    */
   autoComplete?: TextInputProps['autoComplete'];
+  onFocus?: () => void;
+  onBlur?: () => void;
 }
 
 /** Campo com label sempre visível. Foco: borda primary + halo accent. */
@@ -52,6 +54,8 @@ export function TextField({
   secureTextEntry,
   multiline,
   autoComplete,
+  onFocus,
+  onBlur,
 }: TextFieldProps) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
@@ -91,8 +95,14 @@ export function TextField({
               autoComplete ??
               (secureTextEntry ? 'password' : keyboardType === 'email-address' ? 'email' : undefined)
             }
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
+            onFocus={() => {
+              setFocused(true);
+              onFocus?.();
+            }}
+            onBlur={() => {
+              setFocused(false);
+              onBlur?.();
+            }}
             accessibilityLabel={label}
             accessibilityHint={error ?? help}
             style={[styles.native, multiline && styles.nativeMultiline, { color: disabled ? colors.textMuted : colors.text }]}
