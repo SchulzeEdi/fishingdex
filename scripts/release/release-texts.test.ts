@@ -337,6 +337,16 @@ describe('T-25 — landing, ficha da Play e notas da 1.2.0 (pt/es/en)', () => {
     },
   );
 
+  it.each(LANGS)('1.2.1: notas (%s) no formato da Play, até 500 caracteres, sem cota nem vídeo', (lang) => {
+    const block = fences(section(NOTES, '1.2.1'))[0] ?? '';
+    expect(block.match(/<[\w-]+>/g)).toEqual(['<pt-BR>', '<es-419>', '<en-US>']);
+    const tag = PLAY[lang];
+    const note = new RegExp(`<${tag}>\\n?([\\s\\S]*?)\\n?</${tag}>`).exec(block)?.[1]?.trim() ?? '';
+    expect(chars(note)).toBeGreaterThan(0);
+    expect(chars(note)).toBeLessThanOrEqual(500);
+    for (const re of GONE) expect(note).not.toMatch(re);
+  });
+
   it('CA-2: os textos de release (ficha, notas e guia da landing) não falam mais na cota nem no vídeo recompensado', () => {
     const docs = [LISTING, NOTES, read('docs/release/landing.md')];
     const stale = [/3 capturas/i, /3 catches/i, /capturas extra/i, /extra catches/i, /por v[ií]deo/i];
