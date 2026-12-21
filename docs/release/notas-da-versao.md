@@ -8,6 +8,32 @@ Limite da Play: **500 caracteres por idioma** (o que fica entre as tags). Fale d
 pescador, sem pedir avaliação e sem prometer o que ainda não está no app. O teste
 `scripts/release/release-texts.test.ts` confere o limite e o conteúdo.
 
+## 1.2.1
+
+Correções do retorno do primeiro pescador (BUG-004, BUG-005, BUG-006), testadas no emulador antes
+do envio.
+
+```text
+<pt-BR>
+• Coleção corrigida: as espécies voltam a aparecer em todos os celulares
+• Toque na foto para tirar uma nova ou escolher da galeria
+• Correções no registro de vara e molinete
+• Pequenas melhorias de desempenho
+</pt-BR>
+<es-419>
+• Colección corregida: las especies vuelven a aparecer en todos los celulares
+• Toca la foto para sacar una nueva o elegirla de la galería
+• Correcciones al registrar caña y reel
+• Pequeñas mejoras de rendimiento
+</es-419>
+<en-US>
+• Collection fixed: species show up again on every phone
+• Tap the photo to take a new one or pick one from your gallery
+• Fixes when logging your rod and reel
+• Small performance improvements
+</en-US>
+```
+
 ## 1.2.0
 
 PRD-V1-02 / CHG-017 (T-25), enviada na T-26. O que muda para o usuário:
