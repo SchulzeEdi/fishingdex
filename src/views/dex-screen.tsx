@@ -16,6 +16,7 @@ import {
   DexCell,
   DexProgressBar,
   buildDex,
+  dexCellWidth,
   isNewUnlock,
   useSeenSpecies,
 } from '@/features/dex-collection';
@@ -46,12 +47,14 @@ export function DexScreen() {
 
   // 3 colunas no celular; 2 só com fonte ampliada.
   const columns = fontScale > 1.3 ? 2 : 3;
-  // Largura explícita de cada célula. Com flex + maxWidth em %, as células encolheram a quase zero no
-  // celular do primeiro usuário (BUG-005: a Coleção virou faixas vazias). Mede a lista; até a
-  // primeira medição usa a largura da tela.
-  const cellWidth = Math.floor(
-    (Math.min(listWidth || windowWidth, size.contentMax) - 2 * LIST_PADDING) / columns,
-  );
+  // Largura explícita por célula (BUG-005: com flex + %, a Coleção virou faixas vazias).
+  const cellWidth = dexCellWidth({
+    listWidth,
+    windowWidth,
+    contentMax: size.contentMax,
+    horizontalPadding: LIST_PADDING,
+    columns,
+  });
 
   const header = (
     <View style={styles.header}>

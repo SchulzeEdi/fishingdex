@@ -30,23 +30,23 @@ beforeEach(() => {
 });
 
 describe('chooseOption no app', () => {
-  it('mostra as opções e o cancelar, nessa ordem', () => {
+  it('mostra o cancelar e depois as opções (no Android o último é o principal)', () => {
     void chooseOption(OPTIONS);
     const { title, buttons } = lastAlert();
     expect(title).toBe('Adicionar foto');
-    expect(buttons.map((b) => b.text)).toEqual(['Tirar foto', 'Galeria', 'Cancelar']);
-    expect(buttons[2]!.style).toBe('cancel');
+    expect(buttons.map((b) => b.text)).toEqual(['Cancelar', 'Tirar foto', 'Galeria']);
+    expect(buttons[0]!.style).toBe('cancel');
   });
 
   it('devolve o valor da opção tocada', async () => {
     const choice = chooseOption(OPTIONS);
-    lastAlert().buttons[1]!.onPress();
+    lastAlert().buttons[2]!.onPress();
     await expect(choice).resolves.toBe('library');
   });
 
   it('cancelar ou tocar fora devolve null', async () => {
     const cancel = chooseOption(OPTIONS);
-    lastAlert().buttons[2]!.onPress();
+    lastAlert().buttons[0]!.onPress();
     await expect(cancel).resolves.toBeNull();
 
     const outside = chooseOption(OPTIONS);
@@ -55,7 +55,10 @@ describe('chooseOption no app', () => {
   });
 
   it('nunca passa de duas opções (o Android só mostra três botões)', () => {
-    void chooseOption({ ...OPTIONS, options: [...OPTIONS.options, { value: 'camera', label: 'Extra' }] });
+    void chooseOption({
+      ...OPTIONS,
+      options: [...OPTIONS.options, { value: 'camera', label: 'Extra' }],
+    });
     expect(lastAlert().buttons).toHaveLength(3);
   });
 });

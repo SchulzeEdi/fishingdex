@@ -165,6 +165,7 @@
 | DT-32 | `sync-subscription` apaga o `last_event_id` gravado pelo webhook (`saveSubscription` sem `eventId` grava `null`): perde o rastro do último evento da RevenueCat, sem efeito no plano. Gravar o campo só quando houver evento | Compra de teste (2026-12-18) | baixa |
 | DT-33 | Contas externas pendentes do dono: Vercel com endereço de cobrança incompleto (a renovação do domínio `fishingdex.app`, comprado lá, depende dele) e 2FA obrigatório até 2027-01-20; AdMob vinculado à ficha da Play em 2026-12-18, em revisão (2–3 dias; veiculação limitada até lá) | Verificação de produção (2026-12-18) | alta |
 | DT-34 | A Play recomenda "otimização do R8" para a versão 14 (Produção › Painel da versão): o R8 roda (encolhe e ofusca), mas a otimização pode estar desligada por alguma regra de biblioteca (`-dontoptimize`). Investigar no build e decidir o PR #69 (que partiu da premissa de "R8 desligado"); prazo da Google para DEX > 10 MB: 2027-02-15 | Play Console (2026-12-18) | alta |
+| DT-35 | `fishery-edit-screen` (cadastro de pesqueiro) ainda usa os botões "Tirar foto" e "Galeria"; levar para o padrão do registro (tocar na foto abre a escolha, BUG-006) | Revisão do PR #76 | baixa |
 
 ## Deploys
 | Deploy | Data | Ambiente | Commit | Resultado |

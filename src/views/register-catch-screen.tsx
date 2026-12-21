@@ -253,7 +253,7 @@ export function RegisterCatchScreen({
     return <UnlockMoment saved={saved} onDex={() => router.dismissTo('/dex')} onDone={close} />;
   }
 
-  // Tocar no quadro da foto abre câmera ou galeria (feedback do primeiro usuário, BUG-005): é o
+  // Tocar no quadro da foto abre câmera ou galeria (feedback do primeiro usuário, BUG-006): é o
   // gesto que os outros apps ensinam. No site vai direto para escolher o arquivo.
   const askPhoto = async () => {
     const source = await chooseOption<PhotoSource>({
@@ -358,7 +358,10 @@ export function RegisterCatchScreen({
               accessibilityLabel={photoUri ? t('register.photoChange') : t('register.photoAdd')}
               style={({ pressed }) => pressed && styles.pressed}
             >
-              <Photo uri={photoUri} accessibilityLabel={photoUri ? t('register.photoChange') : t('register.photoAdd')}>
+              <Photo
+                uri={photoUri}
+                accessibilityLabel={photoUri ? t('register.photoChange') : t('register.photoAdd')}
+              >
                 <View style={[styles.photoHint, { backgroundColor: colors.surface }]}>
                   <Icon name="camera" size={18} color={colors.primary} />
                   <AppText variant="label" tone="primary">
